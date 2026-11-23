@@ -1,0 +1,15 @@
+ball	quả bóng
+bat	gậy đánh bóng
+doll	búp bê
+game	trò chơi
+kite	cái diều
+plane	máy bay
+teddy bear	gấu bông
+train	tàu hỏa
+poster	áp phích
+board	bảng
+chair	ghế
+cool	tuyệt vời
+take care of	chăm sóc
+carrot	củ cà rốt
+desk	bàn học
