@@ -2,7 +2,7 @@ name: Kiem tra co report moi
 
 on:
   schedule:
-    - cron: '5 * * * *'  # Chạy mỗi giờ (UTC)
+    - cron: '5 0-16 * * *'  # Chạy mỗi giờ từ 07:05 đến 23:05 giờ VN (tiết kiệm quota Private Actions)
   workflow_dispatch:  # Cho phép chạy thủ công
 
 concurrency:
