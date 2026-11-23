@@ -3575,3 +3575,6 @@ Con đã nắm được các từ vựng về đồ chơi như ball (quả bóng
 [2026-11-23 22:00:45] Saved processed2.json successfully
 [2026-11-23 22:00:45] Git repository detected
 [2026-11-23 22:00:45] Committing and pushing Report and vocab files to GitHub
+[2026-11-23 22:00:47] Pushed processed2.json, class_info_log2.txt, vocab_total.json, and Report/* successfully
+[2026-11-23 22:00:47] Closing WebDriver
+[2026-11-23 22:00:47] Script completed
