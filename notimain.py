@@ -892,6 +892,8 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
         placements = {}
         answer_cells = set()
         placed_centers = []
+        row_horiz_used = {}
+        col_vert_used = {}
         placed_all = True
 
         for idx, entry in enumerate(sorted_entries):
@@ -947,13 +949,20 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
                                         if grid[tr][tc] != "":
                                             adj_touches += 1
 
-                        # Phạt nặng nếu ô ngay trước chữ đầu hoặc ngay sau chữ cuối cùng hướng đã có chữ (tránh 2 từ nối đuôi nhau trên cùng 1 hàng/cột)
-                        before_r, before_c = r - dr, c - dc
-                        after_r, after_c = r + dr * wlen, c + dc * wlen
-                        if 0 <= before_r < grid_n and 0 <= before_c < grid_n and grid[before_r][before_c] != "":
-                            adj_touches += 50
-                        if 0 <= after_r < grid_n and 0 <= after_c < grid_n and grid[after_r][after_c] != "":
-                            adj_touches += 50
+                        # Phạt nặng nếu 1-2 ô ngay trước chữ đầu hoặc ngay sau chữ cuối cùng hướng đã có chữ (tránh 2 từ nối đuôi nhau trên cùng 1 hàng/cột)
+                        for step_gap in (1, 2):
+                            before_r, before_c = r - dr * step_gap, c - dc * step_gap
+                            after_r, after_c = r + dr * (wlen - 1 + step_gap), c + dc * (wlen - 1 + step_gap)
+                            if 0 <= before_r < grid_n and 0 <= before_c < grid_n and grid[before_r][before_c] != "":
+                                adj_touches += 50
+                            if 0 <= after_r < grid_n and 0 <= after_c < grid_n and grid[after_r][after_c] != "":
+                                adj_touches += 50
+
+                        # Tránh nhồi 2-3 từ ngang lên cùng 1 hàng hoặc 2-3 từ dọc trên cùng 1 cột
+                        if (dr, dc) == (0, 1) and row_horiz_used.get(r, 0) > 0:
+                            adj_touches += 15 * row_horiz_used[r]
+                        if (dr, dc) == (1, 0) and col_vert_used.get(c, 0) > 0:
+                            adj_touches += 15 * col_vert_used[c]
 
                         # Tính khoảng cách từ tâm từ này tới các từ đã đặt để rải đều khắp bảng
                         mid_r = r + dr * (wlen - 1) / 2.0
@@ -981,6 +990,11 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
                 cc = c0 + dc0 * k_i
                 grid[rr][cc] = gw[k_i]
                 answer_cells.add((rr, cc))
+
+            if (dr0, dc0) == (0, 1):
+                row_horiz_used[r0] = row_horiz_used.get(r0, 0) + 1
+            elif (dr0, dc0) == (1, 0):
+                col_vert_used[c0] = col_vert_used.get(c0, 0) + 1
 
             placed_centers.append((r0 + dr0 * (wlen - 1) / 2.0, c0 + dc0 * (wlen - 1) / 2.0))
             placements[entry["word"].lower()] = {
