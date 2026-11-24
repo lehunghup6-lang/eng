@@ -1667,11 +1667,11 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
                     new_count = vocab_sources[0][1]
                     review_count = total_practice_words - new_count
                     pdf_caption = (
-                        f"📄 Phiếu tập chép 5 cột A4 (Từ vựng & Câu) - {result_data.get('lesson_title', '')} "
+                        f"📄 Phiếu Bài Tập 2 Trang A4 (Trang 1: Game Tìm Từ Vựng • Trang 2: Luyện Chép Câu Oxford) - {result_data.get('lesson_title', '')} "
                         f"(Đã ghép đủ {total_practice_words} từ & câu ví dụ: {new_count} từ mới + {review_count} từ ôn tập)"
                     )
                 else:
-                    pdf_caption = f"📄 Phiếu tập chép 5 cột A4 (Từ vựng & Câu) - {result_data.get('lesson_title', '')} ({result_data['report_date']})"
+                    pdf_caption = f"📄 Phiếu Bài Tập 2 Trang A4 (Trang 1: Game Tìm Từ Vựng • Trang 2: Luyện Chép Câu Oxford) - {result_data.get('lesson_title', '')} ({result_data['report_date']})"
                 sent_ok = False
                 for doc_attempt in range(3):
                     try:
