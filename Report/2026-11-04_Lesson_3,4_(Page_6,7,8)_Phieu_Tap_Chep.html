@@ -85,8 +85,9 @@
       text-align: center;
       margin-bottom: 4px;
     }
-    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID) */
+    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID - FULL WIDTH, KHÔNG ĐÁNH SỐ HÀNG/CỘT) */
     .ws-grid-wrap {
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -94,49 +95,22 @@
       flex-grow: 1;
     }
     .ws-table {
+      width: 100%;
+      table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
       border: 2.5px solid #000000;
-      margin: 0 auto;
-    }
-    .ws-idx-corner {
-      width: 6mm;
-      height: 5.5mm;
-      background: #000000;
-      border-right: 1.5px solid #000000;
-      border-bottom: 1.5px solid #000000;
-    }
-    .ws-idx-top {
-      width: 11.34mm;
-      height: 5.5mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 1.5px solid #000000;
-      border-bottom: 2px solid #000000;
-      background: #f1f5f9;
-    }
-    .ws-idx-left {
-      width: 6mm;
-      height: 11.34mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 2px solid #000000;
-      border-bottom: 1.5px solid #000000;
-      background: #f1f5f9;
+      margin: 0;
     }
     .ws-cell {
-      width: 11.34mm;
-      height: 11.34mm;
+      width: calc(100% / 15);
+      height: 12.2mm;
       border-right: 1.6px solid #000000;
       border-bottom: 1.6px solid #000000;
       text-align: center;
       vertical-align: middle;
       font-family: "Consolas", "Courier New", "Segoe UI", monospace;
-      font-size: 16.1px;
+      font-size: 18.1px;
       font-weight: 900;
       color: #000000;
       user-select: none;
@@ -341,41 +315,41 @@
   <div class="answer-key-box">
     <table class="ak-mini-table">
       <tbody>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">Y</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">V</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">F</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">B</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td></tr>
-              <tr><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">V</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">W</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">F</td></tr>
-              <tr><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">X</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">O</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">W</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
-              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">P</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">P</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">E</td></tr>
+              <tr><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">P</td></tr>
+              <tr><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">K</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">W</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td></tr>
+              <tr><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td></tr>
+              <tr><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">P</td></tr>
+              <tr><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td></tr>
+              <tr><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td></tr>
+              <tr><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">Y</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-hit">K</td></tr>
+              <tr><td class="ak-cell ak-hit">Y</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">F</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-hit">F</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-hit">S</td></tr>
+              <tr><td class="ak-cell ak-hit">D</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-hit">H</td></tr>
+              <tr><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">F</td><td class="ak-cell ak-hit">F</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">B</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td></tr>
       </tbody>
     </table>
     <div class="ak-coords-wrap">
-      <div class="ak-title">&#128273; ĐÁP ÁN VỊ TRÍ TỪ VỰNG TRONG BẢNG TRANG 1 (HÀNG &times; CỘT &amp; HƯỚNG)</div>
+      <div class="ak-title">&#128273; ĐÁP ÁN TỪ VỰNG TRONG BẢNG TRANG 1 (HƯỚNG TÌM)</div>
       <div class="ak-coords-grid">
-            <div class="ak-coord-item"><strong>1. BIG:</strong> H5-C11 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>2. SMALL:</strong> H1-C11 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>3. PURPLE:</strong> H15-C10 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>4. GREEN:</strong> H14-C1 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>5. YELLOW:</strong> H2-C1 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>6. ONE:</strong> H10-C11 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>7. TWO:</strong> H11-C5 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>8. THREE:</strong> H7-C9 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>9. FOUR:</strong> H8-C15 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>10. FIVE:</strong> H4-C3 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>11. SIX:</strong> H7-C13 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>12. SEVEN:</strong> H1-C5 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>13. EIGHT:</strong> H9-C1 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>14. NINE:</strong> H13-C7 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>15. TEN:</strong> H1-C8 (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>1. BIG</strong> (↗ Chéo)</div>
+            <div class="ak-coord-item"><strong>2. SMALL</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>3. PURPLE</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>4. GREEN</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>5. YELLOW</strong> (↗ Chéo)</div>
+            <div class="ak-coord-item"><strong>6. TRACK</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>7. TRAIL</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>8. TRASH</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>9. TRUST</strong> (↗ Chéo)</div>
+            <div class="ak-coord-item"><strong>10. TREE</strong> (↗ Chéo)</div>
+            <div class="ak-coord-item"><strong>11. TRAFFIC</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>12. UNHEALTHY</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>13. DONUT</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>14. FRENCH FRIES</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>15. CREAM CAKE</strong> (↗ Chéo)</div>
       </div>
     </div>
   </div>
@@ -390,7 +364,7 @@
           <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
           <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
           <div>Bài học: <strong>Lesson 3,4 (Page 6,7,8)</strong></div>
-          <div style="text-align: right;">Ngày: 2026-11-04</div>
+          <div style="text-align: right;">Ngày: 2026-11-01</div>
         </div>
       </div>
       <div class="guide-banner">
@@ -401,22 +375,21 @@
     <div class="ws-grid-wrap">
       <table class="ws-table">
         <tbody>
-          <tr><th class="ws-idx-corner"></th><th class="ws-idx-top">1</th><th class="ws-idx-top">2</th><th class="ws-idx-top">3</th><th class="ws-idx-top">4</th><th class="ws-idx-top">5</th><th class="ws-idx-top">6</th><th class="ws-idx-top">7</th><th class="ws-idx-top">8</th><th class="ws-idx-top">9</th><th class="ws-idx-top">10</th><th class="ws-idx-top">11</th><th class="ws-idx-top">12</th><th class="ws-idx-top">13</th><th class="ws-idx-top">14</th><th class="ws-idx-top">15</th></tr>
-          <tr><th class="ws-idx-left">1</th><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">E</td></tr>
-          <tr><th class="ws-idx-left">2</th><td class="ws-cell" data-ans="1">Y</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">Z</td></tr>
-          <tr><th class="ws-idx-left">3</th><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">V</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">Y</td></tr>
-          <tr><th class="ws-idx-left">4</th><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">V</td></tr>
-          <tr><th class="ws-idx-left">5</th><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">L</td></tr>
-          <tr><th class="ws-idx-left">6</th><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">V</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">Q</td></tr>
-          <tr><th class="ws-idx-left">7</th><td class="ws-cell" data-ans="1">W</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">K</td></tr>
-          <tr><th class="ws-idx-left">8</th><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="1">F</td></tr>
-          <tr><th class="ws-idx-left">9</th><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">X</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">O</td></tr>
-          <tr><th class="ws-idx-left">10</th><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">U</td></tr>
-          <tr><th class="ws-idx-left">11</th><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">W</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">R</td></tr>
-          <tr><th class="ws-idx-left">12</th><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">R</td></tr>
-          <tr><th class="ws-idx-left">13</th><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">M</td></tr>
-          <tr><th class="ws-idx-left">14</th><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">F</td></tr>
-          <tr><th class="ws-idx-left">15</th><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">E</td></tr>
+          <tr><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">P</td></tr>
+          <tr><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">K</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">W</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">U</td></tr>
+          <tr><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">R</td></tr>
+          <tr><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="1">P</td></tr>
+          <tr><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">L</td></tr>
+          <tr><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">E</td></tr>
+          <tr><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">Y</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">S</td></tr>
+          <tr><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">K</td></tr>
+          <tr><td class="ws-cell" data-ans="1">Y</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td></tr>
+          <tr><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">S</td></tr>
+          <tr><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">H</td></tr>
+          <tr><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">W</td></tr>
+          <tr><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">H</td></tr>
+          <tr><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">K</td></tr>
+          <tr><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">Z</td></tr>
         </tbody>
       </table>
     </div>
@@ -452,53 +425,53 @@
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">ONE</span>:
-            <span class="wb-mean">số một (1)</span>
+            <span class="wb-word">TRACK</span>:
+            <span class="wb-mean">đường ray</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">TWO</span>:
-            <span class="wb-mean">số hai (2)</span>
+            <span class="wb-word">TRAIL</span>:
+            <span class="wb-mean">đường mòn</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">THREE</span>:
-            <span class="wb-mean">số ba (3)</span>
+            <span class="wb-word">TRASH</span>:
+            <span class="wb-mean">rác</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">FOUR</span>:
-            <span class="wb-mean">số bốn (4)</span>
+            <span class="wb-word">TRUST</span>:
+            <span class="wb-mean">tin tưởng</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">FIVE</span>:
-            <span class="wb-mean">số năm (5)</span>
+            <span class="wb-word">TREE</span>:
+            <span class="wb-mean">cây cối</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">SIX</span>:
-            <span class="wb-mean">số sáu (6)</span>
+            <span class="wb-word">TRAFFIC</span>:
+            <span class="wb-mean">giao thông</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">SEVEN</span>:
-            <span class="wb-mean">số bảy (7)</span>
+            <span class="wb-word">UNHEALTHY</span>:
+            <span class="wb-mean">không lành mạnh</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">EIGHT</span>:
-            <span class="wb-mean">số tám (8)</span>
+            <span class="wb-word">DONUT</span>:
+            <span class="wb-mean">bánh rán vòng</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">NINE</span>:
-            <span class="wb-mean">số chín (9)</span>
+            <span class="wb-word">FRENCH FRIES</span>:
+            <span class="wb-mean">khoai tây chiên</span>
           </div>
           <div class="wb-item">
             <span class="wb-check">&#9744;</span>
-            <span class="wb-word">TEN</span>:
-            <span class="wb-mean">số mười (10)</span>
+            <span class="wb-word">CREAM CAKE</span>:
+            <span class="wb-mean">bánh kem</span>
           </div>
         </div>
       </div>
@@ -518,7 +491,7 @@
         <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
         <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
         <div>Bài học: <strong>Lesson 3,4 (Page 6,7,8)</strong></div>
-        <div style="text-align: right;">Ngày: 2026-11-04</div>
+        <div style="text-align: right;">Ngày: 2026-11-01</div>
       </div>
     </div>
 
@@ -588,111 +561,111 @@
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">6. one</div>
-              <div class="ref-vi">số một (1)</div>
+              <div class="ref-en">6. track</div>
+              <div class="ref-vi">đường ray</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">There is only one room left.</div>
-              <div class="oald-vi">Chỉ còn lại một căn phòng.</div>
+              <div class="oald-en">The train stopped on the track.</div>
+              <div class="oald-vi">Đoàn tàu dừng lại trên đường ray.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">7. two</div>
-              <div class="ref-vi">số hai (2)</div>
+              <div class="ref-en">7. trail</div>
+              <div class="ref-vi">đường mòn</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">She has two little brothers.</div>
-              <div class="oald-vi">Cô ấy có hai người em trai.</div>
+              <div class="oald-en">We walked along the forest trail.</div>
+              <div class="oald-vi">Chúng tôi đi bộ dọc theo đường mòn trong rừng.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">8. three</div>
-              <div class="ref-vi">số ba (3)</div>
+              <div class="ref-en">8. trash</div>
+              <div class="ref-vi">rác</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">We waited for three hours.</div>
-              <div class="oald-vi">Chúng tôi đã đợi trong ba giờ.</div>
+              <div class="oald-en">Please throw your trash in the bin.</div>
+              <div class="oald-vi">Vui lòng bỏ rác vào thùng nhé.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">9. four</div>
-              <div class="ref-vi">số bốn (4)</div>
+              <div class="ref-en">9. trust</div>
+              <div class="ref-vi">tin tưởng</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">A square has four sides.</div>
-              <div class="oald-vi">Hình vuông có bốn cạnh.</div>
+              <div class="oald-en">You can always trust a good friend.</div>
+              <div class="oald-vi">Bạn luôn có thể tin tưởng một người bạn tốt.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">10. five</div>
-              <div class="ref-vi">số năm (5)</div>
+              <div class="ref-en">10. tree</div>
+              <div class="ref-vi">cây cối</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">Hold up your five fingers.</div>
-              <div class="oald-vi">Hãy giơ năm ngón tay của em lên.</div>
+              <div class="oald-en">We sat in the shade of a tree.</div>
+              <div class="oald-vi">Chúng tôi ngồi dưới bóng râm của một cái cây.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">11. six</div>
-              <div class="ref-vi">số sáu (6)</div>
+              <div class="ref-en">11. traffic</div>
+              <div class="ref-vi">giao thông</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">There are six chairs here.</div>
-              <div class="oald-vi">Có sáu chiếc ghế ở đây.</div>
+              <div class="oald-en">There is heavy traffic on the roads.</div>
+              <div class="oald-vi">Giao thông trên đường đang rất đông đúc.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">12. seven</div>
-              <div class="ref-vi">số bảy (7)</div>
+              <div class="ref-en">12. unhealthy</div>
+              <div class="ref-vi">không lành mạnh</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">There are seven days in a week.</div>
-              <div class="oald-vi">Có bảy ngày trong một tuần.</div>
+              <div class="oald-en">Eating too much sugar is unhealthy.</div>
+              <div class="oald-vi">Ăn quá nhiều đường thì không tốt cho sức khỏe.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">13. eight</div>
-              <div class="ref-vi">số tám (8)</div>
+              <div class="ref-en">13. donut</div>
+              <div class="ref-vi">bánh rán vòng</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">School starts at eight o&#x27;clock.</div>
-              <div class="oald-vi">Giờ học bắt đầu lúc tám giờ đúng.</div>
+              <div class="oald-en">She bought a box of sweet donuts.</div>
+              <div class="oald-vi">Cô ấy mua một hộp bánh rán vòng ngọt.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">14. nine</div>
-              <div class="ref-vi">số chín (9)</div>
+              <div class="ref-en">14. french fries</div>
+              <div class="ref-vi">khoai tây chiên</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">The shop opens at nine o&#x27;clock.</div>
-              <div class="oald-vi">Cửa hàng mở cửa lúc chín giờ.</div>
+              <div class="oald-en">He ordered a burger and French fries.</div>
+              <div class="oald-vi">Cậu ấy gọi một chiếc bánh kẹp và khoai tây chiên.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
           <tr class="sent-only-row">
             <td class="col-word-ref">
-              <div class="ref-en">15. ten</div>
-              <div class="ref-vi">số mười (10)</div>
+              <div class="ref-en">15. cream cake</div>
+              <div class="ref-vi">bánh kem</div>
             </td>
             <td class="col-oald-sent">
-              <div class="oald-en">Count from one to ten slowly.</div>
-              <div class="oald-vi">Hãy đếm chậm từ một đến mười.</div>
+              <div class="oald-en">We shared a delicious cream cake.</div>
+              <div class="oald-vi">Chúng tôi cùng ăn chung một chiếc bánh kem ngon lành.</div>
             </td>
             <td class="col-copy-box"></td>
           </tr>
