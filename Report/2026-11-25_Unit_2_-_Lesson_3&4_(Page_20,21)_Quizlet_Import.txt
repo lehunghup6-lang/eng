@@ -1,0 +1,15 @@
+marble	viên bi
+favourite	yêu thích
+fun	vui
+ball	quả bóng
+bat	gậy đánh bóng
+doll	búp bê
+game	trò chơi
+kite	cái diều
+plane	máy bay
+teddy bear	gấu bông
+train	tàu hỏa
+poster	áp phích
+board	bảng
+chair	ghế
+cool	tuyệt vời
