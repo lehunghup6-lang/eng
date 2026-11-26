@@ -1054,19 +1054,17 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     if total_words == 0:
         return None
 
-    # 1. XÂY DỰNG TRANG 1: BẢNG WORD SEARCH CÓ ĐÁNH SỐ TỌA ĐỘ + DANH SÁCH TỪ CUỐI TRANG
+    # 1. XÂY DỰNG TRANG 1: BẢNG WORD SEARCH FULL-WIDTH KHÔNG ĐÁNH SỐ HÀNG/CỘT + DANH SÁCH TỪ CUỐI TRANG
     grid, grid_n, ws_entries, answer_cells = build_word_search_grid(vocab_items, seed_str=f"{date_str}_{lesson_title}")
 
     word_list_rows = math.ceil(len(ws_entries) / 3)
-    avail_grid_mm = max(130, 214 - word_list_rows * 7.2)
-    cell_mm = round(min(14.4, avail_grid_mm / (grid_n + 0.7)), 2)
-    cell_font_px = round(max(14.0, min(21.0, cell_mm * 1.42)), 1)
+    avail_grid_mm = max(135, 218 - word_list_rows * 7.0)
+    cell_mm = round(min(15.0, avail_grid_mm / grid_n), 2)
+    cell_font_px = round(max(15.0, min(22.0, cell_mm * 1.48)), 1)
 
-    # Hàng tiêu đề số Cột (1..grid_n)
-    col_headers = '<th class="ws-idx-corner"></th>' + "".join(f'<th class="ws-idx-top">{c+1}</th>' for c in range(grid_n))
-    grid_rows_html = [f"          <tr>{col_headers}</tr>"]
+    grid_rows_html = []
     for r in range(grid_n):
-        tds = [f'<th class="ws-idx-left">{r+1}</th>']
+        tds = []
         for c in range(grid_n):
             is_ans = "1" if (r, c) in answer_cells else "0"
             tds.append(f'<td class="ws-cell" data-ans="{is_ans}">{grid[r][c]}</td>')
@@ -1122,12 +1120,12 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
         mini_rows.append(f"              <tr>{''.join(m_tds)}</tr>")
     mini_grid_html = "\n".join(mini_rows)
 
-    # Danh sách tọa độ đáp án từng từ (Hàng, Cột, Hướng)
+    # Danh sách hướng đáp án từng từ
     ak_list_html = []
     for idx, e in enumerate(ws_entries, 1):
         w_up = _html.escape(e["word"].upper())
         ak_list_html.append(
-            f'            <div class="ak-coord-item"><strong>{idx}. {w_up}:</strong> H{e["ans_row"]}-C{e["ans_col"]} ({e["ans_dir"]})</div>'
+            f'            <div class="ak-coord-item"><strong>{idx}. {w_up}</strong> ({e["ans_dir"]})</div>'
         )
     ak_coords_html = "\n".join(ak_list_html)
 
@@ -1218,8 +1216,9 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       text-align: center;
       margin-bottom: 4px;
     }}
-    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID) */
+    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID - FULL WIDTH, KHÔNG ĐÁNH SỐ HÀNG/CỘT) */
     .ws-grid-wrap {{
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -1227,42 +1226,15 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       flex-grow: 1;
     }}
     .ws-table {{
+      width: 100%;
+      table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
       border: 2.5px solid #000000;
-      margin: 0 auto;
-    }}
-    .ws-idx-corner {{
-      width: 6mm;
-      height: 5.5mm;
-      background: #000000;
-      border-right: 1.5px solid #000000;
-      border-bottom: 1.5px solid #000000;
-    }}
-    .ws-idx-top {{
-      width: {cell_mm}mm;
-      height: 5.5mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 1.5px solid #000000;
-      border-bottom: 2px solid #000000;
-      background: #f1f5f9;
-    }}
-    .ws-idx-left {{
-      width: 6mm;
-      height: {cell_mm}mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 2px solid #000000;
-      border-bottom: 1.5px solid #000000;
-      background: #f1f5f9;
+      margin: 0;
     }}
     .ws-cell {{
-      width: {cell_mm}mm;
+      width: calc(100% / {grid_n});
       height: {cell_mm}mm;
       border-right: 1.6px solid #000000;
       border-bottom: 1.6px solid #000000;
@@ -1478,7 +1450,7 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       </tbody>
     </table>
     <div class="ak-coords-wrap">
-      <div class="ak-title">&#128273; ĐÁP ÁN VỊ TRÍ TỪ VỰNG TRONG BẢNG TRANG 1 (HÀNG &times; CỘT &amp; HƯỚNG)</div>
+      <div class="ak-title">&#128273; ĐÁP ÁN TỪ VỰNG TRONG BẢNG TRANG 1 (HƯỚNG TÌM)</div>
       <div class="ak-coords-grid">
 {ak_coords_html}
       </div>
@@ -1620,8 +1592,8 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
         log_message(f"Sent general info message to chat_id {chat_id}")
         await asyncio.sleep(0.5)
 
-        vocab_text = f"*TỪ VỰNG MỚI - {result_data['report_date']}*\n" + "\n".join(
-            f"• `{k}`: {v}" for k, v in result_data['new_vocabulary'].items()
+        vocab_text = "\n".join(
+            f"{k}: {v}" for k, v in result_data['new_vocabulary'].items()
         )
         if result_data['new_vocabulary']:
             log_message(f"Sending vocabulary message to chat_id {chat_id}: {vocab_text[:100]}...")
@@ -1656,22 +1628,6 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
 
         is_padded = vocab_sources and len(vocab_sources) > 1
         total_practice_words = sum(s[1] for s in vocab_sources) if vocab_sources else len(result_data.get('new_vocabulary', {}))
-
-        # Gửi Đáp Án Tìm Từ bằng tin nhắn riêng trên Telegram cho Phụ huynh kiểm tra (không in vào tờ PDF của bé)
-        practice_items = result_data.get('practice_vocabulary', [])
-        if practice_items:
-            try:
-                _, _, ws_entries_ak, _ = build_word_search_grid(
-                    practice_items,
-                    seed_str=f"{result_data.get('report_date', '')}_{result_data.get('lesson_title', '')}"
-                )
-                ak_lines = [f"*🔑 ĐÁP ÁN GAME TÌM TỪ - {result_data['report_date']} (Dành cho Phụ huynh)*"]
-                for idx_ak, e_ak in enumerate(ws_entries_ak, 1):
-                    ak_lines.append(f"{idx_ak}. `{e_ak['word'].upper()}`: Hàng {e_ak['ans_row']}, Cột {e_ak['ans_col']} ({e_ak['ans_dir']})")
-                await safe_send_message(bot, chat_id, "\n".join(ak_lines))
-                await asyncio.sleep(0.5)
-            except Exception as ak_err:
-                log_message(f"Warning sending answer key message: {ak_err}")
 
         # Chỉ gửi thêm duy nhất file PDF tập chép A4 chuẩn in (không gửi file text quizlet)
         if worksheet_pdf and os.path.exists(worksheet_pdf):
