@@ -85,8 +85,9 @@
       text-align: center;
       margin-bottom: 4px;
     }
-    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID) */
+    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID - FULL WIDTH, KHÔNG ĐÁNH SỐ HÀNG/CỘT) */
     .ws-grid-wrap {
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -94,49 +95,22 @@
       flex-grow: 1;
     }
     .ws-table {
+      width: 100%;
+      table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
       border: 2.5px solid #000000;
-      margin: 0 auto;
-    }
-    .ws-idx-corner {
-      width: 6mm;
-      height: 5.5mm;
-      background: #000000;
-      border-right: 1.5px solid #000000;
-      border-bottom: 1.5px solid #000000;
-    }
-    .ws-idx-top {
-      width: 11.34mm;
-      height: 5.5mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 1.5px solid #000000;
-      border-bottom: 2px solid #000000;
-      background: #f1f5f9;
-    }
-    .ws-idx-left {
-      width: 6mm;
-      height: 11.34mm;
-      font-size: 10px;
-      font-weight: 900;
-      text-align: center;
-      vertical-align: middle;
-      border-right: 2px solid #000000;
-      border-bottom: 1.5px solid #000000;
-      background: #f1f5f9;
+      margin: 0;
     }
     .ws-cell {
-      width: 11.34mm;
-      height: 11.34mm;
+      width: calc(100% / 15);
+      height: 12.2mm;
       border-right: 1.6px solid #000000;
       border-bottom: 1.6px solid #000000;
       text-align: center;
       vertical-align: middle;
       font-family: "Consolas", "Courier New", "Segoe UI", monospace;
-      font-size: 16.1px;
+      font-size: 18.1px;
       font-weight: 900;
       color: #000000;
       user-select: none;
@@ -359,23 +333,23 @@
       </tbody>
     </table>
     <div class="ak-coords-wrap">
-      <div class="ak-title">&#128273; ĐÁP ÁN VỊ TRÍ TỪ VỰNG TRONG BẢNG TRANG 1 (HÀNG &times; CỘT &amp; HƯỚNG)</div>
+      <div class="ak-title">&#128273; ĐÁP ÁN TỪ VỰNG TRONG BẢNG TRANG 1 (HƯỚNG TÌM)</div>
       <div class="ak-coords-grid">
-            <div class="ak-coord-item"><strong>1. MARBLE:</strong> H10-C2 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>2. FAVOURITE:</strong> H4-C1 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>3. FUN:</strong> H9-C13 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>4. BALL:</strong> H12-C1 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>5. BAT:</strong> H1-C7 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>6. DOLL:</strong> H2-C1 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>7. GAME:</strong> H15-C10 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>8. KITE:</strong> H6-C5 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>9. PLANE:</strong> H7-C9 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>10. TEDDY BEAR:</strong> H6-C15 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>11. TRAIN:</strong> H6-C2 (↘ Chéo)</div>
-            <div class="ak-coord-item"><strong>12. POSTER:</strong> H1-C10 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>13. BOARD:</strong> H13-C8 (→ Ngang)</div>
-            <div class="ak-coord-item"><strong>14. CHAIR:</strong> H4-C12 (↓ Dọc)</div>
-            <div class="ak-coord-item"><strong>15. COOL:</strong> H3-C12 (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>1. MARBLE</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>2. FAVOURITE</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>3. FUN</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>4. BALL</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>5. BAT</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>6. DOLL</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>7. GAME</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>8. KITE</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>9. PLANE</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>10. TEDDY BEAR</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>11. TRAIN</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>12. POSTER</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>13. BOARD</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>14. CHAIR</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>15. COOL</strong> (→ Ngang)</div>
       </div>
     </div>
   </div>
@@ -401,22 +375,21 @@
     <div class="ws-grid-wrap">
       <table class="ws-table">
         <tbody>
-          <tr><th class="ws-idx-corner"></th><th class="ws-idx-top">1</th><th class="ws-idx-top">2</th><th class="ws-idx-top">3</th><th class="ws-idx-top">4</th><th class="ws-idx-top">5</th><th class="ws-idx-top">6</th><th class="ws-idx-top">7</th><th class="ws-idx-top">8</th><th class="ws-idx-top">9</th><th class="ws-idx-top">10</th><th class="ws-idx-top">11</th><th class="ws-idx-top">12</th><th class="ws-idx-top">13</th><th class="ws-idx-top">14</th><th class="ws-idx-top">15</th></tr>
-          <tr><th class="ws-idx-left">1</th><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">R</td></tr>
-          <tr><th class="ws-idx-left">2</th><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">K</td></tr>
-          <tr><th class="ws-idx-left">3</th><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td></tr>
-          <tr><th class="ws-idx-left">4</th><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">V</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">F</td></tr>
-          <tr><th class="ws-idx-left">5</th><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">S</td></tr>
-          <tr><th class="ws-idx-left">6</th><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">K</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="1">T</td></tr>
-          <tr><th class="ws-idx-left">7</th><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">E</td></tr>
-          <tr><th class="ws-idx-left">8</th><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">D</td></tr>
-          <tr><th class="ws-idx-left">9</th><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">D</td></tr>
-          <tr><th class="ws-idx-left">10</th><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">Y</td></tr>
-          <tr><th class="ws-idx-left">11</th><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">B</td></tr>
-          <tr><th class="ws-idx-left">12</th><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">E</td></tr>
-          <tr><th class="ws-idx-left">13</th><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">A</td></tr>
-          <tr><th class="ws-idx-left">14</th><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">R</td></tr>
-          <tr><th class="ws-idx-left">15</th><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">W</td></tr>
+          <tr><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">R</td></tr>
+          <tr><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">K</td></tr>
+          <tr><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td></tr>
+          <tr><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">V</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">F</td></tr>
+          <tr><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">S</td></tr>
+          <tr><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">K</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="1">T</td></tr>
+          <tr><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">E</td></tr>
+          <tr><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">D</td></tr>
+          <tr><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">F</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">D</td></tr>
+          <tr><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">Y</td></tr>
+          <tr><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">B</td></tr>
+          <tr><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">E</td></tr>
+          <tr><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">A</td></tr>
+          <tr><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">R</td></tr>
+          <tr><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">W</td></tr>
         </tbody>
       </table>
     </div>
