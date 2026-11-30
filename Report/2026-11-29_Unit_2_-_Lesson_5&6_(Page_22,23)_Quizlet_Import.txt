@@ -1,0 +1,15 @@
+bat	gậy bóng chày
+ball	quả bóng
+game	trò chơi
+train	xe lửa
+elephant	con voi
+egg	quả trứng
+fish	con cá
+goat	con dê
+frog	con ếch
+hat	cái mũ
+flower	bông hoa
+gift	món quà
+horse	con ngựa
+marble	viên bi
+favourite	yêu thích
