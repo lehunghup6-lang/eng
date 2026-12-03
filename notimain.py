@@ -1688,8 +1688,8 @@ def clean_student_comment(raw_comment):
     if not raw_comment:
         return ""
     c = str(raw_comment)
-    # Cắt bỏ phần nhận xét của các học sinh tiếp theo nếu bị dính
-    c = re.split(r'(?:\n|\s{2,}|(?<=[.!?”]))\s*(?:\.\s*)?(?:Hà Chi|Hoàng Vũ|Gia Hưng|Bảo Hân|Quốc Đạt|Minh Khang|Tuấn Minh|Khánh An|Bảo Ngọc|Gia Bảo|Trân trọng cảm ơn)\s*[:：!]?', c)[0]
+    # Cắt bỏ phần nhận xét của các học sinh tiếp theo nếu bị dính (kể cả khi đánh số 1., 2., 3.)
+    c = re.split(r'(?:\n|\s{2,}|(?<=[.!?”]))\s*(?:\d+\.\s*|\.\s*)?(?:Hà Chi|Hoàng Vũ|Gia Hưng|Bảo Hân|Quốc Đạt|Tiến Dũng|Mai Chi|Minh Khang|Tuấn Minh|Khánh An|Bảo Ngọc|Gia Bảo|Trân trọng cảm ơn)\s*[:：!]?', c)[0]
     c = re.sub(r'\(\s*Nhận xét\s*', ' ', c, flags=re.IGNORECASE)
     c = re.sub(r'\s*học sinh\s*\)', ' ', c, flags=re.IGNORECASE)
     c = re.sub(r'Page\s*\|\s*\d+', ' ', c, flags=re.IGNORECASE)
@@ -1700,18 +1700,27 @@ def clean_extracted_vocabulary(vocab_dict):
     if not isinstance(vocab_dict, dict):
         return {}
     bad_exact = {
-        'class', 'lesson', 'date', 'skills', 'link', 'links', 'audio', 'phonic', 'phonics',
-        'words', 'grammar', 'summary', 'homework', 'comments', 'running content', 'warm up',
-        'opener', 'vocabulary', 'communication', 'reading', 'speaking', 'listening', 'writing',
+        'class', 'lesson', 'date', 'skills', 'skill', 'link', 'links', 'audio', 'phonic', 'phonics',
+        'words', 'word', 'grammar', 'summary', 'homework', 'homework check', 'comments', 'comment',
+        'running content', 'warm up', 'warm-up', 'opener', 'vocabulary', 'communication',
+        'reading', 'speaking', 'listening', 'writing', 'listen', 'speak', 'read', 'write',
         'activity', 'activities', 'wrap-up', 'wrap up', 'page', 'wb page', '- wb page',
+        'learning objectives', 'learning objective', 'objectives', 'objective',
+        'introduction', 'body', 'conclusion', 'preparation', 'project',
+        'class book', 'workbook', 'extra exercise', 'online practice', 'mystery box', 'i mystery box',
+        'before you watch', 'while you watch', 'after you watch', 'check', 'circle', 'watch',
+        'prague', 'czech republic', 'czech', 'cec', 'quizlet', 'look', 'es1l',
         'minh huy', 'ha chi', 'hà chi', 'hoang vu', 'hoàng vũ', 'gia hung', 'gia hưng',
-        'bao han', 'bảo hân', 'quoc dat', 'quốc đạt', 'ng', 'chi', 'huy', 'i mystery box',
-        'mystery box', 'online practice', 'extra exercise'
+        'bao han', 'bảo hân', 'quoc dat', 'quốc đạt', 'tien dung', 'tiến dũng', 'mai chi',
+        'ng', 'chi', 'huy', 'tricky words', 'new words', 'words set', 'blend sounds', 'arm blending', 'dot blending'
     }
+    # Chỉ chặn các chuỗi con tuyệt đối không bao giờ xuất hiện trong từ vựng hợp lệ
+    # (KHÔNG chặn 'box', 'class', 'read', 'write' vì sẽ xóa nhầm 'box', 'classroom', 'classmate', 'bread', 'read a book'!)
     bad_substrings = [
-        'class', 'lesson', 'date', 'skill', 'phonic', 'grammar', 'homework', 'comment',
-        'page', 'unit', 'mystery', 'box', 'minh huy', 'exercise', 'practice', 'workbook',
-        'http', 'www', 'listen', 'speak', 'read', 'write'
+        'http', 'www.', 'homework', 'workbook', 'extra exercise', 'online practice',
+        'minh huy', 'mystery box', 'learning objective', 'running content', 'class book',
+        'czech', 'prague', 'before you watch', 'while you watch', 'after you watch',
+        'comment', 'phonic', 'grammar', 'quizlet'
     ]
     cleaned = {}
     for k, v in vocab_dict.items():
@@ -1719,7 +1728,7 @@ def clean_extracted_vocabulary(vocab_dict):
             continue
         w = re.sub(r'^[^a-zA-Z]+|[^a-zA-Z]+$', '', str(k)).strip().lower()
         w = re.sub(r'\s+', ' ', w)
-        if not w or len(w) > 22 or not re.match(r'^[a-z]+(?:[\s\-][a-z]+){0,2}$', w):
+        if not w or len(w) > 24 or not re.match(r'^[a-z]+(?:[\s\-][a-z]+){0,2}$', w):
             continue
         if w in bad_exact or any(b in w for b in bad_substrings):
             continue
@@ -1731,10 +1740,153 @@ def clean_extracted_vocabulary(vocab_dict):
         # Nếu nghĩa bị dính từ tiếng Anh viết hoa của cột bên cạnh (VD: "bảng Chair", "bàn học/bàn làm việc Poster")
         m = re.sub(r'\s+[A-Z][a-zA-Z\s\-]*$', '', m).strip()
         m = re.sub(r'\s+\d+\.?$', '', m).strip()
-        if not m or len(m) > 38 or any(bad_m in m.lower() for bad_m in ['hôm nay', 'buổi học', 'học sinh', 'con đã', 'bài tập']):
+        if not m or len(m) > 42 or any(bad_m in m.lower() for bad_m in ['hôm nay', 'buổi học', 'học sinh', 'con đã', 'bài tập về nhà']):
             continue
         cleaned[w] = m
     return cleaned
+
+_CURRICULUM_KW_CACHE = None
+
+def load_curriculum_keywords():
+    """Tải kho từ khóa chủ đề chuẩn của giáo trình E1 (Look 1) để đảm bảo không bao giờ bỏ sót từ khóa quan trọng."""
+    global _CURRICULUM_KW_CACHE
+    if _CURRICULUM_KW_CACHE is not None:
+        return _CURRICULUM_KW_CACHE
+    kw = {
+        'museum': 'bảo tàng',
+        'toy museum': 'bảo tàng đồ chơi',
+        'school trip': 'chuyến đi thực tế',
+        'trip': 'chuyến đi',
+        'presentation': 'bài thuyết trình',
+        'kick': 'đá',
+        'share': 'chia sẻ',
+        'dinosaur': 'khủng long',
+        'scary': 'đáng sợ',
+        'painting': 'bức tranh vẽ',
+        'artist': 'họa sĩ',
+        'savanna': 'thảo nguyên',
+        'waterhole': 'hố nước',
+        'scarecrow': 'bù nhìn rơm',
+        'sandcastle': 'lâu đài cát',
+        'snorkel': 'ống thở lặn',
+        'flippers': 'chân vịt lặn',
+        'festival': 'lễ hội',
+        'uniform': 'đồng phục',
+        'stall': 'gian hàng',
+    }
+    try:
+        repo_dir = os.path.dirname(os.path.abspath(__file__))
+        kw_path = os.path.join(repo_dir, 'e1_curriculum_keywords.json')
+        if os.path.exists(kw_path):
+            with open(kw_path, 'r', encoding='utf-8') as f:
+                loaded = json.load(f)
+            if isinstance(loaded, dict):
+                for k, v in loaded.items():
+                    if k and v:
+                        kw[str(k).strip().lower()] = str(v).strip()
+    except Exception as e:
+        log_message(f"Warning loading e1_curriculum_keywords.json: {e}")
+    _CURRICULUM_KW_CACHE = kw
+    return _CURRICULUM_KW_CACHE
+
+def enrich_important_keywords(vocab_dict, pdf_text, lesson_title=""):
+    """
+    Lưới an toàn chống bỏ sót từ khóa chủ đề quan trọng (chạy sau cả Gemini lẫn Fallback Regex):
+    1. Tách từ gốc quan trọng từ các cụm từ chủ đề đã có (VD: 'toy museum' -> thêm 'museum', 'school trip' -> thêm 'trip').
+    2. Quét phần nội dung bài học (tiêu đề, mục tiêu, dự án, video, câu chuyện, bài mẫu - TRƯỚC Homework/Comments)
+       đối chiếu với kho từ khóa chương trình Look 1: từ chủ đề xuất hiện trong tiêu đề/mục tiêu/dự án hoặc lặp >= 2 lần
+       sẽ tự động được bổ sung kèm nghĩa tiếng Việt chuẩn.
+    3. Quét thêm các từ khóa mới có giải nghĩa song ngữ 'word (nghĩa tiếng Việt)' trong bài mẫu / dự án.
+    """
+    enriched = dict(vocab_dict) if isinstance(vocab_dict, dict) else {}
+    if not pdf_text and not lesson_title:
+        return enriched
+
+    kw_map = load_curriculum_keywords()
+
+    # Các từ quá phổ thông / hay xuất hiện ngẫu nhiên trong lời hướng dẫn tiếng Anh của cô giáo -> không tự đoán thêm
+    skip_auto_add = {
+        'a', 'an', 'i', 'in', 'on', 'under', 'up', 'go', 'no', 'he', 'we', 'my', 'this', 'that',
+        'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+        'red', 'blue', 'yellow', 'green', 'black', 'white', 'orange', 'pink', 'brown', 'purple', 'gray',
+        'big', 'small', 'old', 'new', 'good', 'great', 'happy', 'fun', 'real', 'slow', 'tiny', 'hot',
+        'day', 'night', 'man', 'woman', 'boy', 'girl', 'baby', 'mom', 'mum', 'dad', 'friend', 'teacher', 'student',
+        'book', 'pen', 'paper', 'bag', 'box', 'hand', 'head', 'body', 'eye', 'ear', 'arm', 'leg', 'mouth',
+        'toy', 'toys', 'game', 'ball', 'play', 'read', 'write', 'make', 'look', 'see', 'run', 'jump', 'eat',
+        'hello', 'please', 'sorry', 'thank you', 'here you are', 'stand up', 'sit down',
+        'open your book', 'close your book', 'video', 'photo', 'story', 'song', 'picture', 'food', 'water', 'house',
+        'next to', 'inside', 'outside', 'light blue', 'dark blue', 'never give up', 'jump out', 'model', 'shape',
+        'circle', 'bear'
+    }
+
+    # 1. Isolating lesson content BEFORE the real Homework (Bài tập về nhà) & Comments
+    content_only = re.split(
+        r'(?:^|\n|\t)\s*Homework(?!\s+check\b)\s*(?:\([^)]*\))?\s*[:：]?|(?:^|\n|\t)\s*Comments\s*(?:\(|:)|(?:^|\n|\t)\s*Nhận xét\s*học sinh',
+        pdf_text or "",
+        maxsplit=1,
+        flags=re.IGNORECASE
+    )[0]
+    # Bỏ đoạn 'Homework check' ở Warm up để không quét nhầm nhận xét bài tập cũ
+    content_clean = re.sub(
+        r'Homework\s+check[\s\S]*?(?=Running\s+Content|Nội\s+dung\s+chính|\n\s*Ôn\s+tập|\Z)',
+        ' ',
+        content_only,
+        flags=re.IGNORECASE
+    )
+
+    theme_lines = [lesson_title or ""]
+    for ln in content_clean.splitlines():
+        lns = ln.strip()
+        if any(tag in lns.lower() for tag in (
+            'lesson', 'objective', 'project', 'dự án', 'watch a video', 'xem video',
+            'story', 'reading', 'write about', 'presentation', 'thuyết trình',
+            'school trip', 'topic', 'theme', 'talk about', 'use new words'
+        )):
+            theme_lines.append(lns)
+    theme_text = "\n".join(theme_lines).lower()
+    body_text = (lesson_title + "\n" + content_clean).lower()
+
+    # 2. Quét kho từ khóa chương trình Look 1 theo thứ tự ưu tiên cụm từ dài trước -> từ đơn sau
+    sorted_kws = sorted(kw_map.keys(), key=lambda x: (-len(x.split()), -len(x)))
+    added_auto = []
+    for kw in sorted_kws:
+        if kw in enriched or kw in skip_auto_add or len(kw) < 3:
+            continue
+        # Chỉ tự bổ sung nếu xuất hiện đúng nguyên từ (word boundary)
+        pat = r'(?<![a-z])' + re.escape(kw) + r'(?:s|es)?(?![a-z])'
+        in_theme = bool(re.search(pat, theme_text))
+        count_body = len(re.findall(pat, body_text))
+        if in_theme or count_body >= 2:
+            enriched[kw] = kw_map[kw]
+            added_auto.append(kw)
+            if len(added_auto) >= 6:
+                break
+
+    # 3. Tách từ gốc quan trọng từ các cụm từ chủ đề đã có (VD: 'toy museum' -> 'museum', 'school trip' -> 'trip')
+    trivial_parts = {
+        'toy', 'school', 'day', 'light', 'dark', 'long', 'short', 'black', 'brown', 'blue',
+        'sun', 'ice', 'beach', 'fruit', 'clothes', 'living', 'dining', 'pencil', 'family',
+        'town', 'center', 'room', 'tree', 'bear', 'ball', 'hat', 'book', 'your', 'my', 'the', 'and', 'with', 'play', 'fly', 'make', 'paint', 'read', 'sing', 'write'
+    }
+    for phrase in list(enriched.keys()):
+        if ' ' in phrase:
+            for part in phrase.split():
+                if len(part) >= 4 and part not in enriched and part not in skip_auto_add and part not in trivial_parts and part in kw_map:
+                    enriched[part] = kw_map[part]
+                    added_auto.append(part)
+
+    # 4. Quét các từ khóa có chú thích song ngữ tường minh dạng ‘word (nghĩa tiếng Việt)’ trong bài học
+    for m_gloss in re.finditer(r"[‘'\"]([A-Za-z][a-zA-Z\-]{2,18}(?:\s+[a-zA-Z\-]{2,14})?)\s*\(([^()]{2,30})\)[’'\"]", content_clean):
+        w_cand = m_gloss.group(1).strip().lower()
+        m_cand = m_gloss.group(2).strip()
+        if w_cand not in enriched and w_cand not in skip_auto_add and re.search(r'[àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]', m_cand.lower()):
+            enriched[w_cand] = m_cand
+            added_auto.append(w_cand)
+
+    enriched = clean_extracted_vocabulary(enriched)
+    if added_auto:
+        log_message(f"Auto-enriched important topic keywords: {', '.join(dict.fromkeys(added_auto))}")
+    return enriched
 
 # Fallback parser trực tiếp từ nội dung văn bản PDF khi Gemini gặp lỗi hạn ngạch (429/504)
 def parse_report_from_text(pdf_text, date_str, pdf_links=None):
@@ -1749,19 +1901,29 @@ def parse_report_from_text(pdf_text, date_str, pdf_links=None):
             lesson_title = clean_lesson_title(m_unit.group(1), date_str)
 
     comments = ""
-    m_comment = re.search(r'Minh Huy\s*[:：]\s*([\s\S]*?)(?=\n\s*(?:\.\s*)?[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,3}\s*[:：]|\n\s*Trân trọng|\Z)', pdf_text)
+    m_comment = re.search(r'(?:\d+\.\s*)?Minh Huy\s*[:：]\s*([\s\S]*?)(?=\n\s*(?:\d+\.\s*|\.\s*)?[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹ]+){0,3}\s*[:：]|\n\s*Trân trọng|\Z)', pdf_text)
     if m_comment:
         comments = clean_student_comment(m_comment.group(1))
 
     homework = ""
-    m_hw = re.search(r'Homework\s*(?:\([^)]*\))?\s*([\s\S]*?)(?=Comments|Nhận xét|\n\s*Minh Huy\s*[:：]|\Z)', pdf_text, re.IGNORECASE)
-    if m_hw:
-        hw_raw = re.sub(r'Page\s*\|\s*\d+', ' ', m_hw.group(1))
+    # Tuyệt đối không khớp nhầm 'Homework check (Kiểm tra bài tập về nhà)' ở đầu trang
+    hw_matches = list(re.finditer(
+        r'(?:^|\n|\t)\s*Homework(?!\s+check\b)\s*(?:\([^)]*\))?\s*[:：]?\s*([\s\S]*?)(?=(?:^|\n|\t)\s*Comments|(?:^|\n|\t)\s*Nhận xét|\n\s*(?:\d+\.\s*)?Minh Huy\s*[:：]|\Z)',
+        pdf_text,
+        re.IGNORECASE
+    ))
+    if hw_matches:
+        hw_raw = re.sub(r'Page\s*\|\s*\d+', ' ', hw_matches[-1].group(1))
         homework = re.sub(r'\s+', ' ', hw_raw).strip()
 
     vocab = {}
-    # Chỉ quét từ vựng trong phần nội dung bài học (trước phần Homework / Comments)
-    content_Before_hw = re.split(r'Homework\s*(?:\(|:)|Comments\s*(?:\(|:)|Minh Huy\s*[:：]', pdf_text, maxsplit=1, flags=re.IGNORECASE)[0]
+    # Chỉ quét từ vựng trong phần nội dung bài học (trước phần Homework (Bài tập về nhà) / Comments)
+    content_Before_hw = re.split(
+        r'(?:^|\n|\t)\s*Homework(?!\s+check\b)\s*(?:\([^)]*\))?\s*[:：]?|(?:^|\n|\t)\s*Comments\s*(?:\(|:)|(?:\d+\.\s*)?Minh Huy\s*[:：]',
+        pdf_text,
+        maxsplit=1,
+        flags=re.IGNORECASE
+    )[0]
     for line in content_Before_hw.splitlines():
         line = line.strip()
         if not line or len(line) > 140:
@@ -1782,7 +1944,8 @@ def parse_report_from_text(pdf_text, date_str, pdf_links=None):
     # Đối chiếu thêm danh sách từ vựng trong phần Homework ("Danh sách từ vựng: a, b, c")
     m_hw_words = re.search(r'Danh sách từ vựng\s*[:：]?\s*([a-zA-Z,\s\-]+?)(?=\n|\-\s*Yêu cầu|$)', pdf_text, re.IGNORECASE)
     if m_hw_words:
-        known_map = {'a': 'một', 'an': 'một', 'crayon': 'bút màu sáp', 'eraser': 'cục tẩy', 'pencil case': 'hộp bút', 'poster': 'tranh treo tường', 'board': 'bảng', 'chair': 'ghế', 'desk': 'bàn học'}
+        known_map = dict(load_curriculum_keywords())
+        known_map.update({'a': 'một', 'an': 'một', 'crayon': 'bút màu sáp', 'eraser': 'cục tẩy', 'pencil case': 'hộp bút', 'poster': 'tranh treo tường', 'board': 'bảng', 'chair': 'ghế', 'desk': 'bàn học'})
         if os.path.exists(VOCAB_FILE):
             try:
                 with open(VOCAB_FILE, 'r', encoding='utf-8') as vf:
@@ -1796,12 +1959,15 @@ def parse_report_from_text(pdf_text, date_str, pdf_links=None):
             if hw_w_clean and hw_w_clean not in vocab and hw_w_clean in known_map:
                 vocab[hw_w_clean] = known_map[hw_w_clean]
 
+    # Lưới an toàn: Bổ sung các từ khóa chủ đề quan trọng (VD: museum, toy museum, school trip, kick...)
+    vocab = enrich_important_keywords(vocab, pdf_text, lesson_title)
+
     # Trích xuất cấu trúc câu cơ bản từ bài học
     structures = {}
     for q_match in re.findall(r'[“"]([^”"]*?\?)[”"]', content_Before_hw):
         q_clean = q_match.strip()
         if 5 <= len(q_clean) <= 50:
-            if "Is it a" in q_clean:
+            if "Is it a" in q_clean or "Is this your" in q_clean:
                 structures[q_clean] = ["Yes, it is.", "No, it isn't."]
             elif "What's this" in q_clean or "What is this" in q_clean:
                 structures[q_clean] = "It's a/an + noun."
@@ -1809,6 +1975,9 @@ def parse_report_from_text(pdf_text, date_str, pdf_links=None):
                 structures[q_clean] = "Here you are."
             else:
                 structures[q_clean] = ""
+    if not structures:
+        if re.search(r'This is my\b', content_Before_hw, re.IGNORECASE):
+            structures["This is my ..."] = "It's [color]. I can play with it."
 
     log_message(f"Fallback extracted: title='{lesson_title}', vocab_count={len(vocab)}")
     return {
@@ -1821,30 +1990,51 @@ def parse_report_from_text(pdf_text, date_str, pdf_links=None):
         "student_comments_minh_huy": comments or "Không có nhận xét riêng trong báo cáo."
     }
 
-# Get available Gemini model
+# Get available Gemini model (strictly TEXT generation models only - never TTS/audio/image/deprecated)
 def get_available_model(attempt=0):
     candidate_order = [
-        'gemini-2.5-flash',
-        'gemini-2.5-flash-lite',
-        'gemini-2.0-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-3.1-flash-lite',
         'gemini-3.5-flash',
-        'gemini-3.5-flash-lite'
+        'gemini-3-flash-preview',
+        'gemini-2.5-flash'
     ]
+    blocked_tokens = (
+        'tts', 'audio', 'image', 'imagen', 'veo', 'embed', 'aqa',
+        'vision', 'robotics', 'computer', 'learnlm', 'omni',
+        '2.0-flash', '2.5-flash-lite'
+    )
     try:
-        models = [model.name for model in genai.list_models() if 'generateContent' in model.supported_generation_methods]
-        log_message(f"Available Gemini models count: {len(models)}")
+        all_models = [
+            model.name for model in genai.list_models()
+            if 'generateContent' in model.supported_generation_methods
+        ]
+        text_models = [
+            m for m in all_models
+            if not any(bt in m.lower() for bt in blocked_tokens)
+        ]
+        log_message(f"Available Gemini text models count: {len(text_models)} (total: {len(all_models)})")
         if attempt < len(candidate_order):
             target = candidate_order[attempt]
-            for m in models:
-                if target in m:
+            exact_name = f"models/{target}"
+            if exact_name in text_models:
+                return exact_name
+            for m in text_models:
+                if m.startswith(f"models/{target}-"):
                     return m
-        for m in models:
+        # Fallback to any remaining safe flash text model not yet tried
+        for target in candidate_order:
+            exact_name = f"models/{target}"
+            if exact_name in text_models:
+                return exact_name
+        for m in text_models:
             if 'flash' in m.lower():
                 return m
-        return models[0] if models else 'models/gemini-2.5-flash'
+        return text_models[0] if text_models else 'models/gemini-3.5-flash'
     except Exception as e:
         log_message(f"Failed to list models: {str(e)}")
-        return 'models/gemini-2.5-flash'
+        fallback_idx = min(attempt, len(candidate_order) - 1)
+        return f"models/{candidate_order[fallback_idx]}"
 
 # Fix invalid report date
 def fix_report_date(date_str, fallback_date):
@@ -2149,26 +2339,31 @@ def process_report():
             You are an AI extractor that **must** output in strict JSON format with no extra text, comments, or markdown. The output must be a valid JSON object. Do not wrap the JSON in code blocks or add any explanation. If you cannot extract information, return "cannot find info" for strings or {} or [] for objects/arrays.
             Extract from the given text:
             {
-              "new_vocabulary": {},  // Dictionary of official vocabulary words/phrases taught in this lesson (key: word/phrase in lowercase, value: meaning in Vietnamese, must not be empty)
-              "sentence_structures": {},  // Dictionary of question-answer pairs (key: question, value: answer or list of answers if multiple, no null values)
+              "new_vocabulary": {},  // Dictionary of ALL official vocabulary words AND important topic/theme/project/video/story keywords taught in this lesson (key: word/phrase in lowercase, value: concise meaning in Vietnamese, must not be empty)
+              "sentence_structures": {},  // Dictionary of sentence structures / Q&A patterns taught or practiced in this lesson (key: pattern or question, value: example/answer or list of answers, no null values)
               "report_date": "",  // Report date in YYYY-MM-DD (if not found, use date from input JSON)
               "lesson_title": "",  // Lesson title (if not found, "cannot find info")
-              "homework": "",  // Homework description with any associated links (if not found, "cannot find info")
+              "homework": "",  // Homework description from the final 'Homework (Bài tập về nhà)' section ONLY — NEVER copy 'Homework check (Kiểm tra bài tập về nhà)' from Warm up!
               "links": [],  // List of all URLs found in the content (e.g., homework links, YouTube videos)
-              "student_comments_minh_huy": ""  // Comments about student Minh Huy (if not found, "cannot find info")
+              "student_comments_minh_huy": ""  // Comments about student Minh Huy ONLY (if not found, "cannot find info")
             }
-            CRITICAL RULES FOR new_vocabulary:
-            - ONLY extract words listed explicitly in the lesson's vocabulary sections (such as 'Phonics', 'Words set', 'Từ vựng', 'Tricky words', 'New words', 'Vocabulary').
-            - DO NOT extract classroom activity skills, directions, or headings (e.g., 'listen', 'speak', 'read', 'write', 'reading', 'speaking', 'listening', 'phonics', 'tricky words', 'blend sounds', 'arm blending', 'dot blending').
-            - DO NOT extract words mentioned exclusively inside the teacher's comments for other individual students (e.g., from 'Comments' section of other kids).
-            - Every word in new_vocabulary must have a clear, accurate meaning in Vietnamese (e.g., {"quilt": "chăn bông"}).
-            For sentence_structures, map questions to answers (e.g., {"What is this?": "It's a pen."} or {"What are they?": ["They are scissors.", "They are books."]}). If no sentence structures found, return {}.
+            CRITICAL RULES FOR new_vocabulary (DO NOT MISS IMPORTANT TOPIC KEYWORDS!):
+            1. EXPLICIT VOCABULARY: Extract ALL words/phrases listed in vocabulary sections ('Phonics', 'Words set', 'Từ vựng', 'Ôn tập từ vựng', 'Tricky words', 'New words', 'Vocabulary', 'Danh sách từ vựng').
+            2. IMPORTANT THEME / TOPIC / VIDEO / STORY / READING / PROJECT KEYWORDS: Even if the teacher did NOT put them into the vocabulary list, you MUST ALSO extract the core English topic nouns, key verbs, and key descriptive words that are central to the lesson's theme, video, story, reading, or project (e.g., 'museum', 'toy museum', 'school trip', 'presentation', 'kick', 'share', 'dinosaur', 'scary', 'scarecrow', 'sandcastle', 'snorkel', 'festival').
+            3. COMPOUND-TO-ROOT RULE: Whenever a core compound topic phrase is central to the lesson (e.g., 'toy museum', 'school trip', 'kite festival', 'school uniform'), include BOTH the key root noun ('museum': 'bảo tàng', 'trip': 'chuyến đi', 'festival': 'lễ hội') AND the phrase ('toy museum': 'bảo tàng đồ chơi') so the child masters the important keyword.
+            4. STRICT ANTI-NOISE RULES:
+               - DO NOT extract report template headings or classroom activity instructions ('Warm up', 'Running Content', 'Learning Objectives', 'Skills', 'Listening', 'Speaking', 'Reading', 'Writing', 'Grammar', 'Vocabulary', 'Homework', 'Homework check', 'Comments', 'Introduction', 'Body', 'Conclusion', 'Preparation', 'Class book', 'Workbook', 'Extra Exercise', 'Before you watch', 'While you watch', 'After you watch', 'Project', 'Activity', 'Wrap-up', 'Check', 'Circle', 'Watch', 'Blend sounds').
+               - DO NOT extract proper names of students, teachers, cities, countries, or apps ('Minh Huy', 'Hà Chi', 'Prague', 'Czech Republic', 'CEC', 'Quizlet', 'Look 1').
+               - DO NOT extract basic function/filler words ('the', 'a', 'an', 'is', 'are', 'my', 'your', 'it', 'and', 'in', 'on', 'to', 'of', 'with', 'about', 'for', 'hello', 'name', 'today') UNLESS explicitly listed in the teacher's vocabulary/tricky-words table.
+               - DO NOT extract words mentioned exclusively inside another student's individual comment.
+            - Every word in new_vocabulary must have a clear, accurate, concise meaning in Vietnamese (e.g., {"museum": "bảo tàng", "toy museum": "bảo tàng đồ chơi"}).
+            For sentence_structures, include Q&A pairs (e.g., {"Is this your...?": ["Yes, it is.", "No, it isn't."]}) AND key speaking/writing patterns taught in the lesson (e.g., {"This is my ...": "It's [color]. I can play with it."}). If none found, return {}.
             Include all URLs (e.g., YouTube, Google Drive, Quizlet) in the links field, especially those related to homework.
             Use date from input JSON if report_date is not found in text.
             Ensure the output is a valid JSON object with all required fields.
             """
 
-            max_attempts = 3
+            max_attempts = 4
             extracted_data = None
             best_response = None
             if os.path.exists('Report'):
@@ -2193,7 +2388,7 @@ def process_report():
                 log_message(f"Using model: {model_name}")
                 try:
                     model = genai.GenerativeModel(model_name, system_instruction=system_prompt)
-                    response = model.generate_content(pdf_text)
+                    response = model.generate_content(pdf_text, request_options={"timeout": 45})
                     cleaned_text = clean_response_text(response.text)
                     cleaned_text = fix_invalid_json(cleaned_text)
                     log_message(f"Received API response (attempt {attempt + 1}): {cleaned_text[:100]}...")
@@ -2245,6 +2440,11 @@ def process_report():
             extracted_data['lesson_title'] = clean_lesson_title(extracted_data.get('lesson_title', ''), date_str)
             extracted_data['student_comments_minh_huy'] = clean_student_comment(extracted_data.get('student_comments_minh_huy', ''))
             extracted_data['new_vocabulary'] = clean_extracted_vocabulary(extracted_data.get('new_vocabulary', {}))
+            extracted_data['new_vocabulary'] = enrich_important_keywords(
+                extracted_data['new_vocabulary'],
+                pdf_text,
+                extracted_data['lesson_title']
+            )
 
             update_report_content_sheet(extracted_data, class_name, date_str, extracted_data['lesson_title'])
 
