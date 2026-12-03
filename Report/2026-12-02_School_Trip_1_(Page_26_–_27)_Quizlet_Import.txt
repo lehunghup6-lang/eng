@@ -1,15 +1,15 @@
 ball	quả bóng
-plane	máy bay
 game	trò chơi
-teddy bear	gấu bông
 bat	gậy bóng chày
-train	tàu hỏa
 doll	búp bê
-kite	con diều
 marble	viên bi
-elephant	con voi
-egg	quả trứng
-fish	con cá
-goat	con dê
-frog	con ếch
-hat	cái mũ
+plane	máy bay
+teddy bear	gấu bông
+train	tàu hỏa
+kite	con diều
+museum	bảo tàng
+toy museum	bảo tàng đồ chơi
+school trip	chuyến đi thực tế
+presentation	bài thuyết trình
+trip	chuyến đi
+kick	đá (bóng)
