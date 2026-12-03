@@ -2321,3 +2321,6 @@ Con giữ thái độ học tập tốt và nghiêm túc trong giờ học. Con 
 [2026-12-03 09:47:10] Saved processed2.json successfully
 [2026-12-03 09:47:10] Git repository detected
 [2026-12-03 09:47:10] Committing and pushing Report and vocab files to GitHub
+[2026-12-03 09:47:12] Pushed processed2.json, class_info_log2.txt, vocab_total.json, and Report/* successfully
+[2026-12-03 09:47:12] Closing WebDriver
+[2026-12-03 09:47:12] Script completed
