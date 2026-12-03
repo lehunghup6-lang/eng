@@ -1104,12 +1104,12 @@
     "Ngày mai mọi chuyện rồi sẽ ổn thôi."
   ],
   "cool": [
-    "That is a really cool bike.",
-    "Đó là một chiếc xe đạp thật ngầu."
+    "Your new pencil case is so cool!",
+    "Hộp bút mới của bạn trông thật ngầu!"
   ],
   "take care of": [
-    "Please take care of my dog.",
-    "Hãy chăm sóc chú chó giúp tôi nhé."
+    "Please take care of your books.",
+    "Hãy giữ gìn sách vở của em cẩn thận nhé."
   ],
   "carrot": [
     "Rabbits like to eat fresh carrots.",
@@ -1150,5 +1150,57 @@
   "elephant": [
     "The elephant has very big ears.",
     "Con voi có đôi tai rất to."
+  ],
+  "museum": [
+    "We went to a big museum.",
+    "Chúng tôi đã đến một bảo tàng lớn."
+  ],
+  "toy museum": [
+    "There are old dolls in the toy museum.",
+    "Có những con búp bê cổ trong bảo tàng đồ chơi."
+  ],
+  "school trip": [
+    "Our class went on a school trip.",
+    "Lớp chúng tôi đã đi một chuyến thực tế."
+  ],
+  "trip": [
+    "We had a fun trip together.",
+    "Chúng tôi đã có một chuyến đi vui vẻ cùng nhau."
+  ],
+  "presentation": [
+    "He gave a short presentation in class.",
+    "Cậu ấy có một bài thuyết trình ngắn trên lớp."
+  ],
+  "kick": [
+    "I can kick the ball very far.",
+    "Tớ có thể đá quả bóng đi rất xa."
+  ],
+  "share": [
+    "You can share my toys with me.",
+    "Bạn có thể chơi chung đồ chơi với tớ."
+  ],
+  "dinosaur": [
+    "I saw a big dinosaur at the museum.",
+    "Tớ đã thấy một con khủng long to ở bảo tàng."
+  ],
+  "scary": [
+    "That big dinosaur looks very scary.",
+    "Con khủng long to đó trông thật đáng sợ."
+  ],
+  "wood": [
+    "This old toy train is made of wood.",
+    "Đoàn tàu đồ chơi cũ này được làm bằng gỗ."
+  ],
+  "metal": [
+    "The toy plane is made of metal.",
+    "Chiếc máy bay đồ chơi được làm bằng kim loại."
+  ],
+  "old": [
+    "This is a very old teddy bear.",
+    "Đây là một chú gấu bông rất cũ."
+  ],
+  "new": [
+    "I have a new red kite.",
+    "Tớ có một chiếc diều màu đỏ mới."
   ]
 }
