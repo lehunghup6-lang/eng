@@ -1,21 +1,33 @@
 {
     "new_vocabulary": {
         "ball": "quả bóng",
-        "plane": "máy bay",
         "game": "trò chơi",
-        "teddy bear": "gấu bông",
         "bat": "gậy bóng chày",
-        "train": "tàu hỏa",
         "doll": "búp bê",
+        "marble": "viên bi",
+        "plane": "máy bay",
+        "teddy bear": "gấu bông",
+        "train": "tàu hỏa",
         "kite": "con diều",
-        "marble": "viên bi"
+        "museum": "bảo tàng",
+        "toy museum": "bảo tàng đồ chơi",
+        "school trip": "chuyến đi thực tế",
+        "presentation": "bài thuyết trình",
+        "trip": "chuyến đi",
+        "kick": "đá (bóng)"
     },
-    "sentence_structures": {},
+    "sentence_structures": {
+        "This is my ...": "It's [color]. I can play with it.",
+        "Is this your...?": [
+            "Yes, it is.",
+            "No, it isn't."
+        ]
+    },
     "report_date": "2026-12-02",
     "lesson_title": "School Trip 1 (Page 26 – 27)",
-    "homework": "check (Kiểm tra bài tập về nhà): động) - Hà Chi chưa làm bài tập - Tiến Dũng chưa làm sách Workbook (con đã hoàn thiện sau giờ học) Kính mong Quý phụ huynh nhắc nhở các con hoàn thành bài tập về nhà trước buổi học sau. Ôn tập từ vựng: Running Content Ball: quả bóng Plane: máy bay (Nội dung Game: trò chơi Teddy bear: gấu bông chính) Bat: gậy bóng chày Train: tàu hỏa Doll: búp bê Kite: con diều Marble: viên bi Watch a video about Toy Museum in Prague, Czech Republic (Xem video về Bảo tàng đồ chơi ở Prague, Cộng hòa Séc) Hoạt động: . Thầy cho các con xem video về bảo tàng đồ chơi ở Prague, Cộng hòa Séc. . Thầy đặt câu hỏi về các loại đồ chơi trong bảo tàng để các con trả lời. . Thầy cho các con thời gian làm bài trong sách và chữa bài cho các con. Use new words to talk about the Toy Museum. (Sử dụng từ mới để nói về bảo tàng đồ chơi) Hoạt động: . Thầy cùng các con trao đổi về bảo tàng đồ chơi. Project (Dự án) Write about my toy museum (Viết về bảo tàng đồ chơi của tôi) a. Introduction (Giới thiệu) - Trong phần này, các bạn cần viết về các thông tin như tên, tuổi, lớp và tên bài thuyết trình sẽ trình bày. - Ví dụ: Hello everybody. My name is ... I'm ... years old. I'm in class ES1L-2603/Look 1 at CEC Today I am going to read my presentation about my toy museum. b. Body (Thân bài) - Trong phần này, các bạn sẽ miêu tả về đồ các đồ chơi của mình bằng cách dựa vào 3 thông tin: đó là đồ chơi gì, đồ chơi đó có màu gì và các bạn làm gì với đồ chơi đó. - Ví dụ: This is my doll (Đây là búp bê của tôi) It's blue and pink (Nó có màu xanh dương và hồng) I can play with it (Tôi có thể chơi với nó) This is my ball. (Đây là quả bóng của tôi) It’s black and white. (Nó có màu đen và trắng) I can kick it/ play with it. (Tôi có thể đá nó/ chơi với nó) This is my teddy bear. (Đây là gấu bông của tôi) It’s brown and black. (Nó có màu nâu và đen) I can play with it. (Tôi có thể chơi với nó) c. Conclusion (Kết bài) d. Preparation (Chuẩn bị) - Các bạn cần chuẩn bị 3 món đồ chơi các bạn đã viết miêu tả trong phiếu dàn ý được phát và đem đến lớp vào buổi học sau để thuyết trình. - Ví dụ, các bạn viết về 3 đồ chơi ‘ball (quả bóng), doll (búp bê), teddy bear (gấu bông)’ thì các bạn cần đem đủ 3 đồ chơi này đến lớp để thuyết trình. Look 1 Page 26 (Class book) – P. 14-15 Page 27 . Before you watch. Look at the photo and circle (Trước khi xem video. Nhìn vòa bức ảnh và khoanh tròn) Hoạt động: . Giáo viên cho các con quan sát bức tranh. . Các con khoanh tròn vào từ thích hợp miêu tả bức tranh. 2. While you watch. What toys are in the video? Check (Trong khi xem video. Quan sát những đồ chơi nào có trong video) Hoạt động: . Giáo viên cho các con xem video. . Các con xem video và đánh dấu những đồ chơi xuất hiện trong video. 3. After you watch. Read and circle (Sau khi xem video. Đọc và khoanh vào từ đúng) Hoạt động: . Các con khoanh vào từ thích hợp trong câu. 4. Project. Hoạt động: . Giáo viên cùng các con chuẩn bị cho bài thuyết trình. . Giáo viên hướng dẫn các con các phần cần có trong bài thuyết trình. Các con hoàn thành bài tập sách: Homework (Bài tập về ● Workbook: Trang 21 nhà) ● Extra Exercise: School Trip 1",
+    "homework": "Các con hoàn thành bài tập sách: * Workbook: Trang 21 * Extra Exercise: School Trip 1",
     "links": [],
-    "student_comments_minh_huy": "Con giữ thái độ học tập tốt và nghiêm túc trong giờ học. Con đã làm tốt phần trả lời câu hỏi Yes, it is (Đúng vậy) và No, it isn't (Không phải), đồng thời nắm được cách sử dụng I can (Em có thể) và It's (Đó là/Nó là). Những kiến thức này sẽ giúp con tự tin hơn khi giới thiệu và trả lời các câu hỏi về những món đồ chơi trong dự án “Write about my toy museum” (Viết về bảo tàng đồ chơi của em). Con hãy tiếp tục luyện tập các mẫu câu hỏi và trả lời để chuẩn bị tốt cho dự án sắp tới nhé! Con cố gắng phát huy nhé! 3.",
+    "student_comments_minh_huy": "Con giữ thái độ học tập tốt và nghiêm túc trong giờ học. Con đã làm tốt phần trả lời câu hỏi Yes, it is (Đúng vậy) và No, it isn't (Không phải), đồng thời nắm được cách sử dụng I can (Em có thể) và It's (Đó là/Nó là). Những kiến thức này sẽ giúp con tự tin hơn khi giới thiệu và trả lời các câu hỏi về những món đồ chơi trong dự án “Write about my toy museum” (Viết về bảo tàng đồ chơi của em). Con hãy tiếp tục luyện tập các mẫu câu hỏi và trả lời để chuẩn bị tốt cho dự án sắp tới nhé! Con cố gắng phát huy nhé!",
     "class_name": "VQ2-E1L-2603",
     "report_url": "https://docs.google.com/viewer?url=https://docs.google.com/document/d/1mzSWDvtILn3Rc9jLeDSvMa-KBKIJeKmN/export?format=pdf",
     "total_vocabulary": [
@@ -3420,22 +3432,10 @@
             "sentence_vi": "Hãy sút quả bóng vào trong khung thành."
         },
         {
-            "word": "plane",
-            "meaning": "máy bay",
-            "sentence_en": "The toy plane flew through the air.",
-            "sentence_vi": "Chiếc máy bay đồ chơi bay lượn trên không."
-        },
-        {
             "word": "game",
             "meaning": "trò chơi",
             "sentence_en": "Let's play a board game together.",
             "sentence_vi": "Chúng mình cùng chơi một trò chơi nhé."
-        },
-        {
-            "word": "teddy bear",
-            "meaning": "gấu bông",
-            "sentence_en": "She sleeps with her soft teddy bear.",
-            "sentence_vi": "Cô bé đi ngủ cùng chú gấu bông mềm mại."
         },
         {
             "word": "bat",
@@ -3444,22 +3444,10 @@
             "sentence_vi": "Cậu ấy dùng gậy đánh trúng quả bóng."
         },
         {
-            "word": "train",
-            "meaning": "tàu hỏa",
-            "sentence_en": "The toy train runs on a track.",
-            "sentence_vi": "Đoàn tàu đồ chơi chạy trên đường ray."
-        },
-        {
             "word": "doll",
             "meaning": "búp bê",
             "sentence_en": "She dressed her favourite little doll.",
             "sentence_vi": "Cô bé mặc váy cho con búp bê yêu thích."
-        },
-        {
-            "word": "kite",
-            "meaning": "con diều",
-            "sentence_en": "The children flew a colourful kite.",
-            "sentence_vi": "Bọn trẻ thả một chiếc diều đầy màu sắc."
         },
         {
             "word": "marble",
@@ -3468,40 +3456,64 @@
             "sentence_vi": "Viên bi ve lăn tròn trên sàn nhà."
         },
         {
-            "word": "elephant",
-            "meaning": "con voi",
-            "sentence_en": "The elephant has very big ears.",
-            "sentence_vi": "Con voi có đôi tai rất to."
+            "word": "plane",
+            "meaning": "máy bay",
+            "sentence_en": "The toy plane flew through the air.",
+            "sentence_vi": "Chiếc máy bay đồ chơi bay lượn trên không."
         },
         {
-            "word": "egg",
-            "meaning": "quả trứng",
-            "sentence_en": "I had a boiled egg for breakfast.",
-            "sentence_vi": "Tôi đã ăn một quả trứng luộc vào bữa sáng."
+            "word": "teddy bear",
+            "meaning": "gấu bông",
+            "sentence_en": "She sleeps with her soft teddy bear.",
+            "sentence_vi": "Cô bé đi ngủ cùng chú gấu bông mềm mại."
         },
         {
-            "word": "fish",
-            "meaning": "con cá",
-            "sentence_en": "My grandfather caught three big fish.",
-            "sentence_vi": "Ông tôi đã câu được ba con cá to."
+            "word": "train",
+            "meaning": "tàu hỏa",
+            "sentence_en": "The toy train runs on a track.",
+            "sentence_vi": "Đoàn tàu đồ chơi chạy trên đường ray."
         },
         {
-            "word": "goat",
-            "meaning": "con dê",
-            "sentence_en": "The farmer keeps sheep and goats.",
-            "sentence_vi": "Người nông dân nuôi cừu và dê."
+            "word": "kite",
+            "meaning": "con diều",
+            "sentence_en": "The children flew a colourful kite.",
+            "sentence_vi": "Bọn trẻ thả một chiếc diều đầy màu sắc."
         },
         {
-            "word": "frog",
-            "meaning": "con ếch",
-            "sentence_en": "The green frog jumped into the pond.",
-            "sentence_vi": "Con ếch xanh nhảy xuống ao."
+            "word": "museum",
+            "meaning": "bảo tàng",
+            "sentence_en": "We went to a big museum.",
+            "sentence_vi": "Chúng tôi đã đến một bảo tàng lớn."
         },
         {
-            "word": "hat",
-            "meaning": "cái mũ",
-            "sentence_en": "Put your hat on before going out.",
-            "sentence_vi": "Đội mũ vào trước khi ra ngoài nhé."
+            "word": "toy museum",
+            "meaning": "bảo tàng đồ chơi",
+            "sentence_en": "There are old dolls in the toy museum.",
+            "sentence_vi": "Có những con búp bê cổ trong bảo tàng đồ chơi."
+        },
+        {
+            "word": "school trip",
+            "meaning": "chuyến đi thực tế",
+            "sentence_en": "Our class went on a school trip.",
+            "sentence_vi": "Lớp chúng tôi đã đi một chuyến thực tế."
+        },
+        {
+            "word": "presentation",
+            "meaning": "bài thuyết trình",
+            "sentence_en": "He gave a short presentation in class.",
+            "sentence_vi": "Cậu ấy có một bài thuyết trình ngắn trên lớp."
+        },
+        {
+            "word": "trip",
+            "meaning": "chuyến đi",
+            "sentence_en": "We had a fun trip together.",
+            "sentence_vi": "Chúng tôi đã có một chuyến đi vui vẻ cùng nhau."
+        },
+        {
+            "word": "kick",
+            "meaning": "đá (bóng)",
+            "sentence_en": "I can kick the ball very far.",
+            "sentence_vi": "Tớ có thể đá quả bóng đi rất xa."
         }
     ]
 }
