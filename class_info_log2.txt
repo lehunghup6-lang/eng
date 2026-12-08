@@ -2162,3 +2162,6 @@ Buổi hôm nay con có tinh thần học tương đối tốt. Con tham gia đ�
 [2026-12-08 11:03:13] Saved processed2.json successfully
 [2026-12-08 11:03:13] Git repository detected
 [2026-12-08 11:03:13] Committing and pushing Report and vocab files to GitHub
+[2026-12-08 11:03:14] Pushed processed2.json, class_info_log2.txt, vocab_total.json, and Report/* successfully
+[2026-12-08 11:03:14] Closing WebDriver
+[2026-12-08 11:03:15] Script completed
