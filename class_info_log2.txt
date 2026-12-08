@@ -2042,3 +2042,123 @@
 [2026-12-08 10:46:47] Report button for VQ2-E1L-2603 on 2026-12-06 is disabled. Waiting for teacher to publish report.
 [2026-12-08 10:46:47] Closing WebDriver
 [2026-12-08 10:46:47] Script completed
+[2026-12-08 11:01:47] Starting script
+[2026-12-08 11:01:47] Starting report check for calendar overview
+[2026-12-08 11:01:47] Loaded processed2.json: {'date': '2026-12-02', 'class_name': 'VQ2-E1L-2603', 'report_url': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1mzSWDvtILn3Rc9jLeDSvMa-KBKIJeKmN/export?format=pdf', 'processed_dates': {'2026-09-29': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1VmAZw8QSoiWOzzf6mNfekNs7wP1EyFGn/export?format=pdf', '2026-10-04': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1vBShZrn3gR9KyU1vuG5PKNRsBcVQ3k68/export?format=pdf', '2026-10-06': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-GRcaXVOcgvhTQfvbpufbBQfj7ji3pI1/export?format=pdf', '2026-10-11': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1936052PJJbHPueIm6wKv6UJFyu9AKwNO/export?format=pdf', '2026-10-13': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/14rMuPz_KyleR1fmw4R9rRS35UYOZDvs1/export?format=pdf', '2026-10-18': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/17u40d9dl9Uun4p0hyTs-mpLNr-m7gaN5/export?format=pdf', '2026-10-20': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1khMb-wuMlFSk1CzLAaLx4UlX0McQZUMV/export?format=pdf', '2026-10-25': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1_FngEbL4ruXbNOnELLRE5Li3OBrXcijT/export?format=pdf', '2026-10-27': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1sZcvkpdp-85AvbIVwf-2ZsPANDwznonH/export?format=pdf', '2026-11-01': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-OanW_raogyuo-hYjgECYuEHHEEe4DXz/export?format=pdf', '2026-11-04': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1wpdb92nXsV6M7K0o77iOm7CluKkJqmqt/export?format=pdf', '2026-11-08': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1wuAOtP4Ce1g7VSTcIVIOKgBTm9jtQFlx/export?format=pdf', '2026-11-11': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/12lr0pQLysOlGO-jegMdszVaErxQQp1AQ/export?format=pdf', '2026-11-15': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1jX-4Vfzv0KXKkVwLByyBW63gaTOCB6UQ/export?format=pdf', '2026-11-18': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/11fH0rEMmC9ng8iAwrCXwHgKhft5x7s-9/export?format=pdf', '2026-11-22': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/18cyb9loMZHs_zrkTnnpEk3OyVFJjZnYC/export?format=pdf', '2026-11-25': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1FdVJmDo9h66udZdC6KxZvDqAilphVYIF/export?format=pdf', '2026-11-29': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1cPr4oEiMk279cuKhbTD9R9Xgu_4B_Akw/export?format=pdf', '2026-12-02': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1mzSWDvtILn3Rc9jLeDSvMa-KBKIJeKmN/export?format=pdf'}}
+[2026-12-08 11:01:47] Writing Google credentials to credentials.json
+[2026-12-08 11:01:47] Credentials written successfully
+[2026-12-08 11:01:47] Initializing Chrome WebDriver
+[2026-12-08 11:01:56] WebDriver session ID: 1cad7c3636a4033e371a17751afca564
+[2026-12-08 11:01:56] Attempting to restore session from cache...
+[2026-12-08 11:02:03] Navigating to student calendar overview with restored session...
+[2026-12-08 11:02:10] Session verified successfully! Calendar events loaded without fresh login.
+[2026-12-08 11:02:10] Active session restored, bypassed fresh login!
+[2026-12-08 11:02:11] Scrolled to bottom of page
+[2026-12-08 11:02:11] Found 24 class events
+[2026-12-08 11:02:11] Latest class date up to today: 2026-12-06
+[2026-12-08 11:02:14] Targeting report for VQ2-E1L-2603 on 2026-12-06
+[2026-12-08 11:02:14] Attempt 1/3 to click report button
+[2026-12-08 11:02:16] Report URL: https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf
+[2026-12-08 11:02:16] Found new report: Báo cáo bài học mới cho lớp VQ2-E1L-2603 ngày 2026-12-06
+Link: https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf
+[2026-12-08 11:02:16] Updating Google Sheet 'Report' with Date 2026-12-06, Class VQ2-E1L-2603, URL https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf
+[2026-12-08 11:02:18] Updated Google Sheet 'Report' successfully: 2026-12-06, VQ2-E1L-2603, https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf at 2026-12-08 11:02:16
+[2026-12-08 11:02:18] Starting PDF processing for report analysis
+[2026-12-08 11:02:18] Extracting direct PDF URL from https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf
+[2026-12-08 11:02:18] Downloading PDF from https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf
+[2026-12-08 11:02:19] Successfully downloaded PDF to temp_report.pdf
+[2026-12-08 11:02:19] Extracting text and links from PDF
+[2026-12-08 11:02:20] Extracted 5869 characters and 4 links from PDF
+[2026-12-08 11:02:20] Deleted temporary PDF file: temp_report.pdf
+[2026-12-08 11:02:20] Gemini API attempt 1/4
+[2026-12-08 11:02:20] Available Gemini text models count: 32 (total: 49)
+[2026-12-08 11:02:20] Using model: models/gemini-3.5-flash-lite
+[2026-12-08 11:02:51] Received API response (attempt 1): {
+  "new_vocabulary": {
+    "ball": "quả bóng",
+    "game": "trò chơi",
+    "puzzle": "ghép hình",
+ ...
+[2026-12-08 11:02:51] API attempt 1 successful
+[2026-12-08 11:02:51] Updating Google Sheet 'ReportContent' with extracted data
+[2026-12-08 11:02:52] Inserted 19 rows to 'ReportContent' after header
+[2026-12-08 11:02:52] Processing total vocabulary
+[2026-12-08 11:02:52] Loaded existing vocabulary from vocab_total.json: 848 entries
+[2026-12-08 11:02:52] Added 2 new vocabulary entries. Total vocabulary: 850
+[2026-12-08 11:02:52] Saving updated vocabulary to vocab_total.json
+[2026-12-08 11:02:52] Successfully saved vocab_total.json
+[2026-12-08 11:02:52] Updating Google Sheet 'vocab' with total vocabulary
+[2026-12-08 11:02:53] Updated Google Sheet 'vocab' successfully with 850 vocabulary entries
+[2026-12-08 11:02:53] Creating Report directory if not exists
+[2026-12-08 11:02:53] Practice vocabulary count: 15 (Original lesson words: 14)
+[2026-12-08 11:02:53]   + Bài hiện tại: 14 words
+[2026-12-08 11:02:53]   + 2026-12-02_School_Trip_1_(Page_26_–_27): 1 words
+[2026-12-08 11:02:59] Scraped live Oxford OALD example for 'clown': Robert was always the class clown .
+[2026-12-08 11:02:59] Updated and saved oald_sentence_bank.json with new Oxford sentences
+[2026-12-08 11:03:01] Successfully generated PDF worksheet: Report/2026-12-06_Unit_2_Lesson_7,_Function_1_Phieu_Tap_Chep.pdf
+[2026-12-08 11:03:01] Successfully generated Quizlet file: Report/2026-12-06_Unit_2_Lesson_7,_Function_1_Quizlet_Import.txt
+[2026-12-08 11:03:01] Saving result to Report/2026-12-06_Unit_2_Lesson_7,_Function_1.json
+[2026-12-08 11:03:01] Successfully saved: Report/2026-12-06_Unit_2_Lesson_7,_Function_1.json
+[2026-12-08 11:03:01] Starting detailed Telegram notifications
+[2026-12-08 11:03:01] Initializing Telegram Bot for detailed messages
+[2026-12-08 11:03:01] Sending detailed Telegram messages to chat_id 1900957785
+[2026-12-08 11:03:01] Sending general info message to chat_id 1900957785: *BÁO CÁO BÀI HỌC - 2026-12-06*
+📅 *Ngày*: 2026-12-06
+📚 *Tiêu đề*: Unit 2_Lesson 7, Function 1
+🏫 *Lớp*...
+[2026-12-08 11:03:01] Sent general info message to chat_id 1900957785
+[2026-12-08 11:03:02] Sending vocabulary message to chat_id 1900957785: ball: quả bóng
+game: trò chơi
+puzzle: ghép hình
+bat: gậy bóng chày
+marble: viên bi
+teddy bear: gấu b...
+[2026-12-08 11:03:02] Sent vocabulary message to chat_id 1900957785
+[2026-12-08 11:03:02] Sending sentence structures message to chat_id 1900957785: *CẤU TRÚC CÂU - 2026-12-06*
+• *Is this a...?*: Yes, it is., No, it isn't.
+• *Is that a...?*: Yes, it...
+[2026-12-08 11:03:03] Sent sentence structures message to chat_id 1900957785
+[2026-12-08 11:03:03] Sending homework message to chat_id 1900957785: *BÀI TẬP VỀ NHÀ - 2026-12-06*
+- Online Practice Unit 2 - Lesson 7; Function 1
+- Quizlet
+- WB page: 2...
+[2026-12-08 11:03:04] Sent homework message to chat_id 1900957785
+[2026-12-08 11:03:04] Sending comments message to chat_id 1900957785: *NHẬN XÉT VỀ MINH HUY - 2026-12-06*
+Buổi hôm nay con có tinh thần học tương đối tốt. Con tham gia đầ...
+[2026-12-08 11:03:04] Sent comments message to chat_id 1900957785
+[2026-12-08 11:03:05] Sending A4 worksheet PDF to chat_id 1900957785
+[2026-12-08 11:03:06] Sent A4 worksheet PDF to chat_id 1900957785
+[2026-12-08 11:03:07] Completed sending detailed messages to chat_id 1900957785
+[2026-12-08 11:03:07] Sending detailed Telegram messages to chat_id 1924741087
+[2026-12-08 11:03:07] Sending general info message to chat_id 1924741087: *BÁO CÁO BÀI HỌC - 2026-12-06*
+📅 *Ngày*: 2026-12-06
+📚 *Tiêu đề*: Unit 2_Lesson 7, Function 1
+🏫 *Lớp*...
+[2026-12-08 11:03:07] Sent general info message to chat_id 1924741087
+[2026-12-08 11:03:07] Sending vocabulary message to chat_id 1924741087: ball: quả bóng
+game: trò chơi
+puzzle: ghép hình
+bat: gậy bóng chày
+marble: viên bi
+teddy bear: gấu b...
+[2026-12-08 11:03:08] Sent vocabulary message to chat_id 1924741087
+[2026-12-08 11:03:08] Sending sentence structures message to chat_id 1924741087: *CẤU TRÚC CÂU - 2026-12-06*
+• *Is this a...?*: Yes, it is., No, it isn't.
+• *Is that a...?*: Yes, it...
+[2026-12-08 11:03:09] Sent sentence structures message to chat_id 1924741087
+[2026-12-08 11:03:09] Sending homework message to chat_id 1924741087: *BÀI TẬP VỀ NHÀ - 2026-12-06*
+- Online Practice Unit 2 - Lesson 7; Function 1
+- Quizlet
+- WB page: 2...
+[2026-12-08 11:03:09] Sent homework message to chat_id 1924741087
+[2026-12-08 11:03:10] Sending comments message to chat_id 1924741087: *NHẬN XÉT VỀ MINH HUY - 2026-12-06*
+Buổi hôm nay con có tinh thần học tương đối tốt. Con tham gia đầ...
+[2026-12-08 11:03:10] Sent comments message to chat_id 1924741087
+[2026-12-08 11:03:11] Sending A4 worksheet PDF to chat_id 1924741087
+[2026-12-08 11:03:12] Sent A4 worksheet PDF to chat_id 1924741087
+[2026-12-08 11:03:13] Completed sending detailed messages to chat_id 1924741087
+[2026-12-08 11:03:13] Completed detailed Telegram notifications
+[2026-12-08 11:03:13] Saving processed data to processed2.json
+[2026-12-08 11:03:13] Saved processed2.json successfully
+[2026-12-08 11:03:13] Git repository detected
+[2026-12-08 11:03:13] Committing and pushing Report and vocab files to GitHub

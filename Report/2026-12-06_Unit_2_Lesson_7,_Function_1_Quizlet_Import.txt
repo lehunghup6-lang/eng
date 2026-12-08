@@ -1,0 +1,15 @@
+ball	quả bóng
+game	trò chơi
+puzzle	ghép hình
+bat	gậy bóng chày
+marble	viên bi
+teddy bear	gấu bông
+doll	búp bê
+kite	con diều
+train	tàu hỏa
+clown	chú hề
+robot	rô bốt
+car	xe hơi
+favourite	yêu thích
+fun	vui vẻ
+plane	máy bay
