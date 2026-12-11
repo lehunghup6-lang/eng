@@ -1,0 +1,15 @@
+ball	quả bóng
+doll	búp bê
+game	trò chơi
+plane	máy bay
+teddy bear	gấu bông
+train	tàu hỏa
+museum	bảo tàng
+toy museum	bảo tàng đồ chơi
+fly	bay
+hug	ôm
+catch	bắt
+throw	ném
+see	nhìn thấy
+presentation	bài thuyết trình
+puzzle	ghép hình
