@@ -1002,6 +1002,7 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
                 "col": c0 + 1,
                 "dr": dr0,
                 "dc": dc0,
+                "wlen": wlen,
                 "dir_label": dir_arrow_map.get((dr0, dc0), "→")
             }
 
@@ -1016,10 +1017,14 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
                 grid[r][c] = rng.choice(alphabet)
 
     for e in cleaned_entries:
-        p = placements.get(e["word"].lower(), {"row": 1, "col": 1, "dir_label": "→"})
+        p = placements.get(e["word"].lower(), {"row": 1, "col": 1, "dr": 0, "dc": 1, "wlen": len(e["grid_word"]), "dir_label": "→"})
         e["ans_row"] = p["row"]
         e["ans_col"] = p["col"]
         e["ans_dir"] = p["dir_label"]
+        e["r0"] = p["row"] - 1
+        e["c0"] = p["col"] - 1
+        e["r1"] = e["r0"] + p["dr"] * (p["wlen"] - 1)
+        e["c1"] = e["c0"] + p["dc"] * (p["wlen"] - 1)
 
     return grid, grid_n, cleaned_entries, answer_cells
 
@@ -1071,14 +1076,49 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
         grid_rows_html.append(f"          <tr>{''.join(tds)}</tr>")
     grid_table_html = "\n".join(grid_rows_html)
 
-    # Danh sách từ vựng ở cuối Trang 1 (chia 3 cột)
+    # Bảng 15 màu dạ quang nổi bật để khoanh tròn từng từ trong chế độ Đáp Án (ẩn hoàn toàn khi in PDF trắng đen cho bé)
+    ans_palette = [
+        "#ef4444", "#2563eb", "#10b981", "#f59e0b", "#8b5cf6",
+        "#ec4899", "#0891b2", "#65a30d", "#ea580c", "#4f46e5",
+        "#0d9488", "#e11d48", "#0284c7", "#9333ea", "#ca8a04",
+    ]
+
+    svg_shapes = []
+    for idx_w, e in enumerate(ws_entries):
+        col = ans_palette[idx_w % len(ans_palette)]
+        e["ans_color"] = col
+        x1 = e["c0"] * 100.0 + 50.0
+        y1 = e["r0"] * 100.0 + 50.0
+        x2 = e["c1"] * 100.0 + 50.0
+        y2 = e["r1"] * 100.0 + 50.0
+        dx, dy = x2 - x1, y2 - y1
+        dist = math.hypot(dx, dy)
+        angle = math.degrees(math.atan2(dy, dx))
+        cap_h = 74.0
+        cap_r = 37.0
+        cap_w = dist + cap_h
+        svg_shapes.append(
+            f'          <rect x="{-cap_h/2:.1f}" y="{-cap_h/2:.1f}" width="{cap_w:.1f}" height="{cap_h:.1f}" '
+            f'rx="{cap_r:.1f}" ry="{cap_r:.1f}" fill="{col}" fill-opacity="0.22" '
+            f'stroke="{col}" stroke-width="6" stroke-opacity="0.92" '
+            f'transform="translate({x1:.1f},{y1:.1f}) rotate({angle:.2f})" />'
+        )
+    ans_svg_html = (
+        f'        <svg class="ws-ans-svg" viewBox="0 0 {grid_n * 100} {grid_n * 100}" preserveAspectRatio="none">\n'
+        + "\n".join(svg_shapes)
+        + "\n        </svg>"
+    )
+
+    # Danh sách từ vựng ở cuối Trang 1 (chia 3 cột - có chấm màu khớp vòng khoanh khi bật Đáp Án)
     word_cards_html = []
     for e in ws_entries:
         w_disp = _html.escape(e["word"])
         m_disp = _html.escape(e["meaning"])
+        col = e["ans_color"]
+        d_arr = _html.escape(e["ans_dir"].split()[0])
         word_cards_html.append(f"""          <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">{w_disp.upper()}</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:{col};"></span>
+            <span class="wb-word">{w_disp.upper()}</span><span class="wb-ans-dir" style="color:{col};"> {d_arr}</span>:
             <span class="wb-mean">{m_disp}</span>
           </div>""")
     word_bank_html = "\n".join(word_cards_html)
@@ -1246,9 +1286,74 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       color: #000000;
       user-select: none;
     }}
+    .ws-board-stage {{
+      position: relative;
+      width: 100%;
+    }}
+    .ws-ans-svg {{
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: multiply;
+    }}
+    body.show-ans .ws-ans-svg {{
+      display: block !important;
+    }}
+    body.show-ans .ws-cell[data-ans="0"] {{
+      color: #94a3b8 !important;
+      font-weight: 600 !important;
+    }}
     body.show-ans .ws-cell[data-ans="1"] {{
-      background-color: #fde047 !important;
-      text-decoration: underline;
+      color: #000000 !important;
+      font-weight: 900 !important;
+    }}
+    .wb-ans-dot {{
+      display: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }}
+    .wb-ans-dir {{
+      display: none;
+      font-weight: 900;
+      font-size: 11px;
+    }}
+    body.show-ans .wb-check {{
+      display: none;
+    }}
+    body.show-ans .wb-ans-dot, body.show-ans .wb-ans-dir {{
+      display: inline-block;
+    }}
+    body.png-mode {{
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }}
+    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-copy {{
+      display: none !important;
+    }}
+    body.png-mode .a4-page {{
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 12px 16px 10px 16px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+    }}
+    body.png-mode .title-main {{
+      color: #047857 !important;
+    }}
+    body.png-mode .guide-banner {{
+      background: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
     }}
     .ws-table tr td:last-child, .ws-table tr th:last-child {{
       border-right: none;
@@ -1456,13 +1561,11 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       </div>
     </div>
   </div>
-  <script>if(location.search.includes('ans=1'))document.body.classList.add('show-ans');</script>
-
   <!-- TRANG 1: GAME TÌM TỪ VỰNG (WORD SEARCH PUZZLE) -->
-  <div class="a4-page">
+  <div class="a4-page" id="page-1-game">
     <div>
       <div class="page-head">
-        <div class="title-main">TRÒ CHƠI TINH MẮT TÌM TỪ VỰNG TIẾNG ANH (WORD SEARCH)</div>
+        <div class="title-main" id="p1-title">TRÒ CHƠI TINH MẮT TÌM TỪ VỰNG TIẾNG ANH (WORD SEARCH)</div>
         <div class="info-bar">
           <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
           <div>Lớp: <strong>{class_name}</strong></div>
@@ -1470,17 +1573,20 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
           <div style="text-align: right;">Ngày: {date_str}</div>
         </div>
       </div>
-      <div class="guide-banner">
+      <div class="guide-banner" id="p1-guide">
         &#127919; Nhiệm vụ: Tìm và khoanh tròn <strong>{len(ws_entries)} từ vựng</strong> ẩn trong bảng theo <strong>HÀNG NGANG (&rarr;)</strong>, <strong>CỘT DỌC (&darr;)</strong> hoặc <strong>ĐƯỜNG CHÉO (&searr; &nearr;)</strong>, sau đó đánh dấu <strong>&check;</strong> vào danh sách cuối trang!
       </div>
     </div>
 
     <div class="ws-grid-wrap">
-      <table class="ws-table">
-        <tbody>
+      <div class="ws-board-stage">
+        <table class="ws-table">
+          <tbody>
 {grid_table_html}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+{ans_svg_html}
+      </div>
     </div>
 
     <div>
@@ -1499,7 +1605,7 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
   </div>
 
   <!-- TRANG 2: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) + HỘP ĐÁP ÁN -->
-  <div class="a4-page">
+  <div class="a4-page" id="page-2-copy">
     <div class="page-head">
       <div class="title-main">PHIẾU LUYỆN VIẾT CÂU TIẾNG ANH (CHUẨN TỪ ĐIỂN OXFORD)</div>
       <div class="info-bar">
@@ -1528,6 +1634,16 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       <div>Trang 2 / 2 (Luyện chép {num_sents} câu ví dụ Oxford)</div>
     </div>
   </div>
+  <script>
+    if(location.search.includes('ans=1')) document.body.classList.add('show-ans');
+    if(location.search.includes('png=1')) {{
+      document.body.classList.add('show-ans', 'png-mode');
+      var t = document.getElementById('p1-title');
+      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME TÌM TỪ VỰNG (KHOANH MÀU - DÀNH CHO PHỤ HUYNH)';
+      var g = document.getElementById('p1-guide');
+      if (g) g.innerHTML = '&#128064; Mỗi màu khoanh tương ứng với chấm màu của từng từ vựng ở danh sách cuối trang!';
+    }}
+  </script>
 </body>
 </html>
 """
@@ -1562,6 +1678,30 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         log_message(f'Successfully generated PDF worksheet: {output_pdf_path}')
+
+        # Xuất thêm ảnh PNG Đáp Án Game Tìm Từ (khoanh màu sắc nét) để gửi Telegram cho Phụ huynh & xem nhanh trên Web
+        try:
+            ans_png_path = output_pdf_path.replace('_Phieu_Tap_Chep.pdf', '_Dap_An_Game.png')
+            if ans_png_path == output_pdf_path:
+                ans_png_path = output_pdf_path.replace('.pdf', '_Dap_An.png')
+            abs_png = os.path.abspath(ans_png_path)
+            cmd_png = [
+                chrome_binary,
+                '--headless',
+                '--disable-gpu',
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--hide-scrollbars',
+                '--force-device-scale-factor=2',
+                '--window-size=840,985',
+                f'--screenshot={abs_png}',
+                f'file:///{abs_html}?ans=1&png=1'
+            ]
+            subprocess.run(cmd_png, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            log_message(f'Successfully generated Answer Key PNG: {ans_png_path}')
+        except Exception as png_err:
+            log_message(f'Warning: Could not generate Answer Key PNG: {png_err}')
+
         return output_pdf_path
     except Exception as e:
         log_message(f'Failed to generate PDF worksheet: {str(e)}')
@@ -1672,6 +1812,51 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
                 await asyncio.sleep(0.5)
             except Exception as e:
                 log_message(f"Error sending worksheet PDF: {str(e)}")
+
+        # Gửi ảnh Đáp Án Game Tìm Từ Vựng (khoanh màu) kèm theo cho Bố Mẹ chấm bài nhanh
+        ans_png_path = None
+        if worksheet_pdf:
+            cand_png = worksheet_pdf.replace('_Phieu_Tap_Chep.pdf', '_Dap_An_Game.png')
+            if cand_png == worksheet_pdf:
+                cand_png = worksheet_pdf.replace('.pdf', '_Dap_An.png')
+            if os.path.exists(cand_png):
+                ans_png_path = cand_png
+        if ans_png_path:
+            try:
+                log_message(f"Sending Answer Key PNG to chat_id {chat_id}")
+                ans_caption = (
+                    f"🔑 Đáp Án Game Tìm Từ Vựng (Khoanh Màu) - {result_data.get('lesson_title', '')} ({result_data['report_date']})\n"
+                    f"👀 Dành cho Bố Mẹ chấm bài nhanh (mỗi màu khoanh khớp với chấm màu của từ vựng bên dưới)"
+                )
+                sent_png_ok = False
+                for p_attempt in range(3):
+                    try:
+                        with open(ans_png_path, "rb") as f_img:
+                            await bot.send_photo(
+                                chat_id=chat_id,
+                                photo=f_img,
+                                caption=ans_caption,
+                                read_timeout=60,
+                                write_timeout=60,
+                                connect_timeout=30
+                            )
+                        sent_png_ok = True
+                        break
+                    except Exception as pe:
+                        log_message(f"send_photo attempt {p_attempt+1}/3 warning: {pe}")
+                        await asyncio.sleep(2)
+                if not sent_png_ok and TELEGRAM_BOT_TOKEN:
+                    with open(ans_png_path, "rb") as f_img:
+                        requests.post(
+                            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto",
+                            data={"chat_id": chat_id, "caption": ans_caption},
+                            files={"photo": (os.path.basename(ans_png_path), f_img)},
+                            timeout=60
+                        )
+                log_message(f"Sent Answer Key PNG to chat_id {chat_id}")
+                await asyncio.sleep(0.5)
+            except Exception as e:
+                log_message(f"Error sending Answer Key PNG: {str(e)}")
 
     except Exception as e:
         log_message(f"Failed to send detailed Telegram messages to chat_id {chat_id}: {str(e)}")
