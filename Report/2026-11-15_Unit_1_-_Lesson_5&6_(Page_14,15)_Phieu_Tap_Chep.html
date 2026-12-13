@@ -115,9 +115,74 @@
       color: #000000;
       user-select: none;
     }
+    .ws-board-stage {
+      position: relative;
+      width: 100%;
+    }
+    .ws-ans-svg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: multiply;
+    }
+    body.show-ans .ws-ans-svg {
+      display: block !important;
+    }
+    body.show-ans .ws-cell[data-ans="0"] {
+      color: #94a3b8 !important;
+      font-weight: 600 !important;
+    }
     body.show-ans .ws-cell[data-ans="1"] {
-      background-color: #fde047 !important;
-      text-decoration: underline;
+      color: #000000 !important;
+      font-weight: 900 !important;
+    }
+    .wb-ans-dot {
+      display: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .wb-ans-dir {
+      display: none;
+      font-weight: 900;
+      font-size: 11px;
+    }
+    body.show-ans .wb-check {
+      display: none;
+    }
+    body.show-ans .wb-ans-dot, body.show-ans .wb-ans-dir {
+      display: inline-block;
+    }
+    body.png-mode {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-copy {
+      display: none !important;
+    }
+    body.png-mode .a4-page {
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 12px 16px 10px 16px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+    }
+    body.png-mode .title-main {
+      color: #047857 !important;
+    }
+    body.png-mode .guide-banner {
+      background: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
     }
     .ws-table tr td:last-child, .ws-table tr th:last-child {
       border-right: none;
@@ -353,13 +418,11 @@
       </div>
     </div>
   </div>
-  <script>if(location.search.includes('ans=1'))document.body.classList.add('show-ans');</script>
-
   <!-- TRANG 1: GAME TÌM TỪ VỰNG (WORD SEARCH PUZZLE) -->
-  <div class="a4-page">
+  <div class="a4-page" id="page-1-game">
     <div>
       <div class="page-head">
-        <div class="title-main">TRÒ CHƠI TINH MẮT TÌM TỪ VỰNG TIẾNG ANH (WORD SEARCH)</div>
+        <div class="title-main" id="p1-title">TRÒ CHƠI TINH MẮT TÌM TỪ VỰNG TIẾNG ANH (WORD SEARCH)</div>
         <div class="info-bar">
           <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
           <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
@@ -367,14 +430,15 @@
           <div style="text-align: right;">Ngày: 2026-11-15</div>
         </div>
       </div>
-      <div class="guide-banner">
+      <div class="guide-banner" id="p1-guide">
         &#127919; Nhiệm vụ: Tìm và khoanh tròn <strong>15 từ vựng</strong> ẩn trong bảng theo <strong>HÀNG NGANG (&rarr;)</strong>, <strong>CỘT DỌC (&darr;)</strong> hoặc <strong>ĐƯỜNG CHÉO (&searr; &nearr;)</strong>, sau đó đánh dấu <strong>&check;</strong> vào danh sách cuối trang!
       </div>
     </div>
 
     <div class="ws-grid-wrap">
-      <table class="ws-table">
-        <tbody>
+      <div class="ws-board-stage">
+        <table class="ws-table">
+          <tbody>
           <tr><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">K</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">T</td></tr>
           <tr><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">P</td></tr>
           <tr><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">E</td></tr>
@@ -390,8 +454,26 @@
           <tr><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">R</td></tr>
           <tr><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">C</td></tr>
           <tr><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">U</td></tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+        <svg class="ws-ans-svg" viewBox="0 0 1500 1500" preserveAspectRatio="none">
+          <rect x="-37.0" y="-37.0" width="374.0" height="74.0" rx="37.0" ry="37.0" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="6" stroke-opacity="0.92" transform="translate(1250.0,50.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="974.0" height="74.0" rx="37.0" ry="37.0" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="6" stroke-opacity="0.92" transform="translate(250.0,950.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="781.1" height="74.0" rx="37.0" ry="37.0" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="498.3" height="74.0" rx="37.0" ry="37.0" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,350.0) rotate(-45.00)" />
+          <rect x="-37.0" y="-37.0" width="639.7" height="74.0" rx="37.0" ry="37.0" fill="#8b5cf6" fill-opacity="0.22" stroke="#8b5cf6" stroke-width="6" stroke-opacity="0.92" transform="translate(650.0,350.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="474.0" height="74.0" rx="37.0" ry="37.0" fill="#ec4899" fill-opacity="0.22" stroke="#ec4899" stroke-width="6" stroke-opacity="0.92" transform="translate(350.0,1250.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="574.0" height="74.0" rx="37.0" ry="37.0" fill="#0891b2" fill-opacity="0.22" stroke="#0891b2" stroke-width="6" stroke-opacity="0.92" transform="translate(850.0,1450.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="274.0" height="74.0" rx="37.0" ry="37.0" fill="#65a30d" fill-opacity="0.22" stroke="#65a30d" stroke-width="6" stroke-opacity="0.92" transform="translate(250.0,1250.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="356.8" height="74.0" rx="37.0" ry="37.0" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="6" stroke-opacity="0.92" transform="translate(850.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="498.3" height="74.0" rx="37.0" ry="37.0" fill="#4f46e5" fill-opacity="0.22" stroke="#4f46e5" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,750.0) rotate(-45.00)" />
+          <rect x="-37.0" y="-37.0" width="574.0" height="74.0" rx="37.0" ry="37.0" fill="#0d9488" fill-opacity="0.22" stroke="#0d9488" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,950.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="974.0" height="74.0" rx="37.0" ry="37.0" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="6" stroke-opacity="0.92" transform="translate(1450.0,150.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="474.0" height="74.0" rx="37.0" ry="37.0" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="6" stroke-opacity="0.92" transform="translate(950.0,1150.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="781.1" height="74.0" rx="37.0" ry="37.0" fill="#9333ea" fill-opacity="0.22" stroke="#9333ea" stroke-width="6" stroke-opacity="0.92" transform="translate(650.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="574.0" height="74.0" rx="37.0" ry="37.0" fill="#ca8a04" fill-opacity="0.22" stroke="#ca8a04" stroke-width="6" stroke-opacity="0.92" transform="translate(150.0,750.0) rotate(0.00)" />
+        </svg>
+      </div>
     </div>
 
     <div>
@@ -399,78 +481,78 @@
         <div class="wb-title">DANH SÁCH TỪ MỚI CẦN TÌM (15 TỪ)</div>
         <div class="wb-grid">
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">COOL</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ef4444;"></span>
+            <span class="wb-word">COOL</span><span class="wb-ans-dir" style="color:#ef4444;"> ↓</span>:
             <span class="wb-mean">tuyệt vời</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">TAKE CARE OF</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#2563eb;"></span>
+            <span class="wb-word">TAKE CARE OF</span><span class="wb-ans-dir" style="color:#2563eb;"> →</span>:
             <span class="wb-mean">chăm sóc</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">CARROT</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#10b981;"></span>
+            <span class="wb-word">CARROT</span><span class="wb-ans-dir" style="color:#10b981;"> ↘</span>:
             <span class="wb-mean">củ cà rốt</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">DESK</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#f59e0b;"></span>
+            <span class="wb-word">DESK</span><span class="wb-ans-dir" style="color:#f59e0b;"> ↗</span>:
             <span class="wb-mean">bàn học</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">BOARD</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#8b5cf6;"></span>
+            <span class="wb-word">BOARD</span><span class="wb-ans-dir" style="color:#8b5cf6;"> ↘</span>:
             <span class="wb-mean">bảng</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">CHAIR</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ec4899;"></span>
+            <span class="wb-word">CHAIR</span><span class="wb-ans-dir" style="color:#ec4899;"> →</span>:
             <span class="wb-mean">ghế</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">POSTER</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0891b2;"></span>
+            <span class="wb-word">POSTER</span><span class="wb-ans-dir" style="color:#0891b2;"> →</span>:
             <span class="wb-mean">tranh treo tường</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">BAG</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#65a30d;"></span>
+            <span class="wb-word">BAG</span><span class="wb-ans-dir" style="color:#65a30d;"> ↓</span>:
             <span class="wb-mean">cặp sách</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">PEN</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ea580c;"></span>
+            <span class="wb-word">PEN</span><span class="wb-ans-dir" style="color:#ea580c;"> ↘</span>:
             <span class="wb-mean">bút mực</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">BOOK</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#4f46e5;"></span>
+            <span class="wb-word">BOOK</span><span class="wb-ans-dir" style="color:#4f46e5;"> ↗</span>:
             <span class="wb-mean">quyển sách</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">PENCIL</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0d9488;"></span>
+            <span class="wb-word">PENCIL</span><span class="wb-ans-dir" style="color:#0d9488;"> ↓</span>:
             <span class="wb-mean">bút chì</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">PENCIL CASE</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#e11d48;"></span>
+            <span class="wb-word">PENCIL CASE</span><span class="wb-ans-dir" style="color:#e11d48;"> ↓</span>:
             <span class="wb-mean">hộp bút</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">RULER</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0284c7;"></span>
+            <span class="wb-word">RULER</span><span class="wb-ans-dir" style="color:#0284c7;"> →</span>:
             <span class="wb-mean">thước kẻ</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">ERASER</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#9333ea;"></span>
+            <span class="wb-word">ERASER</span><span class="wb-ans-dir" style="color:#9333ea;"> ↘</span>:
             <span class="wb-mean">cục tẩy</span>
           </div>
           <div class="wb-item">
-            <span class="wb-check">&#9744;</span>
-            <span class="wb-word">CRAYON</span>:
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ca8a04;"></span>
+            <span class="wb-word">CRAYON</span><span class="wb-ans-dir" style="color:#ca8a04;"> →</span>:
             <span class="wb-mean">bút màu sáp</span>
           </div>
         </div>
@@ -484,7 +566,7 @@
   </div>
 
   <!-- TRANG 2: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) + HỘP ĐÁP ÁN -->
-  <div class="a4-page">
+  <div class="a4-page" id="page-2-copy">
     <div class="page-head">
       <div class="title-main">PHIẾU LUYỆN VIẾT CÂU TIẾNG ANH (CHUẨN TỪ ĐIỂN OXFORD)</div>
       <div class="info-bar">
@@ -677,5 +759,15 @@
       <div>Trang 2 / 2 (Luyện chép 15 câu ví dụ Oxford)</div>
     </div>
   </div>
+  <script>
+    if(location.search.includes('ans=1')) document.body.classList.add('show-ans');
+    if(location.search.includes('png=1')) {
+      document.body.classList.add('show-ans', 'png-mode');
+      var t = document.getElementById('p1-title');
+      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME TÌM TỪ VỰNG (KHOANH MÀU - DÀNH CHO PHỤ HUYNH)';
+      var g = document.getElementById('p1-guide');
+      if (g) g.innerHTML = '&#128064; Mỗi màu khoanh tương ứng với chấm màu của từng từ vựng ở danh sách cuối trang!';
+    }
+  </script>
 </body>
 </html>
