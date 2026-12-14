@@ -1124,7 +1124,7 @@ def build_crossword_grid(vocab_items, seed_str="cec", max_words=11):
                                 max_r = max(x[0] for x in all_coords)
                                 min_c = min(x[1] for x in all_coords)
                                 max_c = max(x[1] for x in all_coords)
-                                span = max(max_r - min_r, max_c - min_c) + abs((max_r - min_r) - (max_c - min_c)) * 0.4
+                                span = max(max_r - min_r, (max_c - min_c) * 0.72) + max(0, (max_r - min_r) - (max_c - min_c)) * 0.6
                                 opts.append((span, -intersections, rng.random(), sr, sc, new_dir))
                 if opts:
                     opts.sort()
@@ -1352,10 +1352,12 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
           </div>""")
     word_bank_html = "\n".join(word_cards_html)
 
-    # 2. XÂY DỰNG TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE)
+    # 2. XÂY DỰNG TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE - Ô TO RÕ KÍN TRANG)
     cw_grid, cw_rows, cw_cols, cw_nums, cw_across, cw_down = build_crossword_grid(vocab_items, seed_str=f"{date_str}_{lesson_title}")
-    cw_cell_mm = round(min(11.5, 184.0 / max(1, cw_cols), 146.0 / max(1, cw_rows)), 2)
-    cw_font_px = round(max(12.0, min(18.0, cw_cell_mm * 1.45)), 1)
+    cw_clue_lines = max(len(cw_across), len(cw_down), 3)
+    cw_avail_h = max(145.0, 224.0 - cw_clue_lines * 7.2)
+    cw_cell_mm = round(min(15.2, 194.0 / max(1, cw_cols), cw_avail_h / max(1, cw_rows)), 2)
+    cw_font_px = round(max(14.5, min(22.0, cw_cell_mm * 1.52)), 1)
 
     cw_rows_html = []
     for r in range(cw_rows):
@@ -1675,8 +1677,8 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     .cw-num {{
       position: absolute;
       top: 1px;
-      left: 2px;
-      font-size: 8.5px;
+      left: 2.5px;
+      font-size: 10.5px;
       font-weight: 900;
       line-height: 1;
       color: #000000;
@@ -1694,28 +1696,28 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     .cw-clues-box {{
       border: 2.5px solid #000000;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 8px 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }}
     .cw-clue-col-title {{
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 900;
       text-transform: uppercase;
       border-bottom: 2px solid #000000;
-      padding-bottom: 2px;
-      margin-bottom: 4px;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
     }}
     .cw-clue-item {{
-      font-size: 11.8px;
+      font-size: 13.2px;
       font-weight: 700;
-      line-height: 1.32;
-      margin-bottom: 2px;
+      line-height: 1.38;
+      margin-bottom: 3px;
     }}
     .cw-len {{
       font-weight: 800;
-      font-size: 11px;
+      font-size: 12px;
     }}
     .cw-ans-inline {{
       display: none;
@@ -1725,92 +1727,92 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     body.show-ans .cw-ans-inline {{
       display: inline;
     }}
-    /* GAME 3 & GAME 4 STYLES (TRANG 3) */
+    /* GAME 3 & GAME 4 STYLES (TRANG 3 - CHỮ TO RÕ PHỦ KÍN TRANG) */
     .g-section-box {{
       border: 2.5px solid #000000;
       border-radius: 8px;
-      padding: 7px 10px;
-      margin-bottom: 7px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
     }}
     .g-sec-head {{
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 900;
       text-transform: uppercase;
-      border-bottom: 2px solid #000000;
-      padding-bottom: 3px;
-      margin-bottom: 6px;
+      border-bottom: 2.2px solid #000000;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
     }}
     .g3-key-bar {{
-      border: 1.8px dashed #000000;
-      border-radius: 5px;
-      padding: 4px 7px;
-      margin-bottom: 6px;
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 6px;
+      gap: 5px 7px;
       align-items: center;
-      font-size: 11px;
+      font-size: 13px;
     }}
     .g3-key-chip {{
-      border: 1.2px solid #000000;
-      border-radius: 4px;
-      padding: 1px 5px;
+      border: 1.5px solid #000000;
+      border-radius: 5px;
+      padding: 2px 7px;
       font-family: "Consolas", monospace;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13.2px;
+      font-weight: 800;
     }}
     .g3-cols {{
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 16px;
     }}
     .g3-sub-title {{
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 900;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       text-transform: uppercase;
     }}
     .g3-row {{
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px dashed #64748b;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1.2px dashed #64748b;
     }}
     .g3-row:last-child {{
       border-bottom: none;
       margin-bottom: 0;
     }}
     .g3-q {{
-      font-size: 11.8px;
+      font-size: 13.5px;
       font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 3px;
+      line-height: 1.28;
+      margin-bottom: 4px;
     }}
     .g3-code {{
       font-family: "Consolas", "Courier New", monospace;
-      font-size: 12.8px;
+      font-size: 14.8px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }}
     .g3-mean {{
       font-weight: 700;
-      font-size: 11.3px;
+      font-size: 12.8px;
     }}
     .g3-write {{
       display: flex;
       align-items: flex-end;
-      min-height: 18px;
+      min-height: 22px;
       padding-left: 14px;
     }}
     .g3-line {{
       display: inline-block;
       width: 100%;
       border-bottom: 2px solid #000000;
-      height: 15px;
+      height: 18px;
     }}
     .g3-ans {{
       display: none;
       font-family: "Consolas", monospace;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 900;
       color: #dc2626;
     }}
@@ -1820,49 +1822,60 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     body.show-ans .g3-ans {{
       display: inline-block;
     }}
+    .g4-box {{
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 4px;
+    }}
     .g4-bank {{
       border: 2px dashed #000000;
       border-radius: 6px;
-      padding: 5px 8px;
-      margin-bottom: 7px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 6px 8px;
       align-items: center;
+      font-size: 13px;
     }}
     .g4-chip {{
-      border: 1.8px solid #000000;
-      border-radius: 5px;
-      padding: 2px 8px;
-      font-size: 12px;
+      border: 2px solid #000000;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 14px;
       font-weight: 900;
     }}
+    .g4-list {{
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }}
     .g4-item {{
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px dashed #64748b;
+      padding: 3px 0 5px 0;
+      border-bottom: 1.2px dashed #64748b;
     }}
     .g4-item:last-child {{
       border-bottom: none;
-      margin-bottom: 0;
     }}
     .g4-en {{
-      font-size: 12.6px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.38;
     }}
     .g4-vi {{
-      font-size: 11.2px;
+      font-size: 12.8px;
       font-weight: 700;
-      padding-left: 14px;
-      margin-top: 1px;
+      padding-left: 16px;
+      margin-top: 2px;
     }}
     .g4-blank {{
       display: inline-block;
-      min-width: 78px;
-      border-bottom: 2px solid #000000;
+      min-width: 105px;
+      border-bottom: 2.2px solid #000000;
       text-align: center;
-      padding: 0 4px;
+      padding: 0 5px;
     }}
     .g4-ans-word {{
       display: none;
@@ -1918,26 +1931,26 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       gap: 4px 10px;
     }}
     .wb-item {{
-      font-size: 12px;
-      line-height: 1.28;
+      font-size: 13px;
+      line-height: 1.32;
       color: #000000;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }}
     .wb-check {{
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       margin-right: 3px;
     }}
     .wb-word {{
       font-weight: 900;
-      font-size: 12.5px;
+      font-size: 13.5px;
     }}
     .wb-mean {{
       font-weight: 700;
     }}
-    /* TRANG 2: BẢNG CHỈ CHÉP CÂU VÍ DỤ OXFORD + HỘP ĐÁP ÁN CUỐI TRANG */
+    /* TRANG 4: BẢNG CHỈ CHÉP CÂU VÍ DỤ OXFORD */
     .sent-table {{
       width: 100%;
       border-collapse: separate;
@@ -1947,12 +1960,12 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     .sent-table th {{
       background: #ffffff;
       color: #000000;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 900;
       text-transform: uppercase;
       border-bottom: 2.5px solid #000000;
       border-right: 2px solid #000000;
-      padding: 4px 4px;
+      padding: 5px 4px;
       text-align: center;
     }}
     .sent-table th:last-child {{
@@ -1962,7 +1975,7 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       height: {sent_row_mm}mm;
       border-bottom: 1.8px solid #000000;
       border-right: 2px solid #000000;
-      padding: 1.5px 6px;
+      padding: 2px 7px;
       vertical-align: middle;
     }}
     .sent-only-row td:last-child {{
@@ -1972,11 +1985,11 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       border-bottom: none;
     }}
     .col-word-ref {{ width: 17%; }}
-    .ref-en {{ font-size: 13px; font-weight: 900; color: #000000; line-height: 1.15; }}
-    .ref-vi {{ font-size: 11px; font-weight: 700; color: #000000; line-height: 1.15; }}
+    .ref-en {{ font-size: 14px; font-weight: 900; color: #000000; line-height: 1.18; }}
+    .ref-vi {{ font-size: 12px; font-weight: 700; color: #000000; line-height: 1.18; }}
     .col-oald-sent {{ width: 35%; }}
-    .oald-en {{ font-size: 12.8px; font-weight: 900; color: #000000; line-height: 1.2; }}
-    .oald-vi {{ font-size: 11px; font-weight: 700; color: #000000; line-height: 1.15; margin-top: 1px; }}
+    .oald-en {{ font-size: 13.6px; font-weight: 900; color: #000000; line-height: 1.22; }}
+    .oald-vi {{ font-size: 11.8px; font-weight: 700; color: #000000; line-height: 1.18; margin-top: 1px; }}
     .col-copy-box {{ width: 48%; }}
 
     /* HỘP ĐÁP ÁN CHỈ HIỆN TRÊN WEB KHI BỐ MẸ BẤM XEM ĐÁP ÁN - ẨN HOÀN TOÀN KHI IN PDF CHO BÉ */
@@ -2214,16 +2227,14 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       </div>
     </div>
 
-    <div class="g-section-box" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div class="g-sec-head">&#128172; GAME 4: CHỌN TỪ TRONG KHUNG ĐIỀN VÀO CÂU VÍ DỤ OXFORD</div>
-        <div class="g4-bank">
-          <strong style="font-size:11.5px; margin-right:4px;">Từ gợi ý:</strong>
-          {g4_bank_html}
-        </div>
-        <div>
+    <div class="g-section-box g4-box">
+      <div class="g-sec-head">&#128172; GAME 4: CHỌN TỪ TRONG KHUNG ĐIỀN VÀO CÂU VÍ DỤ OXFORD</div>
+      <div class="g4-bank">
+        <strong>Từ gợi ý:</strong>
+        {g4_bank_html}
+      </div>
+      <div class="g4-list">
 {g4_rows_html}
-        </div>
       </div>
     </div>
 
@@ -2346,7 +2357,7 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
                 '--disable-dev-shm-usage',
                 '--hide-scrollbars',
                 '--force-device-scale-factor=2',
-                '--window-size=840,1850',
+                '--window-size=840,2220',
                 f'--screenshot={abs_png2}',
                 f'file:///{abs_html}?ans=1&png=2'
             ]
