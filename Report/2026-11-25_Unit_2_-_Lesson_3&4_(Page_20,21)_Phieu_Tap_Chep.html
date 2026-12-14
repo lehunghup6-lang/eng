@@ -164,8 +164,254 @@
       margin: 0 !important;
       padding: 0 !important;
     }
-    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-copy {
+    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-crossword, body.png-mode #page-3-games, body.png-mode #page-4-copy {
       display: none !important;
+    }
+    body.png-mode-2 .web-toolbar, body.png-mode-2 .answer-key-box, body.png-mode-2 #page-1-game, body.png-mode-2 #page-4-copy {
+      display: none !important;
+    }
+    body.png-mode-2 {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.png-mode-2 .a4-page {
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 0 10px 0 !important;
+      padding: 10px 14px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    /* GAME 2: CROSSWORD STYLES (TRANG 2) */
+    .cw-stage {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }
+    .cw-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    .cw-cell {
+      width: 9.12mm;
+      height: 9.12mm;
+      position: relative;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .cw-open {
+      border: 2px solid #000000;
+      background: #ffffff;
+    }
+    .cw-block {
+      border: none;
+      background: transparent;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1;
+      color: #000000;
+    }
+    .cw-ans-ch {
+      display: none;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13.2px;
+      font-weight: 900;
+      color: #dc2626;
+    }
+    body.show-ans .cw-ans-ch {
+      display: inline;
+    }
+    .cw-clues-box {
+      border: 2.5px solid #000000;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cw-clue-col-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+    .cw-clue-item {
+      font-size: 11.8px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 2px;
+    }
+    .cw-len {
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .cw-ans-inline {
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }
+    body.show-ans .cw-ans-inline {
+      display: inline;
+    }
+    /* GAME 3 & GAME 4 STYLES (TRANG 3) */
+    .g-section-box {
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+    }
+    .g-sec-head {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+    .g3-key-bar {
+      border: 1.8px dashed #000000;
+      border-radius: 5px;
+      padding: 4px 7px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      align-items: center;
+      font-size: 11px;
+    }
+    .g3-key-chip {
+      border: 1.2px solid #000000;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .g3-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .g3-sub-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .g3-row {
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #64748b;
+    }
+    .g3-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .g3-q {
+      font-size: 11.8px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .g3-code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.8px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .g3-mean {
+      font-weight: 700;
+      font-size: 11.3px;
+    }
+    .g3-write {
+      display: flex;
+      align-items: flex-end;
+      min-height: 18px;
+      padding-left: 14px;
+    }
+    .g3-line {
+      display: inline-block;
+      width: 100%;
+      border-bottom: 2px solid #000000;
+      height: 15px;
+    }
+    .g3-ans {
+      display: none;
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: #dc2626;
+    }
+    body.show-ans .g3-line {
+      display: none;
+    }
+    body.show-ans .g3-ans {
+      display: inline-block;
+    }
+    .g4-bank {
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .g4-chip {
+      border: 1.8px solid #000000;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .g4-item {
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #64748b;
+    }
+    .g4-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .g4-en {
+      font-size: 12.6px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .g4-vi {
+      font-size: 11.2px;
+      font-weight: 700;
+      padding-left: 14px;
+      margin-top: 1px;
+    }
+    .g4-blank {
+      display: inline-block;
+      min-width: 78px;
+      border-bottom: 2px solid #000000;
+      text-align: center;
+      padding: 0 4px;
+    }
+    .g4-ans-word {
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }
+    body.show-ans .g4-ans-word {
+      display: inline;
     }
     body.png-mode .a4-page {
       width: 100% !important;
@@ -560,13 +806,201 @@
 
       <div class="page-foot">
         <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
-        <div>Trang 1 / 2 (Trò chơi tìm từ vựng - Lưới 15x15)</div>
+        <div>Trang 1 / 4 (Game 1: Tìm từ vựng - Lưới 15x15)</div>
       </div>
     </div>
   </div>
 
-  <!-- TRANG 2: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) + HỘP ĐÁP ÁN -->
-  <div class="a4-page" id="page-2-copy">
+  <!-- TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE) -->
+  <div class="a4-page" id="page-2-crossword">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p2-title">GAME 2: Ô CHỮ ĐAN CHÉO TIẾNG ANH (CROSSWORD PUZZLE)</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+          <div>Bài học: <strong>Unit 2 - Lesson 3&4 (Page 20,21)</strong></div>
+          <div style="text-align: right;">Ngày: 2026-11-25</div>
+        </div>
+      </div>
+      <div class="guide-banner">
+        &#9997; Nhiệm vụ: Đọc gợi ý Tiếng Việt bên dưới rồi điền từng chữ cái Tiếng Anh vào ô chữ (mỗi ô 1 chữ cái)!
+      </div>
+    </div>
+
+    <div class="cw-stage">
+      <table class="cw-table">
+        <tbody>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">1</span><span class="cw-ans-ch">P</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">2</span><span class="cw-ans-ch">C</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">3</span><span class="cw-ans-ch">P</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">4</span><span class="cw-ans-ch">D</span></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">S</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">5</span><span class="cw-ans-ch">G</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">T</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">6</span><span class="cw-ans-ch">B</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">N</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">7</span><span class="cw-ans-ch">M</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-open"><span class="cw-num">8</span><span class="cw-ans-ch">B</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-open"><span class="cw-num">9</span><span class="cw-ans-ch">K</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">T</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">10</span><span class="cw-ans-ch">F</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">11</span><span class="cw-ans-ch">C</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">H</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">V</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">D</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">U</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">T</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="cw-clues-box">
+        <div>
+          <div class="cw-clue-col-title">&#10145; HÀNG NGANG (ACROSS)</div>
+          <div class="cw-clue-item"><strong>2.</strong> tuyệt vời <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; COOL</span></div>
+          <div class="cw-clue-item"><strong>6.</strong> quả bóng <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; BALL</span></div>
+          <div class="cw-clue-item"><strong>7.</strong> viên bi <span class="cw-len">(6 chữ)</span><span class="cw-ans-inline"> &rarr; MARBLE</span></div>
+          <div class="cw-clue-item"><strong>9.</strong> cái diều <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; KITE</span></div>
+          <div class="cw-clue-item"><strong>11.</strong> ghế <span class="cw-len">(5 chữ)</span><span class="cw-ans-inline"> &rarr; CHAIR</span></div>
+        </div>
+        <div>
+          <div class="cw-clue-col-title">&#11015; HÀNG DỌC (DOWN)</div>
+          <div class="cw-clue-item"><strong>1.</strong> áp phích <span class="cw-len">(6 chữ)</span><span class="cw-ans-inline"> &rarr; POSTER</span></div>
+          <div class="cw-clue-item"><strong>3.</strong> máy bay <span class="cw-len">(5 chữ)</span><span class="cw-ans-inline"> &rarr; PLANE</span></div>
+          <div class="cw-clue-item"><strong>4.</strong> búp bê <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; DOLL</span></div>
+          <div class="cw-clue-item"><strong>5.</strong> trò chơi <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; GAME</span></div>
+          <div class="cw-clue-item"><strong>8.</strong> bảng <span class="cw-len">(5 chữ)</span><span class="cw-ans-inline"> &rarr; BOARD</span></div>
+          <div class="cw-clue-item"><strong>10.</strong> yêu thích <span class="cw-len">(9 chữ)</span><span class="cw-ans-inline"> &rarr; FAVOURITE</span></div>
+        </div>
+      </div>
+
+      <div class="page-foot">
+        <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+        <div>Trang 2 / 4 (Game 2: Ô chữ đan chéo)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG 3: GAME 3 (ĐIỀN CHỮ & GIẢI MÃ TỪ) + GAME 4 (ĐIỀN TỪ VÀO CÂU OXFORD) -->
+  <div class="a4-page" id="page-3-games">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p3-title">GAME 3 &amp; 4: GIẢI MÃ TỪ VỰNG &amp; ĐIỀN TỪ VÀO CÂU</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+          <div>Bài học: <strong>Unit 2 - Lesson 3&4 (Page 20,21)</strong></div>
+          <div style="text-align: right;">Ngày: 2026-11-25</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box">
+      <div class="g-sec-head">&#128373; GAME 3: THÁM TỬ PHÁ MẬT MÃ SỐ &amp; GIẢI MÃ TỪ XÁO TRỘN</div>
+      <div class="g3-key-bar">
+        <strong>&#128273; Bảng Mật Mã:</strong>
+        <span class="g3-key-chip"><strong>A</strong>=13</span> <span class="g3-key-chip"><strong>B</strong>=23</span> <span class="g3-key-chip"><strong>C</strong>=21</span> <span class="g3-key-chip"><strong>D</strong>=17</span> <span class="g3-key-chip"><strong>E</strong>=22</span> <span class="g3-key-chip"><strong>G</strong>=12</span> <span class="g3-key-chip"><strong>H</strong>=11</span> <span class="g3-key-chip"><strong>I</strong>=18</span> <span class="g3-key-chip"><strong>L</strong>=16</span> <span class="g3-key-chip"><strong>M</strong>=19</span> <span class="g3-key-chip"><strong>O</strong>=15</span> <span class="g3-key-chip"><strong>R</strong>=14</span> <span class="g3-key-chip"><strong>T</strong>=20</span> <span class="g3-key-chip"><strong>Y</strong>=24</span>
+      </div>
+      <div class="g3-cols">
+        <div>
+          <div class="g3-sub-title">A. Tra Bảng Mật Mã để giải từ bí mật:</div>
+          <div class="g3-row">
+            <div class="g3-q">1. <span class="g3-code">12 - 13 - 19 - 22</span> <span class="g3-mean">(trò chơi)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">GAME</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">2. <span class="g3-code">21 - 11 - 13 - 18 - 14</span> <span class="g3-mean">(ghế)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">CHAIR</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">3. <span class="g3-code">23 - 13 - 20</span> <span class="g3-mean">(gậy đánh bóng)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">BAT</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">4. <span class="g3-code">17 - 15 - 16 - 16</span> <span class="g3-mean">(búp bê)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">DOLL</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">5. <span class="g3-code">20 - 22 - 17 - 17 - 24 - 23 - 22 - 13 - 14</span> <span class="g3-mean">(gấu bông)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">TEDDYBEAR</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="g3-sub-title">B. Sắp xếp lại chữ cái thành từ đúng:</div>
+          <div class="g3-row">
+            <div class="g3-q">1. <span class="g3-code">I - E - K - T</span> <span class="g3-mean">(cái diều)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">KITE</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">2. <span class="g3-code">O - O - C - L</span> <span class="g3-mean">(tuyệt vời)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">COOL</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">3. <span class="g3-code">B - O - A - D - R</span> <span class="g3-mean">(bảng)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">BOARD</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">4. <span class="g3-code">T - F - A - I - V - R - U - E - O</span> <span class="g3-mean">(yêu thích)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">FAVOURITE</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">5. <span class="g3-code">R - A - T - N - I</span> <span class="g3-mean">(tàu hỏa)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">TRAIN</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="g-sec-head">&#128172; GAME 4: CHỌN TỪ TRONG KHUNG ĐIỀN VÀO CÂU VÍ DỤ OXFORD</div>
+        <div class="g4-bank">
+          <strong style="font-size:11.5px; margin-right:4px;">Từ gợi ý:</strong>
+          <span class="g4-chip">game</span> <span class="g4-chip">marble</span> <span class="g4-chip">ball</span> <span class="g4-chip">doll</span> <span class="g4-chip">kite</span> <span class="g4-chip">favourite</span> <span class="g4-chip">bat</span> <span class="g4-chip">fun</span>
+        </div>
+        <div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>1.</strong> The glass <span class="g4-blank"><span class="g4-ans-word">marble</span></span> rolled across the floor.</div>
+            <div class="g4-vi">&rarr; Viên bi ve lăn tròn trên sàn nhà.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>2.</strong> It&#x27;s one of my <span class="g4-blank"><span class="g4-ans-word">favourite</span></span> movies.</div>
+            <div class="g4-vi">&rarr; Đó là một trong những bộ phim yêu thích của tôi.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>3.</strong> She&#x27;s really <span class="g4-blank"><span class="g4-ans-word">fun</span></span> to be with.</div>
+            <div class="g4-vi">&rarr; Cô ấy thực sự rất vui khi được ở bên cạnh.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>4.</strong> Kick the <span class="g4-blank"><span class="g4-ans-word">ball</span></span> into the goal.</div>
+            <div class="g4-vi">&rarr; Hãy sút quả bóng vào trong khung thành.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>5.</strong> He hit the ball with his <span class="g4-blank"><span class="g4-ans-word">bat</span></span>.</div>
+            <div class="g4-vi">&rarr; Cậu ấy dùng gậy đánh trúng quả bóng.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>6.</strong> She dressed her favourite little <span class="g4-blank"><span class="g4-ans-word">doll</span></span>.</div>
+            <div class="g4-vi">&rarr; Cô bé mặc váy cho con búp bê yêu thích.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>7.</strong> Let&#x27;s play a board <span class="g4-blank"><span class="g4-ans-word">game</span></span> together.</div>
+            <div class="g4-vi">&rarr; Chúng mình cùng chơi một trò chơi nhé.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>8.</strong> The children flew a colourful <span class="g4-blank"><span class="g4-ans-word">kite</span></span>.</div>
+            <div class="g4-vi">&rarr; Bọn trẻ thả một chiếc diều đầy màu sắc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+      <div>Trang 3 / 4 (Game 3 &amp; Game 4)</div>
+    </div>
+  </div>
+
+  <!-- TRANG 4: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) -->
+  <div class="a4-page" id="page-4-copy">
     <div class="page-head">
       <div class="title-main">PHIẾU LUYỆN VIẾT CÂU TIẾNG ANH (CHUẨN TỪ ĐIỂN OXFORD)</div>
       <div class="info-bar">
@@ -756,7 +1190,7 @@
 
     <div class="page-foot">
       <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
-      <div>Trang 2 / 2 (Luyện chép 15 câu ví dụ Oxford)</div>
+      <div>Trang 4 / 4 (Luyện chép 15 câu ví dụ Oxford)</div>
     </div>
   </div>
   <script>
@@ -764,9 +1198,16 @@
     if(location.search.includes('png=1')) {
       document.body.classList.add('show-ans', 'png-mode');
       var t = document.getElementById('p1-title');
-      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME TÌM TỪ VỰNG (KHOANH MÀU - DÀNH CHO PHỤ HUYNH)';
+      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME 1: TÌM TỪ VỰNG (KHOANH MÀU - PHỤ HUYNH)';
       var g = document.getElementById('p1-guide');
       if (g) g.innerHTML = '&#128064; Mỗi màu khoanh tương ứng với chấm màu của từng từ vựng ở danh sách cuối trang!';
+    }
+    if(location.search.includes('png=2')) {
+      document.body.classList.add('show-ans', 'png-mode-2');
+      var t2 = document.getElementById('p2-title');
+      if (t2) t2.innerHTML = '&#128273; ĐÁP ÁN GAME 2: Ô CHỮ ĐAN CHÉO (PHỤ HUYNH)';
+      var t3 = document.getElementById('p3-title');
+      if (t3) t3.innerHTML = '&#128273; ĐÁP ÁN GAME 3 &amp; 4 (PHỤ HUYNH)';
     }
   </script>
 </body>
