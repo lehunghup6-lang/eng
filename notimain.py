@@ -1028,13 +1028,242 @@ def build_word_search_grid(vocab_items, seed_str="cec"):
 
     return grid, grid_n, cleaned_entries, answer_cells
 
+def build_crossword_grid(vocab_items, seed_str="cec", max_words=11):
+    """
+    Tạo bảng Ô Chữ Đan Chéo (Crossword Puzzle) chuẩn mực cho Trang 2:
+    - Các từ giao cắt vuông góc (Ngang <-> Dọc), không dính cạnh bên, ô đầu & ô cuối tách biệt.
+    - Đánh số thứ tự từ trên xuống dưới, trái sang phải.
+    """
+    import random
+    rng = random.Random(seed_str + "_cw")
+
+    candidates_raw = []
+    seen_cw = set()
+    for it in vocab_items:
+        w_orig = str(it.get("word", "")).strip()
+        m_orig = str(it.get("meaning", "")).strip()
+        letters = re.sub(r"[^A-Za-z]", "", w_orig).upper()
+        if 3 <= len(letters) <= 13 and letters not in seen_cw:
+            seen_cw.add(letters)
+            candidates_raw.append({
+                "word": w_orig,
+                "meaning": m_orig,
+                "letters": letters,
+                "has_space": (" " in w_orig or "-" in w_orig),
+            })
+
+    if not candidates_raw:
+        candidates_raw = [{"word": "BOOK", "meaning": "quyển sách", "letters": "BOOK", "has_space": False}]
+
+    # Ưu tiên từ có độ dài trung bình 4-9 chữ để đan lưới đẹp
+    candidates_raw.sort(key=lambda x: (abs(len(x["letters"]) - 6), x["has_space"]))
+    pool = candidates_raw[:max(max_words + 3, len(candidates_raw))]
+
+    best_placed = []
+    best_board = {}
+
+    for attempt in range(8):
+        order = list(pool)
+        if attempt > 0:
+            rng.shuffle(order)
+            order.sort(key=lambda x: -len(x["letters"]) if attempt % 2 == 1 else abs(len(x["letters"]) - 6))
+
+        board = {}
+        placed = []
+        first = order[0]
+        # Đặt từ đầu tiên theo chiều Ngang (H) tại tâm (0, 0)
+        for i, ch in enumerate(first["letters"]):
+            board[(0, i)] = ch
+        placed.append({**first, "r": 0, "c": 0, "dir": "H"})
+
+        remaining = order[1:]
+        for _pass in range(3):
+            next_rem = []
+            for item in remaining:
+                if len(placed) >= max_words:
+                    break
+                w = item["letters"]
+                opts = []
+                for p in placed:
+                    pw = p["letters"]
+                    new_dir = "V" if p["dir"] == "H" else "H"
+                    dr, dc = (1, 0) if new_dir == "V" else (0, 1)
+                    pdr, pdc = (0, 1) if p["dir"] == "H" else (1, 0)
+                    for i, ch_p in enumerate(pw):
+                        pr = p["r"] + pdr * i
+                        pc = p["c"] + pdc * i
+                        for j, ch_w in enumerate(w):
+                            if ch_p != ch_w:
+                                continue
+                            sr = pr - dr * j
+                            sc = pc - dc * j
+                            # Kiểm tra ô trước đầu từ và ô sau cuối từ phải trống
+                            if (sr - dr, sc - dc) in board or (sr + dr * len(w), sc + dc * len(w)) in board:
+                                continue
+                            valid = True
+                            intersections = 0
+                            for k, ch_k in enumerate(w):
+                                rr, cc = sr + dr * k, sc + dc * k
+                                cur = board.get((rr, cc))
+                                if cur is not None:
+                                    if cur != ch_k:
+                                        valid = False
+                                        break
+                                    intersections += 1
+                                else:
+                                    # Không cho chạm cạnh bên song song với ô chữ khác
+                                    side1 = (rr + dc, cc + dr)
+                                    side2 = (rr - dc, cc - dr)
+                                    if side1 in board or side2 in board:
+                                        valid = False
+                                        break
+                            if valid and intersections >= 1:
+                                # Ưu tiên giữ bảng gọn gần hình vuông
+                                all_coords = list(board.keys()) + [(sr + dr * k, sc + dc * k) for k in range(len(w))]
+                                min_r = min(x[0] for x in all_coords)
+                                max_r = max(x[0] for x in all_coords)
+                                min_c = min(x[1] for x in all_coords)
+                                max_c = max(x[1] for x in all_coords)
+                                span = max(max_r - min_r, max_c - min_c) + abs((max_r - min_r) - (max_c - min_c)) * 0.4
+                                opts.append((span, -intersections, rng.random(), sr, sc, new_dir))
+                if opts:
+                    opts.sort()
+                    _, _, _, sr0, sc0, ndir = opts[0]
+                    dr, dc = (1, 0) if ndir == "V" else (0, 1)
+                    for k, ch_k in enumerate(w):
+                        board[(sr0 + dr * k, sc0 + dc * k)] = ch_k
+                    placed.append({**item, "r": sr0, "c": sc0, "dir": ndir})
+                else:
+                    next_rem.append(item)
+            remaining = next_rem
+
+        if len(placed) > len(best_placed):
+            best_placed = placed
+            best_board = board
+        if len(best_placed) >= min(max_words, len(pool)):
+            break
+
+    min_r = min(r for r, _ in best_board)
+    max_r = max(r for r, _ in best_board)
+    min_c = min(c for _, c in best_board)
+    max_c = max(c for _, c in best_board)
+    rows = max_r - min_r + 1
+    cols = max_c - min_c + 1
+
+    grid = [["" for _ in range(cols)] for _ in range(rows)]
+    for (r, c), ch in best_board.items():
+        grid[r - min_r][c - min_c] = ch
+
+    for p in best_placed:
+        p["r"] -= min_r
+        p["c"] -= min_c
+
+    # Đánh số chuẩn Crossword theo thứ tự từ trên xuống dưới, trái sang phải
+    starts = sorted({(p["r"], p["c"]) for p in best_placed})
+    coord_to_num = {coord: idx + 1 for idx, coord in enumerate(starts)}
+
+    across, down = [], []
+    for p in sorted(best_placed, key=lambda x: coord_to_num[(x["r"], x["c"])]):
+        num = coord_to_num[(p["r"], p["c"])]
+        entry = {
+            "num": num,
+            "word": p["word"],
+            "meaning": p["meaning"],
+            "len": len(p["letters"]),
+            "letters": p["letters"],
+        }
+        if p["dir"] == "H":
+            across.append(entry)
+        else:
+            down.append(entry)
+
+    return grid, rows, cols, coord_to_num, across, down
+
+def build_scramble_and_missing(vocab_items, seed_str="cec"):
+    """
+    Tạo Game 3 (2 phần):
+    - Phần A: Thám Tử Phá Mật Mã Số (Secret Code Breaker) - mỗi chữ cái được mã hóa duy nhất 1 con số cố định (1..N) theo bảng khóa.
+      Đảm bảo 100% logic toán học, chỉ có duy nhất 1 đáp án chính xác tuyệt đối.
+    - Phần B: Giải Mã Từ Xáo Trộn (Word Scramble) kèm nghĩa Tiếng Việt để đảm bảo duy nhất 1 đáp án.
+    """
+    import random
+    rng = random.Random(seed_str + "_g3")
+    valid = []
+    for it in vocab_items:
+        w = str(it.get("word", "")).strip()
+        m = str(it.get("meaning", "")).strip()
+        clean = re.sub(r"[^A-Za-z]", "", w).upper()
+        if 3 <= len(clean) <= 12:
+            valid.append({"word": w, "meaning": m, "clean": clean})
+    rng.shuffle(valid)
+    selected = valid[:10]
+    half = max(1, len(selected) // 2)
+
+    cipher_items = selected[:half]
+    # Tạo bảng mật mã 1-1 cho tất cả các chữ cái xuất hiện trong 5 từ Phần A (+ thêm vài chữ cái nhiễu cho đủ 14-16 chữ)
+    used_letters = sorted({ch for it in cipher_items for ch in it["clean"]})
+    extra_pool = [c for c in "AEIOURSTLNMDPHCBG" if c not in used_letters]
+    while len(used_letters) < 14 and extra_pool:
+        used_letters.append(extra_pool.pop(0))
+    used_letters.sort()
+
+    nums = list(range(11, 11 + len(used_letters)))
+    rng.shuffle(nums)
+    cipher_map = {ch: num for ch, num in zip(used_letters, nums)}
+    cipher_key_list = sorted(cipher_map.items(), key=lambda x: x[0])
+
+    secret_list = []
+    for item in cipher_items:
+        code_str = " - ".join(str(cipher_map[ch]) for ch in item["clean"])
+        secret_list.append({**item, "puzzle": code_str})
+
+    scramble_list = []
+    for item in selected[half:]:
+        letters = list(item["clean"])
+        shuffled = list(letters)
+        for _ in range(10):
+            rng.shuffle(shuffled)
+            if shuffled != letters:
+                break
+        scramble_list.append({**item, "puzzle": " - ".join(shuffled)})
+    return secret_list, scramble_list, cipher_key_list
+
+def build_fill_in_blank_items(vocab_items, seed_str="cec", max_items=9):
+    """Tạo Game 4: Điền từ thích hợp vào câu ví dụ chuẩn Oxford (có Word Bank gợi ý)."""
+    import random
+    rng = random.Random(seed_str + "_g4")
+    selected = []
+    for it in vocab_items:
+        w = str(it.get("word", "")).strip()
+        se = str(it.get("sentence_en", "")).strip()
+        sv = str(it.get("sentence_vi", "")).strip()
+        if not w or not se:
+            continue
+        pat = re.compile(r"\b" + re.escape(w) + r"(?:s|es)?\b", re.IGNORECASE)
+        m = pat.search(se)
+        if m:
+            matched_form = m.group(0)
+            blanked = pat.sub("____________", se, count=1)
+            selected.append({
+                "word": matched_form,
+                "base_word": w,
+                "blanked_en": blanked,
+                "sentence_en": se,
+                "sentence_vi": sv,
+            })
+        if len(selected) >= max_items:
+            break
+    word_bank = [x["word"] for x in selected]
+    rng.shuffle(word_bank)
+    return selected, word_bank
+
 def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, sentence_structures=None, class_name='VQ2-E1L-2603'):
     """
-    Tạo Phiếu Bài Tập 2 Trang A4 Chuẩn In Đen Trắng Tương Phản Siêu Cao Kèm Đáp Án:
-    - TRANG 1: Trò chơi Tinh Mắt Tìm Từ Vựng (Word Search Puzzle có đánh số Hàng/Cột)
-               + Danh sách từ mới cần tìm ở cuối trang.
-    - TRANG 2: Bảng luyện chép câu ví dụ chuẩn từ điển Oxford (OALD) ngắn gọn, dễ hiểu
-               + Khung ĐÁP ÁN TRÒ CHƠI TÌM TỪ (Bảng lưới đáp án thu nhỏ + Tọa độ từng từ) ở cuối Trang 2.
+    Tạo Phiếu Bài Tập 4 Trang A4 Chuẩn In Đen Trắng Tương Phản Siêu Cao Kèm Đáp Án:
+    - TRANG 1: Game 1 — Trò chơi Tinh Mắt Tìm Từ Vựng (Word Search Full-Width) + Danh sách từ cần tìm.
+    - TRANG 2: Game 2 — Ô Chữ Đan Chéo (Crossword Puzzle) theo gợi ý Tiếng Việt.
+    - TRANG 3: Game 3 (Điền Chữ Cái Khuyết & Giải Mã Từ Xáo Trộn) + Game 4 (Điền Từ Vào Câu Oxford).
+    - TRANG 4: Bảng luyện chép 15 câu ví dụ chuẩn từ điển Oxford (OALD).
     """
     import shutil
     import html as _html
@@ -1123,7 +1352,66 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
           </div>""")
     word_bank_html = "\n".join(word_cards_html)
 
-    # 2. XÂY DỰNG TRANG 2: CHỈ CHÉP CÂU VÍ DỤ OXFORD (OALD) - TUYỆT ĐỐI KHÔNG IN ĐÁP ÁN LÊN GIẤY CỦA BÉ
+    # 2. XÂY DỰNG TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE)
+    cw_grid, cw_rows, cw_cols, cw_nums, cw_across, cw_down = build_crossword_grid(vocab_items, seed_str=f"{date_str}_{lesson_title}")
+    cw_cell_mm = round(min(11.5, 184.0 / max(1, cw_cols), 146.0 / max(1, cw_rows)), 2)
+    cw_font_px = round(max(12.0, min(18.0, cw_cell_mm * 1.45)), 1)
+
+    cw_rows_html = []
+    for r in range(cw_rows):
+        cw_tds = []
+        for c in range(cw_cols):
+            ch = cw_grid[r][c]
+            if ch:
+                num = cw_nums.get((r, c))
+                num_span = f'<span class="cw-num">{num}</span>' if num else ''
+                cw_tds.append(f'<td class="cw-cell cw-open">{num_span}<span class="cw-ans-ch">{_html.escape(ch)}</span></td>')
+            else:
+                cw_tds.append('<td class="cw-cell cw-block"></td>')
+        cw_rows_html.append(f"          <tr>{''.join(cw_tds)}</tr>")
+    cw_table_html = "\n".join(cw_rows_html)
+
+    cw_across_html = "\n".join(
+        f'          <div class="cw-clue-item"><strong>{it["num"]}.</strong> {_html.escape(it["meaning"])} <span class="cw-len">({it["len"]} chữ{" - viết liền" if " " in it["word"] else ""})</span><span class="cw-ans-inline"> &rarr; {_html.escape(it["word"].upper())}</span></div>'
+        for it in cw_across
+    ) or '<div class="cw-clue-item"><em>Không có từ hàng ngang</em></div>'
+    cw_down_html = "\n".join(
+        f'          <div class="cw-clue-item"><strong>{it["num"]}.</strong> {_html.escape(it["meaning"])} <span class="cw-len">({it["len"]} chữ{" - viết liền" if " " in it["word"] else ""})</span><span class="cw-ans-inline"> &rarr; {_html.escape(it["word"].upper())}</span></div>'
+        for it in cw_down
+    ) or '<div class="cw-clue-item"><em>Không có từ hàng dọc</em></div>'
+
+    # 3. XÂY DỰNG TRANG 3: GAME 3 (THÁM TỬ PHÁ MẬT MÃ & GIẢI MÃ TỪ) + GAME 4 (ĐIỀN TỪ VÀO CÂU OXFORD)
+    g3_secret, g3_scramble, g3_cipher_key = build_scramble_and_missing(vocab_items, seed_str=f"{date_str}_{lesson_title}")
+    g3_cipher_html = " ".join(
+        f'<span class="g3-key-chip"><strong>{ch}</strong>={num}</span>'
+        for ch, num in g3_cipher_key
+    )
+    g3_missing_html = "\n".join(
+        f'''          <div class="g3-row">
+            <div class="g3-q">{idx}. <span class="g3-code">{_html.escape(it["puzzle"])}</span> <span class="g3-mean">({_html.escape(it["meaning"])})</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">{_html.escape(it["clean"])}</span></div>
+          </div>'''
+        for idx, it in enumerate(g3_secret, 1)
+    )
+    g3_scramble_html = "\n".join(
+        f'''          <div class="g3-row">
+            <div class="g3-q">{idx}. <span class="g3-code">{_html.escape(it["puzzle"])}</span> <span class="g3-mean">({_html.escape(it["meaning"])})</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">{_html.escape(it["clean"])}</span></div>
+          </div>'''
+        for idx, it in enumerate(g3_scramble, 1)
+    )
+
+    g4_items, g4_bank = build_fill_in_blank_items(vocab_items, seed_str=f"{date_str}_{lesson_title}", max_items=8)
+    g4_bank_html = " ".join(f'<span class="g4-chip">{_html.escape(w)}</span>' for w in g4_bank)
+    g4_rows_html = "\n".join(
+        f'''          <div class="g4-item">
+            <div class="g4-en"><strong>{idx}.</strong> {_html.escape(it["blanked_en"]).replace("____________", f'<span class="g4-blank"><span class="g4-ans-word">{_html.escape(it["word"])}</span></span>')}</div>
+            <div class="g4-vi">&rarr; {_html.escape(it["sentence_vi"])}</div>
+          </div>'''
+        for idx, it in enumerate(g4_items, 1)
+    )
+
+    # 4. XÂY DỰNG TRANG 4: CHỈ CHÉP CÂU VÍ DỤ OXFORD (OALD) - TUYỆT ĐỐI KHÔNG IN ĐÁP ÁN LÊN GIẤY CỦA BÉ
     sentence_items = vocab_items[:15]
     num_sents = len(sentence_items)
     # Phủ kín 100% Trang 2 bằng bảng luyện chép câu rộng rãi (~16mm/dòng)
@@ -1335,8 +1623,254 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
       margin: 0 !important;
       padding: 0 !important;
     }}
-    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-copy {{
+    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-crossword, body.png-mode #page-3-games, body.png-mode #page-4-copy {{
       display: none !important;
+    }}
+    body.png-mode-2 .web-toolbar, body.png-mode-2 .answer-key-box, body.png-mode-2 #page-1-game, body.png-mode-2 #page-4-copy {{
+      display: none !important;
+    }}
+    body.png-mode-2 {{
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }}
+    body.png-mode-2 .a4-page {{
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 0 10px 0 !important;
+      padding: 10px 14px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }}
+    /* GAME 2: CROSSWORD STYLES (TRANG 2) */
+    .cw-stage {{
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }}
+    .cw-table {{
+      border-collapse: collapse;
+      margin: 0 auto;
+    }}
+    .cw-cell {{
+      width: {cw_cell_mm}mm;
+      height: {cw_cell_mm}mm;
+      position: relative;
+      text-align: center;
+      vertical-align: middle;
+    }}
+    .cw-open {{
+      border: 2px solid #000000;
+      background: #ffffff;
+    }}
+    .cw-block {{
+      border: none;
+      background: transparent;
+    }}
+    .cw-num {{
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1;
+      color: #000000;
+    }}
+    .cw-ans-ch {{
+      display: none;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: {cw_font_px}px;
+      font-weight: 900;
+      color: #dc2626;
+    }}
+    body.show-ans .cw-ans-ch {{
+      display: inline;
+    }}
+    .cw-clues-box {{
+      border: 2.5px solid #000000;
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }}
+    .cw-clue-col-title {{
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }}
+    .cw-clue-item {{
+      font-size: 11.8px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 2px;
+    }}
+    .cw-len {{
+      font-weight: 800;
+      font-size: 11px;
+    }}
+    .cw-ans-inline {{
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }}
+    body.show-ans .cw-ans-inline {{
+      display: inline;
+    }}
+    /* GAME 3 & GAME 4 STYLES (TRANG 3) */
+    .g-section-box {{
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 7px;
+    }}
+    .g-sec-head {{
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }}
+    .g3-key-bar {{
+      border: 1.8px dashed #000000;
+      border-radius: 5px;
+      padding: 4px 7px;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      align-items: center;
+      font-size: 11px;
+    }}
+    .g3-key-chip {{
+      border: 1.2px solid #000000;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }}
+    .g3-cols {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }}
+    .g3-sub-title {{
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }}
+    .g3-row {{
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #64748b;
+    }}
+    .g3-row:last-child {{
+      border-bottom: none;
+      margin-bottom: 0;
+    }}
+    .g3-q {{
+      font-size: 11.8px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }}
+    .g3-code {{
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.8px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }}
+    .g3-mean {{
+      font-weight: 700;
+      font-size: 11.3px;
+    }}
+    .g3-write {{
+      display: flex;
+      align-items: flex-end;
+      min-height: 18px;
+      padding-left: 14px;
+    }}
+    .g3-line {{
+      display: inline-block;
+      width: 100%;
+      border-bottom: 2px solid #000000;
+      height: 15px;
+    }}
+    .g3-ans {{
+      display: none;
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: #dc2626;
+    }}
+    body.show-ans .g3-line {{
+      display: none;
+    }}
+    body.show-ans .g3-ans {{
+      display: inline-block;
+    }}
+    .g4-bank {{
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }}
+    .g4-chip {{
+      border: 1.8px solid #000000;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }}
+    .g4-item {{
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #64748b;
+    }}
+    .g4-item:last-child {{
+      border-bottom: none;
+      margin-bottom: 0;
+    }}
+    .g4-en {{
+      font-size: 12.6px;
+      font-weight: 800;
+      line-height: 1.35;
+    }}
+    .g4-vi {{
+      font-size: 11.2px;
+      font-weight: 700;
+      padding-left: 14px;
+      margin-top: 1px;
+    }}
+    .g4-blank {{
+      display: inline-block;
+      min-width: 78px;
+      border-bottom: 2px solid #000000;
+      text-align: center;
+      padding: 0 4px;
+    }}
+    .g4-ans-word {{
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }}
+    body.show-ans .g4-ans-word {{
+      display: inline;
     }}
     body.png-mode .a4-page {{
       width: 100% !important;
@@ -1599,13 +2133,108 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
 
       <div class="page-foot">
         <div>Học sinh: Lê Minh Huy &bull; Lớp {class_name} &bull; Trung tâm CEC</div>
-        <div>Trang 1 / 2 (Trò chơi tìm từ vựng - Lưới {grid_n}x{grid_n})</div>
+        <div>Trang 1 / 4 (Game 1: Tìm từ vựng - Lưới {grid_n}x{grid_n})</div>
       </div>
     </div>
   </div>
 
-  <!-- TRANG 2: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) + HỘP ĐÁP ÁN -->
-  <div class="a4-page" id="page-2-copy">
+  <!-- TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE) -->
+  <div class="a4-page" id="page-2-crossword">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p2-title">GAME 2: Ô CHỮ ĐAN CHÉO TIẾNG ANH (CROSSWORD PUZZLE)</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>{class_name}</strong></div>
+          <div>Bài học: <strong>{lesson_title}</strong></div>
+          <div style="text-align: right;">Ngày: {date_str}</div>
+        </div>
+      </div>
+      <div class="guide-banner">
+        &#9997; Nhiệm vụ: Đọc gợi ý Tiếng Việt bên dưới rồi điền từng chữ cái Tiếng Anh vào ô chữ (mỗi ô 1 chữ cái)!
+      </div>
+    </div>
+
+    <div class="cw-stage">
+      <table class="cw-table">
+        <tbody>
+{cw_table_html}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="cw-clues-box">
+        <div>
+          <div class="cw-clue-col-title">&#10145; HÀNG NGANG (ACROSS)</div>
+{cw_across_html}
+        </div>
+        <div>
+          <div class="cw-clue-col-title">&#11015; HÀNG DỌC (DOWN)</div>
+{cw_down_html}
+        </div>
+      </div>
+
+      <div class="page-foot">
+        <div>Học sinh: Lê Minh Huy &bull; Lớp {class_name} &bull; Trung tâm CEC</div>
+        <div>Trang 2 / 4 (Game 2: Ô chữ đan chéo)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG 3: GAME 3 (ĐIỀN CHỮ & GIẢI MÃ TỪ) + GAME 4 (ĐIỀN TỪ VÀO CÂU OXFORD) -->
+  <div class="a4-page" id="page-3-games">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p3-title">GAME 3 &amp; 4: GIẢI MÃ TỪ VỰNG &amp; ĐIỀN TỪ VÀO CÂU</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>{class_name}</strong></div>
+          <div>Bài học: <strong>{lesson_title}</strong></div>
+          <div style="text-align: right;">Ngày: {date_str}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box">
+      <div class="g-sec-head">&#128373; GAME 3: THÁM TỬ PHÁ MẬT MÃ SỐ &amp; GIẢI MÃ TỪ XÁO TRỘN</div>
+      <div class="g3-key-bar">
+        <strong>&#128273; Bảng Mật Mã:</strong>
+        {g3_cipher_html}
+      </div>
+      <div class="g3-cols">
+        <div>
+          <div class="g3-sub-title">A. Tra Bảng Mật Mã để giải từ bí mật:</div>
+{g3_missing_html}
+        </div>
+        <div>
+          <div class="g3-sub-title">B. Sắp xếp lại chữ cái thành từ đúng:</div>
+{g3_scramble_html}
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div class="g-sec-head">&#128172; GAME 4: CHỌN TỪ TRONG KHUNG ĐIỀN VÀO CÂU VÍ DỤ OXFORD</div>
+        <div class="g4-bank">
+          <strong style="font-size:11.5px; margin-right:4px;">Từ gợi ý:</strong>
+          {g4_bank_html}
+        </div>
+        <div>
+{g4_rows_html}
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <div>Học sinh: Lê Minh Huy &bull; Lớp {class_name} &bull; Trung tâm CEC</div>
+      <div>Trang 3 / 4 (Game 3 &amp; Game 4)</div>
+    </div>
+  </div>
+
+  <!-- TRANG 4: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) -->
+  <div class="a4-page" id="page-4-copy">
     <div class="page-head">
       <div class="title-main">PHIẾU LUYỆN VIẾT CÂU TIẾNG ANH (CHUẨN TỪ ĐIỂN OXFORD)</div>
       <div class="info-bar">
@@ -1631,7 +2260,7 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
 
     <div class="page-foot">
       <div>Học sinh: Lê Minh Huy &bull; Lớp {class_name} &bull; Trung tâm CEC</div>
-      <div>Trang 2 / 2 (Luyện chép {num_sents} câu ví dụ Oxford)</div>
+      <div>Trang 4 / 4 (Luyện chép {num_sents} câu ví dụ Oxford)</div>
     </div>
   </div>
   <script>
@@ -1639,9 +2268,16 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
     if(location.search.includes('png=1')) {{
       document.body.classList.add('show-ans', 'png-mode');
       var t = document.getElementById('p1-title');
-      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME TÌM TỪ VỰNG (KHOANH MÀU - DÀNH CHO PHỤ HUYNH)';
+      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME 1: TÌM TỪ VỰNG (KHOANH MÀU - PHỤ HUYNH)';
       var g = document.getElementById('p1-guide');
       if (g) g.innerHTML = '&#128064; Mỗi màu khoanh tương ứng với chấm màu của từng từ vựng ở danh sách cuối trang!';
+    }}
+    if(location.search.includes('png=2')) {{
+      document.body.classList.add('show-ans', 'png-mode-2');
+      var t2 = document.getElementById('p2-title');
+      if (t2) t2.innerHTML = '&#128273; ĐÁP ÁN GAME 2: Ô CHỮ ĐAN CHÉO (PHỤ HUYNH)';
+      var t3 = document.getElementById('p3-title');
+      if (t3) t3.innerHTML = '&#128273; ĐÁP ÁN GAME 3 &amp; 4 (PHỤ HUYNH)';
     }}
   </script>
 </body>
@@ -1698,7 +2334,24 @@ def generate_a4_worksheet(date_str, lesson_title, vocab_input, output_pdf_path, 
                 f'file:///{abs_html}?ans=1&png=1'
             ]
             subprocess.run(cmd_png, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            log_message(f'Successfully generated Answer Key PNG: {ans_png_path}')
+            log_message(f'Successfully generated Answer Key PNG 1: {ans_png_path}')
+
+            ans_png2_path = ans_png_path.replace('_Dap_An_Game.png', '_Dap_An_Game_23.png')
+            abs_png2 = os.path.abspath(ans_png2_path)
+            cmd_png2 = [
+                chrome_binary,
+                '--headless',
+                '--disable-gpu',
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--hide-scrollbars',
+                '--force-device-scale-factor=2',
+                '--window-size=840,1850',
+                f'--screenshot={abs_png2}',
+                f'file:///{abs_html}?ans=1&png=2'
+            ]
+            subprocess.run(cmd_png2, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            log_message(f'Successfully generated Answer Key PNG 2 (Game 2-3-4): {ans_png2_path}')
         except Exception as png_err:
             log_message(f'Warning: Could not generate Answer Key PNG: {png_err}')
 
@@ -1777,11 +2430,11 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
                     new_count = vocab_sources[0][1]
                     review_count = total_practice_words - new_count
                     pdf_caption = (
-                        f"📄 Phiếu Bài Tập 2 Trang A4 (Trang 1: Game Tìm Từ Vựng • Trang 2: Luyện Chép Câu Oxford) - {result_data.get('lesson_title', '')} "
+                        f"📄 Phiếu Bài Tập 4 Trang A4 (Trang 1: Tìm Từ • Trang 2: Ô Chữ • Trang 3: Giải Mã & Điền Câu • Trang 4: Chép Câu Oxford) - {result_data.get('lesson_title', '')} "
                         f"(Đã ghép đủ {total_practice_words} từ & câu ví dụ: {new_count} từ mới + {review_count} từ ôn tập)"
                     )
                 else:
-                    pdf_caption = f"📄 Phiếu Bài Tập 2 Trang A4 (Trang 1: Game Tìm Từ Vựng • Trang 2: Luyện Chép Câu Oxford) - {result_data.get('lesson_title', '')} ({result_data['report_date']})"
+                    pdf_caption = f"📄 Phiếu Bài Tập 4 Trang A4 (Trang 1: Tìm Từ • Trang 2: Ô Chữ • Trang 3: Giải Mã & Điền Câu • Trang 4: Chép Câu Oxford) - {result_data.get('lesson_title', '')} ({result_data['report_date']})"
                 sent_ok = False
                 for doc_attempt in range(3):
                     try:
@@ -1857,6 +2510,23 @@ async def send_detailed_telegram_message(bot, chat_id, result_data, worksheet_pd
                 await asyncio.sleep(0.5)
             except Exception as e:
                 log_message(f"Error sending Answer Key PNG: {str(e)}")
+
+        # Gửi ảnh Đáp Án Game 2, 3, 4 (Ô chữ + Giải mã từ + Điền câu)
+        ans_png2_path = ans_png_path.replace('_Dap_An_Game.png', '_Dap_An_Game_23.png') if ans_png_path else None
+        if ans_png2_path and os.path.exists(ans_png2_path):
+            try:
+                ans2_caption = f"🔑 Đáp Án Game 2, 3 & 4 (Ô Chữ Đan Chéo • Giải Mã Từ • Điền Câu Oxford) - {result_data.get('lesson_title', '')} ({result_data['report_date']})"
+                with open(ans_png2_path, "rb") as f_img2:
+                    requests.post(
+                        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto",
+                        data={"chat_id": chat_id, "caption": ans2_caption},
+                        files={"photo": (os.path.basename(ans_png2_path), f_img2)},
+                        timeout=60
+                    )
+                log_message(f"Sent Answer Key PNG 2 (Game 2-3-4) to chat_id {chat_id}")
+                await asyncio.sleep(0.5)
+            except Exception as e:
+                log_message(f"Error sending Answer Key PNG 2: {str(e)}")
 
     except Exception as e:
         log_message(f"Failed to send detailed Telegram messages to chat_id {chat_id}: {str(e)}")
