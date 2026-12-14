@@ -3423,6 +3423,26 @@
         {
             "word": "presentation",
             "meaning": "bài thuyết trình"
+        },
+        {
+            "word": "boy",
+            "meaning": "con trai"
+        },
+        {
+            "word": "girl",
+            "meaning": "con gái"
+        },
+        {
+            "word": "classmate",
+            "meaning": "bạn cùng lớp"
+        },
+        {
+            "word": "teacher",
+            "meaning": "giáo viên"
+        },
+        {
+            "word": "woman",
+            "meaning": "phụ nữ"
         }
     ]
 }
