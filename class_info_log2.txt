@@ -2752,3 +2752,6 @@ Con đã đạt 20/20 trong bài kiểm tra chính tả (Spelling Test). Tr...
 [2026-12-17 07:33:12] Saved processed2.json successfully
 [2026-12-17 07:33:12] Git repository detected
 [2026-12-17 07:33:12] Committing and pushing Report and vocab files to GitHub
+[2026-12-17 07:33:14] Pushed processed2.json, class_info_log2.txt, vocab_total.json, and Report/* successfully
+[2026-12-17 07:33:14] Closing WebDriver
+[2026-12-17 07:33:14] Script completed
