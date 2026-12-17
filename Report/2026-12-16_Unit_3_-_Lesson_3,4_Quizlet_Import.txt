@@ -1,0 +1,15 @@
+museum	bảo tàng
+dinosaur	khủng long
+trip	chuyến đi
+school trip	chuyến tham quan trường học
+boy	con trai
+girl	con gái
+classmate	bạn cùng lớp
+teacher	giáo viên
+man	đàn ông
+woman	phụ nữ
+toy museum	bảo tàng đồ chơi
+ball	quả bóng
+doll	búp bê
+game	trò chơi
+plane	máy bay

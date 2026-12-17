@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trò Chơi Tìm Từ &amp; Luyện Chép Câu Oxford - Unit 3 - Lesson 3,4</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+      color: #000000;
+      line-height: 1.22;
+      -webkit-font-smoothing: antialiased;
+    }
+    .web-toolbar {
+      text-align: center;
+      padding: 10px;
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    .web-btn {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 286mm;
+      max-height: 286mm;
+      padding: 4.5mm 6mm 4.5mm 6mm;
+      margin: 0 auto 20px auto;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .page-head {
+      border-bottom: 2.5px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+    .title-main {
+      font-size: 16.5px;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #000000;
+      margin-bottom: 2px;
+    }
+    .info-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1.1fr 1.8fr 0.9fr;
+      font-size: 11.8px;
+      font-weight: 800;
+      color: #000000;
+      padding: 1px 0;
+    }
+    .guide-banner {
+      background: #ffffff;
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.8px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    /* BẢNG Ô CHỮ TÌM TỪ (WORD SEARCH GRID - FULL WIDTH, KHÔNG ĐÁNH SỐ HÀNG/CỘT) */
+    .ws-grid-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px 0 4px 0;
+      flex-grow: 1;
+    }
+    .ws-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2.5px solid #000000;
+      margin: 0;
+    }
+    .ws-cell {
+      width: calc(100% / 15);
+      height: 12.2mm;
+      border-right: 1.6px solid #000000;
+      border-bottom: 1.6px solid #000000;
+      text-align: center;
+      vertical-align: middle;
+      font-family: "Consolas", "Courier New", "Segoe UI", monospace;
+      font-size: 18.1px;
+      font-weight: 900;
+      color: #000000;
+      user-select: none;
+    }
+    .ws-board-stage {
+      position: relative;
+      width: 100%;
+    }
+    .ws-ans-svg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: multiply;
+    }
+    body.show-ans .ws-ans-svg {
+      display: block !important;
+    }
+    body.show-ans .ws-cell[data-ans="0"] {
+      color: #94a3b8 !important;
+      font-weight: 600 !important;
+    }
+    body.show-ans .ws-cell[data-ans="1"] {
+      color: #000000 !important;
+      font-weight: 900 !important;
+    }
+    .wb-ans-dot {
+      display: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .wb-ans-dir {
+      display: none;
+      font-weight: 900;
+      font-size: 11px;
+    }
+    body.show-ans .wb-check {
+      display: none;
+    }
+    body.show-ans .wb-ans-dot, body.show-ans .wb-ans-dir {
+      display: inline-block;
+    }
+    body.png-mode {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.png-mode .web-toolbar, body.png-mode .answer-key-box, body.png-mode #page-2-crossword, body.png-mode #page-3-games, body.png-mode #page-4-copy {
+      display: none !important;
+    }
+    body.png-mode-2 .web-toolbar, body.png-mode-2 .answer-key-box, body.png-mode-2 #page-1-game, body.png-mode-2 #page-4-copy {
+      display: none !important;
+    }
+    body.png-mode-2 {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    body.png-mode-2 .a4-page {
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 0 10px 0 !important;
+      padding: 10px 14px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    /* GAME 2: CROSSWORD STYLES (TRANG 2) */
+    .cw-stage {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0;
+    }
+    .cw-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+    }
+    .cw-cell {
+      width: 14.92mm;
+      height: 14.92mm;
+      position: relative;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .cw-open {
+      border: 2px solid #000000;
+      background: #ffffff;
+    }
+    .cw-block {
+      border: none;
+      background: transparent;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2.5px;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1;
+      color: #000000;
+    }
+    .cw-ans-ch {
+      display: none;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 22.0px;
+      font-weight: 900;
+      color: #dc2626;
+    }
+    body.show-ans .cw-ans-ch {
+      display: inline;
+    }
+    .cw-clues-box {
+      border: 2.5px solid #000000;
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cw-clue-col-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+    }
+    .cw-clue-item {
+      font-size: 13.2px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+    .cw-len {
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .cw-ans-inline {
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }
+    body.show-ans .cw-ans-inline {
+      display: inline;
+    }
+    /* GAME 3 & GAME 4 STYLES (TRANG 3 - CHỮ TO RÕ PHỦ KÍN TRANG) */
+    .g-section-box {
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+    .g-sec-head {
+      font-size: 14.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2.2px solid #000000;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+    .g3-key-bar {
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 7px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .g3-key-chip {
+      border: 1.5px solid #000000;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: "Consolas", monospace;
+      font-size: 13.2px;
+      font-weight: 800;
+    }
+    .g3-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .g3-sub-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .g3-row {
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1.2px dashed #64748b;
+    }
+    .g3-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .g3-q {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 4px;
+    }
+    .g3-code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 14.8px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .g3-mean {
+      font-weight: 700;
+      font-size: 12.8px;
+    }
+    .g3-write {
+      display: flex;
+      align-items: flex-end;
+      min-height: 22px;
+      padding-left: 14px;
+    }
+    .g3-line {
+      display: inline-block;
+      width: 100%;
+      border-bottom: 2px solid #000000;
+      height: 18px;
+    }
+    .g3-ans {
+      display: none;
+      font-family: "Consolas", monospace;
+      font-size: 15px;
+      font-weight: 900;
+      color: #dc2626;
+    }
+    body.show-ans .g3-line {
+      display: none;
+    }
+    body.show-ans .g3-ans {
+      display: inline-block;
+    }
+    .g4-box {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 4px;
+    }
+    .g4-bank {
+      border: 2px dashed #000000;
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .g4-chip {
+      border: 2px solid #000000;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .g4-list {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .g4-item {
+      padding: 3px 0 5px 0;
+      border-bottom: 1.2px dashed #64748b;
+    }
+    .g4-item:last-child {
+      border-bottom: none;
+    }
+    .g4-en {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.38;
+    }
+    .g4-vi {
+      font-size: 12.8px;
+      font-weight: 700;
+      padding-left: 16px;
+      margin-top: 2px;
+    }
+    .g4-blank {
+      display: inline-block;
+      min-width: 105px;
+      border-bottom: 2.2px solid #000000;
+      text-align: center;
+      padding: 0 5px;
+    }
+    .g4-ans-word {
+      display: none;
+      color: #dc2626;
+      font-weight: 900;
+    }
+    body.show-ans .g4-ans-word {
+      display: inline;
+    }
+    body.png-mode .a4-page {
+      width: 100% !important;
+      min-height: auto !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 12px 16px 10px 16px !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+    }
+    body.png-mode .title-main {
+      color: #047857 !important;
+    }
+    body.png-mode .guide-banner {
+      background: #ecfdf5 !important;
+      border-color: #059669 !important;
+      color: #065f46 !important;
+    }
+    .ws-table tr td:last-child, .ws-table tr th:last-child {
+      border-right: none;
+    }
+    .ws-table tr:last-child td, .ws-table tr:last-child th {
+      border-bottom: none;
+    }
+    /* DANH SÁCH TỪ MỚI Ở CUỐI TRANG 1 */
+    .word-bank-box {
+      border: 2.5px solid #000000;
+      border-radius: 6px;
+      padding: 5px 10px 7px 10px;
+      margin-top: 2px;
+    }
+    .wb-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 10px;
+    }
+    .wb-item {
+      font-size: 13px;
+      line-height: 1.32;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wb-check {
+      font-size: 15px;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+    .wb-word {
+      font-weight: 900;
+      font-size: 13.5px;
+    }
+    .wb-mean {
+      font-weight: 700;
+    }
+    /* TRANG 4: BẢNG CHỈ CHÉP CÂU VÍ DỤ OXFORD */
+    .sent-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2.5px solid #000000;
+    }
+    .sent-table th {
+      background: #ffffff;
+      color: #000000;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 2.5px solid #000000;
+      border-right: 2px solid #000000;
+      padding: 5px 4px;
+      text-align: center;
+    }
+    .sent-table th:last-child {
+      border-right: none;
+    }
+    .sent-only-row td {
+      height: 16.0mm;
+      border-bottom: 1.8px solid #000000;
+      border-right: 2px solid #000000;
+      padding: 2px 7px;
+      vertical-align: middle;
+    }
+    .sent-only-row td:last-child {
+      border-right: none;
+    }
+    .sent-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .col-word-ref { width: 17%; }
+    .ref-en { font-size: 14px; font-weight: 900; color: #000000; line-height: 1.18; }
+    .ref-vi { font-size: 12px; font-weight: 700; color: #000000; line-height: 1.18; }
+    .col-oald-sent { width: 35%; }
+    .oald-en { font-size: 13.6px; font-weight: 900; color: #000000; line-height: 1.22; }
+    .oald-vi { font-size: 11.8px; font-weight: 700; color: #000000; line-height: 1.18; margin-top: 1px; }
+    .col-copy-box { width: 48%; }
+
+    /* HỘP ĐÁP ÁN CHỈ HIỆN TRÊN WEB KHI BỐ MẸ BẤM XEM ĐÁP ÁN - ẨN HOÀN TOÀN KHI IN PDF CHO BÉ */
+    .answer-key-box {
+      display: none;
+      max-width: 210mm;
+      border: 2.5px solid #059669;
+      background: #ecfdf5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px auto 16px auto;
+      align-items: center;
+      gap: 14px;
+    }
+    body.show-ans .answer-key-box {
+      display: flex;
+    }
+    .ak-mini-table {
+      border-collapse: collapse;
+      border: 1.5px solid #000000;
+      flex-shrink: 0;
+    }
+    .ak-cell {
+      width: 2.7mm;
+      height: 2.7mm;
+      font-size: 6.5px;
+      font-family: "Consolas", monospace;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .ak-hit {
+      font-weight: 900;
+      color: #000000;
+      background: #e2e8f0;
+      border: 0.4px solid #000000;
+    }
+    .ak-miss {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    .ak-coords-wrap {
+      flex: 1;
+    }
+    .ak-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+    }
+    .ak-coords-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px 8px;
+    }
+    .ak-coord-item {
+      font-size: 9.8px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-foot {
+      border-top: 2px solid #000000;
+      margin-top: 3px;
+      padding-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: #000000;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 4.5mm 5mm 4.5mm 5mm;
+    }
+    @media print {
+      .web-toolbar, .answer-key-box { display: none !important; }
+      body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .a4-page {
+        width: 100% !important;
+        min-height: 286mm !important;
+        max-height: 286mm !important;
+        margin: 0 !important;
+        padding: 4.5mm 6mm 4.5mm 6mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .a4-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="web-toolbar">
+    <button class="web-btn" onclick="document.body.classList.toggle('show-ans')">&#128273; Bật / Tắt Đáp Án Tìm Từ (Dành Cho Phụ Huynh)</button>
+    <button class="web-btn" style="background:#2563eb;" onclick="window.print()">&#128424; In Phiếu A4 Cho Bé (Không Kèm Đáp Án)</button>
+  </div>
+  <div class="answer-key-box">
+    <table class="ak-mini-table">
+      <tbody>
+              <tr><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">B</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">B</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">C</td></tr>
+              <tr><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td></tr>
+              <tr><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">Y</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">Y</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td></tr>
+              <tr><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">P</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td></tr>
+              <tr><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td></tr>
+              <tr><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td></tr>
+              <tr><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">A</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">P</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">T</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-hit">E</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">E</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-hit">C</td><td class="ak-cell ak-hit">H</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">T</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">P</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">D</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-hit">L</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">G</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">R</td><td class="ak-cell ak-hit">L</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-hit">W</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">M</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td></tr>
+              <tr><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-miss">&middot;</td><td class="ak-cell ak-hit">D</td><td class="ak-cell ak-hit">I</td><td class="ak-cell ak-hit">N</td><td class="ak-cell ak-hit">O</td><td class="ak-cell ak-hit">S</td><td class="ak-cell ak-hit">A</td><td class="ak-cell ak-hit">U</td><td class="ak-cell ak-hit">R</td></tr>
+      </tbody>
+    </table>
+    <div class="ak-coords-wrap">
+      <div class="ak-title">&#128273; ĐÁP ÁN TỪ VỰNG TRONG BẢNG TRANG 1 (HƯỚNG TÌM)</div>
+      <div class="ak-coords-grid">
+            <div class="ak-coord-item"><strong>1. MUSEUM</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>2. DINOSAUR</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>3. TRIP</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>4. SCHOOL TRIP</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>5. BOY</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>6. GIRL</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>7. CLASSMATE</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>8. TEACHER</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>9. MAN</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>10. WOMAN</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>11. TOY MUSEUM</strong> (↘ Chéo)</div>
+            <div class="ak-coord-item"><strong>12. BALL</strong> (↓ Dọc)</div>
+            <div class="ak-coord-item"><strong>13. DOLL</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>14. GAME</strong> (→ Ngang)</div>
+            <div class="ak-coord-item"><strong>15. PLANE</strong> (↓ Dọc)</div>
+      </div>
+    </div>
+  </div>
+  <!-- TRANG 1: GAME TÌM TỪ VỰNG (WORD SEARCH PUZZLE) -->
+  <div class="a4-page" id="page-1-game">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p1-title">TRÒ CHƠI TINH MẮT TÌM TỪ VỰNG TIẾNG ANH (WORD SEARCH)</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+          <div>Bài học: <strong>Unit 3 - Lesson 3,4</strong></div>
+          <div style="text-align: right;">Ngày: 2026-12-16</div>
+        </div>
+      </div>
+      <div class="guide-banner" id="p1-guide">
+        &#127919; Nhiệm vụ: Tìm và khoanh tròn <strong>15 từ vựng</strong> ẩn trong bảng theo <strong>HÀNG NGANG (&rarr;)</strong>, <strong>CỘT DỌC (&darr;)</strong> hoặc <strong>ĐƯỜNG CHÉO (&searr; &nearr;)</strong>, sau đó đánh dấu <strong>&check;</strong> vào danh sách cuối trang!
+      </div>
+    </div>
+
+    <div class="ws-grid-wrap">
+      <div class="ws-board-stage">
+        <table class="ws-table">
+          <tbody>
+          <tr><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">B</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">C</td></tr>
+          <tr><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="1">L</td></tr>
+          <tr><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">Y</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">Y</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">A</td></tr>
+          <tr><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">S</td></tr>
+          <tr><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">S</td></tr>
+          <tr><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">S</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="1">M</td></tr>
+          <tr><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="1">A</td></tr>
+          <tr><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">B</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="1">T</td></tr>
+          <tr><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">E</td><td class="ws-cell" data-ans="0">A</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">E</td></tr>
+          <tr><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">V</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">M</td></tr>
+          <tr><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">C</td><td class="ws-cell" data-ans="1">H</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">T</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">P</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">C</td><td class="ws-cell" data-ans="0">R</td></tr>
+          <tr><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">P</td><td class="ws-cell" data-ans="0">K</td><td class="ws-cell" data-ans="0">W</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">M</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="1">L</td></tr>
+          <tr><td class="ws-cell" data-ans="0">U</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">L</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="1">G</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">R</td><td class="ws-cell" data-ans="1">L</td><td class="ws-cell" data-ans="0">N</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">J</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">P</td></tr>
+          <tr><td class="ws-cell" data-ans="1">W</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">M</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">G</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">H</td><td class="ws-cell" data-ans="0">T</td><td class="ws-cell" data-ans="0">Q</td><td class="ws-cell" data-ans="0">R</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="0">D</td><td class="ws-cell" data-ans="0">Q</td></tr>
+          <tr><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">Z</td><td class="ws-cell" data-ans="0">Y</td><td class="ws-cell" data-ans="0">F</td><td class="ws-cell" data-ans="0">X</td><td class="ws-cell" data-ans="0">E</td><td class="ws-cell" data-ans="1">D</td><td class="ws-cell" data-ans="1">I</td><td class="ws-cell" data-ans="1">N</td><td class="ws-cell" data-ans="1">O</td><td class="ws-cell" data-ans="1">S</td><td class="ws-cell" data-ans="1">A</td><td class="ws-cell" data-ans="1">U</td><td class="ws-cell" data-ans="1">R</td></tr>
+          </tbody>
+        </table>
+        <svg class="ws-ans-svg" viewBox="0 0 1500 1500" preserveAspectRatio="none">
+          <rect x="-37.0" y="-37.0" width="781.1" height="74.0" rx="37.0" ry="37.0" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="6" stroke-opacity="0.92" transform="translate(650.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="774.0" height="74.0" rx="37.0" ry="37.0" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="6" stroke-opacity="0.92" transform="translate(750.0,1450.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="498.3" height="74.0" rx="37.0" ry="37.0" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="6" stroke-opacity="0.92" transform="translate(450.0,450.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="974.0" height="74.0" rx="37.0" ry="37.0" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,1050.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="356.8" height="74.0" rx="37.0" ry="37.0" fill="#8b5cf6" fill-opacity="0.22" stroke="#8b5cf6" stroke-width="6" stroke-opacity="0.92" transform="translate(850.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="374.0" height="74.0" rx="37.0" ry="37.0" fill="#ec4899" fill-opacity="0.22" stroke="#ec4899" stroke-width="6" stroke-opacity="0.92" transform="translate(650.0,1250.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="874.0" height="74.0" rx="37.0" ry="37.0" fill="#0891b2" fill-opacity="0.22" stroke="#0891b2" stroke-width="6" stroke-opacity="0.92" transform="translate(1450.0,50.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="674.0" height="74.0" rx="37.0" ry="37.0" fill="#65a30d" fill-opacity="0.22" stroke="#65a30d" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,50.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="274.0" height="74.0" rx="37.0" ry="37.0" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="6" stroke-opacity="0.92" transform="translate(1150.0,950.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="474.0" height="74.0" rx="37.0" ry="37.0" fill="#4f46e5" fill-opacity="0.22" stroke="#4f46e5" stroke-width="6" stroke-opacity="0.92" transform="translate(50.0,1350.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="1205.4" height="74.0" rx="37.0" ry="37.0" fill="#0d9488" fill-opacity="0.22" stroke="#0d9488" stroke-width="6" stroke-opacity="0.92" transform="translate(350.0,50.0) rotate(45.00)" />
+          <rect x="-37.0" y="-37.0" width="374.0" height="74.0" rx="37.0" ry="37.0" fill="#e11d48" fill-opacity="0.22" stroke="#e11d48" stroke-width="6" stroke-opacity="0.92" transform="translate(1250.0,50.0) rotate(90.00)" />
+          <rect x="-37.0" y="-37.0" width="374.0" height="74.0" rx="37.0" ry="37.0" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="6" stroke-opacity="0.92" transform="translate(1150.0,1150.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="374.0" height="74.0" rx="37.0" ry="37.0" fill="#9333ea" fill-opacity="0.22" stroke="#9333ea" stroke-width="6" stroke-opacity="0.92" transform="translate(450.0,850.0) rotate(0.00)" />
+          <rect x="-37.0" y="-37.0" width="474.0" height="74.0" rx="37.0" ry="37.0" fill="#ca8a04" fill-opacity="0.22" stroke="#ca8a04" stroke-width="6" stroke-opacity="0.92" transform="translate(250.0,350.0) rotate(90.00)" />
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div class="word-bank-box">
+        <div class="wb-title">DANH SÁCH TỪ MỚI CẦN TÌM (15 TỪ)</div>
+        <div class="wb-grid">
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ef4444;"></span>
+            <span class="wb-word">MUSEUM</span><span class="wb-ans-dir" style="color:#ef4444;"> ↘</span>:
+            <span class="wb-mean">bảo tàng</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#2563eb;"></span>
+            <span class="wb-word">DINOSAUR</span><span class="wb-ans-dir" style="color:#2563eb;"> →</span>:
+            <span class="wb-mean">khủng long</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#10b981;"></span>
+            <span class="wb-word">TRIP</span><span class="wb-ans-dir" style="color:#10b981;"> ↘</span>:
+            <span class="wb-mean">chuyến đi</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#f59e0b;"></span>
+            <span class="wb-word">SCHOOL TRIP</span><span class="wb-ans-dir" style="color:#f59e0b;"> →</span>:
+            <span class="wb-mean">chuyến tham quan trường học</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#8b5cf6;"></span>
+            <span class="wb-word">BOY</span><span class="wb-ans-dir" style="color:#8b5cf6;"> ↘</span>:
+            <span class="wb-mean">con trai</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ec4899;"></span>
+            <span class="wb-word">GIRL</span><span class="wb-ans-dir" style="color:#ec4899;"> →</span>:
+            <span class="wb-mean">con gái</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0891b2;"></span>
+            <span class="wb-word">CLASSMATE</span><span class="wb-ans-dir" style="color:#0891b2;"> ↓</span>:
+            <span class="wb-mean">bạn cùng lớp</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#65a30d;"></span>
+            <span class="wb-word">TEACHER</span><span class="wb-ans-dir" style="color:#65a30d;"> ↓</span>:
+            <span class="wb-mean">giáo viên</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ea580c;"></span>
+            <span class="wb-word">MAN</span><span class="wb-ans-dir" style="color:#ea580c;"> →</span>:
+            <span class="wb-mean">đàn ông</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#4f46e5;"></span>
+            <span class="wb-word">WOMAN</span><span class="wb-ans-dir" style="color:#4f46e5;"> →</span>:
+            <span class="wb-mean">phụ nữ</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0d9488;"></span>
+            <span class="wb-word">TOY MUSEUM</span><span class="wb-ans-dir" style="color:#0d9488;"> ↘</span>:
+            <span class="wb-mean">bảo tàng đồ chơi</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#e11d48;"></span>
+            <span class="wb-word">BALL</span><span class="wb-ans-dir" style="color:#e11d48;"> ↓</span>:
+            <span class="wb-mean">quả bóng</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#0284c7;"></span>
+            <span class="wb-word">DOLL</span><span class="wb-ans-dir" style="color:#0284c7;"> →</span>:
+            <span class="wb-mean">búp bê</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#9333ea;"></span>
+            <span class="wb-word">GAME</span><span class="wb-ans-dir" style="color:#9333ea;"> →</span>:
+            <span class="wb-mean">trò chơi</span>
+          </div>
+          <div class="wb-item">
+            <span class="wb-check">&#9744;</span><span class="wb-ans-dot" style="background:#ca8a04;"></span>
+            <span class="wb-word">PLANE</span><span class="wb-ans-dir" style="color:#ca8a04;"> ↓</span>:
+            <span class="wb-mean">máy bay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-foot">
+        <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+        <div>Trang 1 / 4 (Game 1: Tìm từ vựng - Lưới 15x15)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG 2: GAME 2 — Ô CHỮ ĐAN CHÉO (CROSSWORD PUZZLE) -->
+  <div class="a4-page" id="page-2-crossword">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p2-title">GAME 2: Ô CHỮ ĐAN CHÉO TIẾNG ANH (CROSSWORD PUZZLE)</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+          <div>Bài học: <strong>Unit 3 - Lesson 3,4</strong></div>
+          <div style="text-align: right;">Ngày: 2026-12-16</div>
+        </div>
+      </div>
+      <div class="guide-banner">
+        &#9997; Nhiệm vụ: Đọc gợi ý Tiếng Việt bên dưới rồi điền từng chữ cái Tiếng Anh vào ô chữ (mỗi ô 1 chữ cái)!
+      </div>
+    </div>
+
+    <div class="cw-stage">
+      <table class="cw-table">
+        <tbody>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">1</span><span class="cw-ans-ch">S</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">2</span><span class="cw-ans-ch">D</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">C</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">3</span><span class="cw-ans-ch">T</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">P</span></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">H</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">N</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">4</span><span class="cw-ans-ch">W</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">M</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">N</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">S</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">C</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">5</span><span class="cw-ans-ch">G</span></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-open"><span class="cw-num">6</span><span class="cw-ans-ch">G</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">H</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">7</span><span class="cw-ans-ch">T</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">O</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">Y</span></td><td class="cw-cell cw-open"><span class="cw-num">8</span><span class="cw-ans-ch">M</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">U</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">S</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">U</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">M</span></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">R</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">I</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">9</span><span class="cw-ans-ch">B</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-num">10</span><span class="cw-ans-ch">P</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">A</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">N</span></td><td class="cw-cell cw-open"><span class="cw-ans-ch">E</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+          <tr><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-open"><span class="cw-ans-ch">L</span></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td><td class="cw-cell cw-block"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="cw-clues-box">
+        <div>
+          <div class="cw-clue-col-title">&#10145; HÀNG NGANG (ACROSS)</div>
+          <div class="cw-clue-item"><strong>3.</strong> chuyến đi <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; TRIP</span></div>
+          <div class="cw-clue-item"><strong>4.</strong> phụ nữ <span class="cw-len">(5 chữ)</span><span class="cw-ans-inline"> &rarr; WOMAN</span></div>
+          <div class="cw-clue-item"><strong>6.</strong> con gái <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; GIRL</span></div>
+          <div class="cw-clue-item"><strong>7.</strong> bảo tàng đồ chơi <span class="cw-len">(9 chữ - viết liền)</span><span class="cw-ans-inline"> &rarr; TOY MUSEUM</span></div>
+          <div class="cw-clue-item"><strong>8.</strong> bảo tàng <span class="cw-len">(6 chữ)</span><span class="cw-ans-inline"> &rarr; MUSEUM</span></div>
+          <div class="cw-clue-item"><strong>10.</strong> máy bay <span class="cw-len">(5 chữ)</span><span class="cw-ans-inline"> &rarr; PLANE</span></div>
+        </div>
+        <div>
+          <div class="cw-clue-col-title">&#11015; HÀNG DỌC (DOWN)</div>
+          <div class="cw-clue-item"><strong>1.</strong> chuyến tham quan trường học <span class="cw-len">(10 chữ - viết liền)</span><span class="cw-ans-inline"> &rarr; SCHOOL TRIP</span></div>
+          <div class="cw-clue-item"><strong>2.</strong> khủng long <span class="cw-len">(8 chữ)</span><span class="cw-ans-inline"> &rarr; DINOSAUR</span></div>
+          <div class="cw-clue-item"><strong>3.</strong> giáo viên <span class="cw-len">(7 chữ)</span><span class="cw-ans-inline"> &rarr; TEACHER</span></div>
+          <div class="cw-clue-item"><strong>5.</strong> trò chơi <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; GAME</span></div>
+          <div class="cw-clue-item"><strong>9.</strong> quả bóng <span class="cw-len">(4 chữ)</span><span class="cw-ans-inline"> &rarr; BALL</span></div>
+        </div>
+      </div>
+
+      <div class="page-foot">
+        <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+        <div>Trang 2 / 4 (Game 2: Ô chữ đan chéo)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG 3: GAME 3 (ĐIỀN CHỮ & GIẢI MÃ TỪ) + GAME 4 (ĐIỀN TỪ VÀO CÂU OXFORD) -->
+  <div class="a4-page" id="page-3-games">
+    <div>
+      <div class="page-head">
+        <div class="title-main" id="p3-title">GAME 3 &amp; 4: GIẢI MÃ TỪ VỰNG &amp; ĐIỀN TỪ VÀO CÂU</div>
+        <div class="info-bar">
+          <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+          <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+          <div>Bài học: <strong>Unit 3 - Lesson 3,4</strong></div>
+          <div style="text-align: right;">Ngày: 2026-12-16</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box">
+      <div class="g-sec-head">&#128373; GAME 3: THÁM TỬ PHÁ MẬT MÃ SỐ &amp; GIẢI MÃ TỪ XÁO TRỘN</div>
+      <div class="g3-key-bar">
+        <strong>&#128273; Bảng Mật Mã:</strong>
+        <span class="g3-key-chip"><strong>A</strong>=22</span> <span class="g3-key-chip"><strong>C</strong>=20</span> <span class="g3-key-chip"><strong>D</strong>=11</span> <span class="g3-key-chip"><strong>E</strong>=12</span> <span class="g3-key-chip"><strong>G</strong>=19</span> <span class="g3-key-chip"><strong>H</strong>=26</span> <span class="g3-key-chip"><strong>I</strong>=24</span> <span class="g3-key-chip"><strong>L</strong>=23</span> <span class="g3-key-chip"><strong>M</strong>=14</span> <span class="g3-key-chip"><strong>N</strong>=25</span> <span class="g3-key-chip"><strong>O</strong>=13</span> <span class="g3-key-chip"><strong>P</strong>=18</span> <span class="g3-key-chip"><strong>R</strong>=17</span> <span class="g3-key-chip"><strong>S</strong>=21</span> <span class="g3-key-chip"><strong>T</strong>=15</span> <span class="g3-key-chip"><strong>U</strong>=16</span>
+      </div>
+      <div class="g3-cols">
+        <div>
+          <div class="g3-sub-title">A. Tra Bảng Mật Mã để giải từ bí mật:</div>
+          <div class="g3-row">
+            <div class="g3-q">1. <span class="g3-code">11 - 24 - 25 - 13 - 21 - 22 - 16 - 17</span> <span class="g3-mean">(khủng long)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">DINOSAUR</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">2. <span class="g3-code">15 - 12 - 22 - 20 - 26 - 12 - 17</span> <span class="g3-mean">(giáo viên)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">TEACHER</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">3. <span class="g3-code">14 - 16 - 21 - 12 - 16 - 14</span> <span class="g3-mean">(bảo tàng)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">MUSEUM</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">4. <span class="g3-code">19 - 24 - 17 - 23</span> <span class="g3-mean">(con gái)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">GIRL</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">5. <span class="g3-code">18 - 23 - 22 - 25 - 12</span> <span class="g3-mean">(máy bay)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">PLANE</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="g3-sub-title">B. Sắp xếp lại chữ cái thành từ đúng:</div>
+          <div class="g3-row">
+            <div class="g3-q">1. <span class="g3-code">L - A - S - C - A - S - E - T - M</span> <span class="g3-mean">(bạn cùng lớp)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">CLASSMATE</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">2. <span class="g3-code">A - M - N</span> <span class="g3-mean">(đàn ông)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">MAN</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">3. <span class="g3-code">O - U - T - S - E - U - Y - M - M</span> <span class="g3-mean">(bảo tàng đồ chơi)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">TOYMUSEUM</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">4. <span class="g3-code">L - A - L - B</span> <span class="g3-mean">(quả bóng)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">BALL</span></div>
+          </div>
+          <div class="g3-row">
+            <div class="g3-q">5. <span class="g3-code">P - T - R - I</span> <span class="g3-mean">(chuyến đi)</span></div>
+            <div class="g3-write"><span class="g3-line"></span><span class="g3-ans">TRIP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-section-box g4-box">
+      <div class="g-sec-head">&#128172; GAME 4: CHỌN TỪ TRONG KHUNG ĐIỀN VÀO CÂU VÍ DỤ OXFORD</div>
+      <div class="g4-bank">
+        <strong>Từ gợi ý:</strong>
+        <span class="g4-chip">classmate</span> <span class="g4-chip">dinosaur</span> <span class="g4-chip">teacher</span> <span class="g4-chip">school trip</span> <span class="g4-chip">boy</span> <span class="g4-chip">girl</span> <span class="g4-chip">trip</span> <span class="g4-chip">museum</span>
+      </div>
+      <div class="g4-list">
+          <div class="g4-item">
+            <div class="g4-en"><strong>1.</strong> We went to a big <span class="g4-blank"><span class="g4-ans-word">museum</span></span>.</div>
+            <div class="g4-vi">&rarr; Chúng tôi đã đến một bảo tàng lớn.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>2.</strong> I saw a big <span class="g4-blank"><span class="g4-ans-word">dinosaur</span></span> at the museum.</div>
+            <div class="g4-vi">&rarr; Tớ đã thấy một con khủng long to ở bảo tàng.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>3.</strong> We had a fun <span class="g4-blank"><span class="g4-ans-word">trip</span></span> together.</div>
+            <div class="g4-vi">&rarr; Chúng tôi đã có một chuyến đi vui vẻ cùng nhau.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>4.</strong> Our class went on a <span class="g4-blank"><span class="g4-ans-word">school trip</span></span>.</div>
+            <div class="g4-vi">&rarr; Lớp chúng tôi đã đi một chuyến thực tế.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>5.</strong> The little <span class="g4-blank"><span class="g4-ans-word">boy</span></span> smiled at me.</div>
+            <div class="g4-vi">&rarr; Cậu bé mỉm cười thân thiện với tôi.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>6.</strong> The <span class="g4-blank"><span class="g4-ans-word">girl</span></span> is reading a story book.</div>
+            <div class="g4-vi">&rarr; Cô bé đang đọc một cuốn truyện.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>7.</strong> He sat next to his new <span class="g4-blank"><span class="g4-ans-word">classmate</span></span>.</div>
+            <div class="g4-vi">&rarr; Cậu ấy ngồi cạnh người bạn cùng lớp mới.</div>
+          </div>
+          <div class="g4-item">
+            <div class="g4-en"><strong>8.</strong> Listen carefully to your English <span class="g4-blank"><span class="g4-ans-word">teacher</span></span>.</div>
+            <div class="g4-vi">&rarr; Hãy lắng nghe kỹ lời thầy cô dạy tiếng Anh.</div>
+          </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+      <div>Trang 3 / 4 (Game 3 &amp; Game 4)</div>
+    </div>
+  </div>
+
+  <!-- TRANG 4: LUYỆN CHÉP CÂU VÍ DỤ CHUẨN TỪ ĐIỂN OXFORD (OALD) -->
+  <div class="a4-page" id="page-4-copy">
+    <div class="page-head">
+      <div class="title-main">PHIẾU LUYỆN VIẾT CÂU TIẾNG ANH (CHUẨN TỪ ĐIỂN OXFORD)</div>
+      <div class="info-bar">
+        <div>Họ và tên: <strong>LÊ MINH HUY</strong></div>
+        <div>Lớp: <strong>VQ2-E1L-2603</strong></div>
+        <div>Bài học: <strong>Unit 3 - Lesson 3,4</strong></div>
+        <div style="text-align: right;">Ngày: 2026-12-16</div>
+      </div>
+    </div>
+
+    <table class="sent-table">
+      <thead>
+        <tr>
+          <th style="width: 17%;">Từ Vựng &amp; Nghĩa</th>
+          <th style="width: 35%;">Câu Ví Dụ Chuẩn Oxford (OALD)</th>
+          <th style="width: 48%;">Thực Hành Chép Lại Câu Ví Dụ</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">1. museum</div>
+              <div class="ref-vi">bảo tàng</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">We went to a big museum.</div>
+              <div class="oald-vi">Chúng tôi đã đến một bảo tàng lớn.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">2. dinosaur</div>
+              <div class="ref-vi">khủng long</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">I saw a big dinosaur at the museum.</div>
+              <div class="oald-vi">Tớ đã thấy một con khủng long to ở bảo tàng.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">3. trip</div>
+              <div class="ref-vi">chuyến đi</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">We had a fun trip together.</div>
+              <div class="oald-vi">Chúng tôi đã có một chuyến đi vui vẻ cùng nhau.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">4. school trip</div>
+              <div class="ref-vi">chuyến tham quan trường học</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">Our class went on a school trip.</div>
+              <div class="oald-vi">Lớp chúng tôi đã đi một chuyến thực tế.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">5. boy</div>
+              <div class="ref-vi">con trai</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">The little boy smiled at me.</div>
+              <div class="oald-vi">Cậu bé mỉm cười thân thiện với tôi.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">6. girl</div>
+              <div class="ref-vi">con gái</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">The girl is reading a story book.</div>
+              <div class="oald-vi">Cô bé đang đọc một cuốn truyện.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">7. classmate</div>
+              <div class="ref-vi">bạn cùng lớp</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">He sat next to his new classmate.</div>
+              <div class="oald-vi">Cậu ấy ngồi cạnh người bạn cùng lớp mới.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">8. teacher</div>
+              <div class="ref-vi">giáo viên</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">Listen carefully to your English teacher.</div>
+              <div class="oald-vi">Hãy lắng nghe kỹ lời thầy cô dạy tiếng Anh.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">9. man</div>
+              <div class="ref-vi">đàn ông</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">That tall man is my uncle.</div>
+              <div class="oald-vi">Người đàn ông cao lớn kia là chú của tôi.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">10. woman</div>
+              <div class="ref-vi">phụ nữ</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">The kind woman helped the child.</div>
+              <div class="oald-vi">Người phụ nữ tốt bụng đã giúp đỡ đứa trẻ.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">11. toy museum</div>
+              <div class="ref-vi">bảo tàng đồ chơi</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">There are old dolls in the toy museum.</div>
+              <div class="oald-vi">Có những con búp bê cổ trong bảo tàng đồ chơi.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">12. ball</div>
+              <div class="ref-vi">quả bóng</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">Kick the ball into the goal.</div>
+              <div class="oald-vi">Hãy sút quả bóng vào trong khung thành.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">13. doll</div>
+              <div class="ref-vi">búp bê</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">She dressed her favourite little doll.</div>
+              <div class="oald-vi">Cô bé mặc váy cho con búp bê yêu thích.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">14. game</div>
+              <div class="ref-vi">trò chơi</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">Let&#x27;s play a board game together.</div>
+              <div class="oald-vi">Chúng mình cùng chơi một trò chơi nhé.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+          <tr class="sent-only-row">
+            <td class="col-word-ref">
+              <div class="ref-en">15. plane</div>
+              <div class="ref-vi">máy bay</div>
+            </td>
+            <td class="col-oald-sent">
+              <div class="oald-en">The toy plane flew through the air.</div>
+              <div class="oald-vi">Chiếc máy bay đồ chơi bay lượn trên không.</div>
+            </td>
+            <td class="col-copy-box"></td>
+          </tr>
+      </tbody>
+    </table>
+
+    <div class="page-foot">
+      <div>Học sinh: Lê Minh Huy &bull; Lớp VQ2-E1L-2603 &bull; Trung tâm CEC</div>
+      <div>Trang 4 / 4 (Luyện chép 15 câu ví dụ Oxford)</div>
+    </div>
+  </div>
+  <script>
+    if(location.search.includes('ans=1')) document.body.classList.add('show-ans');
+    if(location.search.includes('png=1')) {
+      document.body.classList.add('show-ans', 'png-mode');
+      var t = document.getElementById('p1-title');
+      if (t) t.innerHTML = '&#128273; ĐÁP ÁN GAME 1: TÌM TỪ VỰNG (KHOANH MÀU - PHỤ HUYNH)';
+      var g = document.getElementById('p1-guide');
+      if (g) g.innerHTML = '&#128064; Mỗi màu khoanh tương ứng với chấm màu của từng từ vựng ở danh sách cuối trang!';
+    }
+    if(location.search.includes('png=2')) {
+      document.body.classList.add('show-ans', 'png-mode-2');
+      var t2 = document.getElementById('p2-title');
+      if (t2) t2.innerHTML = '&#128273; ĐÁP ÁN GAME 2: Ô CHỮ ĐAN CHÉO (PHỤ HUYNH)';
+      var t3 = document.getElementById('p3-title');
+      if (t3) t3.innerHTML = '&#128273; ĐÁP ÁN GAME 3 &amp; 4 (PHỤ HUYNH)';
+    }
+  </script>
+</body>
+</html>
