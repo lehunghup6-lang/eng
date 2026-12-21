@@ -3906,3 +3906,6 @@ Con học tập hăng hái, tích cực tham gia các hoạt động trên lớp
 [2026-12-21 10:33:18] Saved processed2.json successfully
 [2026-12-21 10:33:18] Git repository detected
 [2026-12-21 10:33:18] Committing and pushing Report and vocab files to GitHub
+[2026-12-21 10:33:20] Pushed processed2.json, class_info_log2.txt, vocab_total.json, and Report/* successfully
+[2026-12-21 10:33:20] Closing WebDriver
+[2026-12-21 10:33:20] Script completed
