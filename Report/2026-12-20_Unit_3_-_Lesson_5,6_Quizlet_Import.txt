@@ -1,0 +1,15 @@
+best friend	bạn thân
+insect	côn trùng
+jellyfish	sứa
+lamp	đèn
+kiwi	quả kiwi
+museum	bảo tàng
+dinosaur	khủng long
+trip	chuyến đi
+school trip	chuyến tham quan trường học
+boy	con trai
+girl	con gái
+classmate	bạn cùng lớp
+teacher	giáo viên
+man	đàn ông
+woman	phụ nữ
