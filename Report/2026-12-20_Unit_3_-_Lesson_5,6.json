@@ -3523,8 +3523,8 @@
         {
             "word": "lamp",
             "meaning": "đèn",
-            "sentence_en": "She turned on the bedside lamp.",
-            "sentence_vi": "Cô ấy bật chiếc đèn ngủ cạnh giường."
+            "sentence_en": "Turn on the bedside lamp, please.",
+            "sentence_vi": "Xin hãy bật chiếc đèn ngủ cạnh giường."
         },
         {
             "word": "kiwi",
@@ -3535,31 +3535,31 @@
         {
             "word": "museum",
             "meaning": "bảo tàng",
-            "sentence_en": "We went to a big museum.",
-            "sentence_vi": "Chúng tôi đã đến một bảo tàng lớn."
+            "sentence_en": "We visit a big toy museum.",
+            "sentence_vi": "Chúng tôi đi tham quan một bảo tàng đồ chơi lớn."
         },
         {
             "word": "dinosaur",
             "meaning": "khủng long",
-            "sentence_en": "I saw a big dinosaur at the museum.",
-            "sentence_vi": "Tớ đã thấy một con khủng long to ở bảo tàng."
+            "sentence_en": "I see a big dinosaur at the museum.",
+            "sentence_vi": "Tớ nhìn thấy một con khủng long to ở bảo tàng."
         },
         {
             "word": "trip",
             "meaning": "chuyến đi",
-            "sentence_en": "We had a fun trip together.",
-            "sentence_vi": "Chúng tôi đã có một chuyến đi vui vẻ cùng nhau."
+            "sentence_en": "We have a fun trip together.",
+            "sentence_vi": "Chúng tôi có một chuyến đi vui vẻ cùng nhau."
         },
         {
             "word": "school trip",
             "meaning": "chuyến tham quan trường học",
-            "sentence_en": "Our class went on a school trip.",
-            "sentence_vi": "Lớp chúng tôi đã đi một chuyến thực tế."
+            "sentence_en": "Our class goes on a school trip.",
+            "sentence_vi": "Lớp chúng tôi đi một chuyến thực tế."
         },
         {
             "word": "boy",
             "meaning": "con trai",
-            "sentence_en": "The little boy smiled at me.",
+            "sentence_en": "The little boy smiles at me.",
             "sentence_vi": "Cậu bé mỉm cười thân thiện với tôi."
         },
         {
@@ -3571,7 +3571,7 @@
         {
             "word": "classmate",
             "meaning": "bạn cùng lớp",
-            "sentence_en": "He sat next to his new classmate.",
+            "sentence_en": "He sits next to his new classmate.",
             "sentence_vi": "Cậu ấy ngồi cạnh người bạn cùng lớp mới."
         },
         {
@@ -3589,8 +3589,8 @@
         {
             "word": "woman",
             "meaning": "phụ nữ",
-            "sentence_en": "The kind woman helped the child.",
-            "sentence_vi": "Người phụ nữ tốt bụng đã giúp đỡ đứa trẻ."
+            "sentence_en": "The kind woman helps the child.",
+            "sentence_vi": "Người phụ nữ tốt bụng giúp đỡ đứa trẻ."
         }
     ]
 }
