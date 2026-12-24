@@ -3469,7 +3469,7 @@
         {
             "word": "doll",
             "meaning": "búp bê",
-            "sentence_en": "She dressed her favourite little doll.",
+            "sentence_en": "She dresses her favourite little doll.",
             "sentence_vi": "Cô bé mặc váy cho con búp bê yêu thích."
         },
         {
@@ -3481,7 +3481,7 @@
         {
             "word": "plane",
             "meaning": "máy bay",
-            "sentence_en": "The toy plane flew through the air.",
+            "sentence_en": "The toy plane flies through the air.",
             "sentence_vi": "Chiếc máy bay đồ chơi bay lượn trên không."
         },
         {
@@ -3499,8 +3499,8 @@
         {
             "word": "museum",
             "meaning": "bảo tàng",
-            "sentence_en": "We went to a big museum.",
-            "sentence_vi": "Chúng tôi đã đến một bảo tàng lớn."
+            "sentence_en": "We visit a big toy museum.",
+            "sentence_vi": "Chúng tôi đi tham quan một bảo tàng đồ chơi lớn."
         },
         {
             "word": "toy museum",
@@ -3511,8 +3511,8 @@
         {
             "word": "fly",
             "meaning": "bay",
-            "sentence_en": "A fly was buzzing against the window.",
-            "sentence_vi": "Một con ruồi đang vo ve bên cửa sổ."
+            "sentence_en": "A little fly buzzes near the window.",
+            "sentence_vi": "Một con ruồi nhỏ vo ve gần cửa sổ."
         },
         {
             "word": "hug",
@@ -3523,8 +3523,8 @@
         {
             "word": "catch",
             "meaning": "bắt",
-            "sentence_en": "Roger made some brilliant catches at today's game.",
-            "sentence_vi": "Roger đã có một số pha bắt bóng xuất sắc trong trận đấu hôm nay."
+            "sentence_en": "Can you catch the red ball?",
+            "sentence_vi": "Bạn có bắt được quả bóng đỏ không?"
         },
         {
             "word": "throw",
@@ -3535,20 +3535,20 @@
         {
             "word": "see",
             "meaning": "nhìn thấy",
-            "sentence_en": "The divers reported seeing a lot of sharks.",
-            "sentence_vi": "Các thợ lặn cho biết họ đã nhìn thấy rất nhiều cá mập."
+            "sentence_en": "I see a cute cat outside.",
+            "sentence_vi": "Tớ nhìn thấy một chú mèo dễ thương ở ngoài sân."
         },
         {
             "word": "presentation",
             "meaning": "bài thuyết trình",
-            "sentence_en": "He gave a short presentation in class.",
+            "sentence_en": "He gives a short presentation in class.",
             "sentence_vi": "Cậu ấy có một bài thuyết trình ngắn trên lớp."
         },
         {
             "word": "puzzle",
             "meaning": "ghép hình",
-            "sentence_en": "We finished the jigsaw puzzle together.",
-            "sentence_vi": "Chúng tôi cùng nhau ghép xong bộ xếp hình."
+            "sentence_en": "We do the jigsaw puzzle together.",
+            "sentence_vi": "Chúng tôi cùng nhau chơi trò ghép hình."
         }
     ]
 }
