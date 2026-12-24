@@ -499,100 +499,100 @@ def get_merged_vocabulary(current_vocab, report_dir='Report', current_date=None,
 
 CURATED_OALD_SENTENCES = {
     # Lesson 11 & Ôn tập (40 từ chuẩn Lesson 11)
-    'quilt': ('She pulled the quilt up around her.', 'Cô ấy kéo chiếc chăn bông lên quanh người.'),
-    'bolt': ('She slid the bolt into place.', 'Cô ấy gài then cửa lại.'),
+    'quilt': ('She pulls the warm quilt up.', 'Cô ấy kéo chiếc chăn ấm lên.'),
+    'bolt': ('He locks the door bolt tightly.', 'Anh ấy gài chặt then cửa.'),
     'belt': ('Fasten your seat belt, please.', 'Xin vui lòng thắt dây an toàn.'),
-    'tilt': ('She tilted her head to one side.', 'Cô ấy nghiêng đầu sang một bên.'),
-    'wilt': ('The flowers were beginning to wilt.', 'Những bông hoa đã bắt đầu héo.'),
+    'tilt': ('She tilts her head to smile.', 'Cô ấy nghiêng đầu mỉm cười.'),
+    'wilt': ('Flowers wilt without enough water.', 'Hoa héo khi thiếu nước.'),
     'goes': ('He goes to work by train.', 'Anh ấy đi làm bằng tàu hỏa.'),
-    'our': ('We sold our house last year.', 'Chúng tôi đã bán nhà năm ngoái.'),
-    'we': ('We are going to the beach.', 'Chúng tôi sắp đi ra bãi biển.'),
+    'our': ('We love our cozy little house.', 'Chúng tôi yêu ngôi nhà nhỏ ấm cúng của mình.'),
+    'we': ('We go to the beach on Sundays.', 'Chúng tôi đi biển vào Chủ nhật.'),
     'she': ('She lives in a small village.', 'Cô ấy sống trong một ngôi làng nhỏ.'),
-    'their': ('They have sold their car.', 'Họ đã bán chiếc xe ô tô của mình.'),
-    'one': ('There is only one room left.', 'Chỉ còn lại một phòng.'),
+    'their': ('They wash their blue car daily.', 'Họ rửa chiếc xe ô tô xanh hằng ngày.'),
+    'one': ('I have only one red pen.', 'Em chỉ có một chiếc bút mực đỏ.'),
     'these': ('Who owns all these books?', 'Ai sở hữu tất cả những cuốn sách này?'),
-    'but': ('It was cold but sunny.', 'Trời lạnh nhưng có nắng.'),
+    'but': ('It is cold but very sunny.', 'Trời lạnh nhưng rất có nắng.'),
     'your': ('Where is your school bag?', 'Cặp sách của bạn ở đâu?'),
-    'said': ('She said nothing about it.', 'Cô ấy không nói gì về điều đó.'),
-    'blue': ('She was wearing a blue dress.', 'Cô ấy đang mặc một chiếc váy màu xanh.'),
-    'yesterday': ('Where were you yesterday morning?', 'Sáng hôm qua bạn đã ở đâu?'),
+    'said': ('"Hello!" she says with a smile.', '"Xin chào!" cô ấy mỉm cười nói.'),
+    'blue': ('She wears a pretty blue dress.', 'Cô ấy mặc một chiếc váy màu xanh xinh xắn.'),
+    'yesterday': ('I remember what you say.', 'Tớ nhớ những gì bạn nói.'),
     'breakfast': ('He usually has toast for breakfast.', 'Anh ấy thường ăn bánh mì nướng cho bữa sáng.'),
-    'lunch': ('What did you have for lunch?', 'Bạn đã ăn gì cho bữa trưa?'),
-    'dinner': ('They invited us over for dinner.', 'Họ đã mời chúng tôi đến ăn tối.'),
+    'lunch': ('What do you eat for lunch?', 'Bạn ăn gì cho bữa trưa?'),
+    'dinner': ('They invite us over for dinner.', 'Họ mời chúng tôi đến ăn tối.'),
     'eggs': ('How do you like your eggs?', 'Bạn thích ăn trứng chế biến thế nào?'),
-    'chicken': ('We had roast chicken for dinner.', 'Chúng tôi đã ăn gà quay cho bữa tối.'),
-    'salad': ('I ordered a fresh green salad.', 'Tôi đã gọi một đĩa rau trộn tươi.'),
+    'chicken': ('We eat roast chicken for dinner.', 'Chúng tôi ăn gà quay vào bữa tối.'),
+    'salad': ('I always eat a green salad.', 'Tôi luôn ăn một đĩa rau trộn xanh.'),
     'noodles': ('Cook the noodles in boiling water.', 'Nấu mì trong nước sôi.'),
     'juice': ('Would you like some orange juice?', 'Bạn có muốn uống chút nước cam không?'),
-    'skull': ('A dinosaur skull was found here.', 'Một chiếc sọ khủng long đã được tìm thấy ở đây.'),
+    'skull': ('A big skull sits in the museum.', 'Một chiếc sọ lớn nằm trong bảo tàng.'),
     'tusk': ('An elephant has two long tusks.', 'Con voi có hai chiếc ngà dài.'),
-    'skinny': ('He was tall and skinny.', 'Anh ấy cao và gầy gò.'),
+    'skinny': ('He is tall and very skinny.', 'Anh ấy cao và rất gầy.'),
     'ask': ('Can I ask a question?', 'Em có thể hỏi một câu được không?'),
-    'whisker': ('The cat twitched its whiskers.', 'Con mèo khẽ giật giật ria mép.'),
-    'desk': ('He was sitting at his desk.', 'Anh ấy đang ngồi tại bàn làm việc.'),
+    'whisker': ('The cat twitches its long whiskers.', 'Con mèo khẽ giật giật ria mép dài.'),
+    'desk': ('Put your book on the desk.', 'Hãy đặt quyển sách lên bàn học.'),
     'gift': ('This is a special gift for you.', 'Đây là một món quà đặc biệt dành cho bạn.'),
-    'shaft': ('A shaft of sunlight entered the room.', 'Một vệt nắng ấm chiếu vào căn phòng.'),
+    'shaft': ('A shaft of sunlight enters the room.', 'Một vệt nắng ấm chiếu vào căn phòng.'),
     'lift': ('Take the lift to the top floor.', 'Đi thang máy lên tầng trên cùng.'),
-    'soft': ('The pillow was warm and soft.', 'Chiếc gối ấm áp và mềm mại.'),
+    'soft': ('The pillow feels warm and soft.', 'Chiếc gối ấm áp và mềm mại.'),
     'left': ('Turn left at the traffic lights.', 'Rẽ trái ở cột đèn giao thông.'),
     'theft': ('Lock your bike to prevent theft.', 'Khóa xe cẩn thận để tránh bị trộm.'),
     'guava': ('Guava is a sweet tropical fruit.', 'Ổi là một loại trái cây nhiệt đới ngọt ngào.'),
-    'apple': ('He took a bite of the apple.', 'Anh ấy cắn một miếng táo.'),
-    'pear': ('She peeled a pear for the child.', 'Cô ấy gọt một quả lê cho đứa trẻ.'),
-    'mango': ('She sliced a ripe yellow mango.', 'Cô ấy cắt lát một quả xoài vàng chín mọng.'),
+    'apple': ('He takes a bite of the apple.', 'Anh ấy cắn một miếng táo.'),
+    'pear': ('She peels a sweet yellow pear.', 'Cô ấy gọt một quả lê vàng ngọt.'),
+    'mango': ('She slices a ripe yellow mango.', 'Cô ấy cắt lát một quả xoài vàng chín mọng.'),
 
     # Lesson 13, 14, 15, 16
     'kelp': ('Giant kelp grows in cold oceans.', 'Tảo bẹ khổng lồ mọc ở các đại dương lạnh.'),
-    'yelp': ('The puppy gave a sharp yelp.', 'Chú cún con kêu ăng ẳng thất thanh.'),
-    'gulp': ('He drank the water in one gulp.', 'Anh ấy uống cạn nước trong một ngụm.'),
+    'yelp': ('The puppy gives a happy yelp.', 'Chú cún con sủa vang vui vẻ.'),
+    'gulp': ('He drinks the water in one gulp.', 'Anh ấy uống cạn nước trong một ngụm.'),
     'pulp': ('The fruit has sweet juicy pulp.', 'Trái cây có phần thịt quả ngọt mọng nước.'),
     'help': ('Can you help me with this?', 'Bạn có thể giúp tôi việc này không?'),
     'write': ('Write your address at the top.', 'Hãy viết địa chỉ của bạn ở phía trên cùng.'),
     'again': ('Could you say that again, please?', 'Bạn có thể vui lòng nói lại điều đó không?'),
     'about': ('What is this story about?', 'Câu chuyện này kể về điều gì thế?'),
     'birthday': ('What do you want for your birthday?', 'Bạn muốn nhận quà gì cho ngày sinh nhật?'),
-    'asleep': ('The baby fell fast asleep.', 'Em bé đã ngủ thiếp đi rất say.'),
-    'dream': ('I had a strange dream last night.', 'Đêm qua tôi đã có một giấc mơ kỳ lạ.'),
-    'fried eggs': ('He had toast and fried eggs.', 'Anh ấy ăn bánh mì nướng và trứng ốp la.'),
+    'asleep': ('The baby falls fast asleep.', 'Em bé ngủ thiếp đi rất say.'),
+    'dream': ('I often have a sweet dream.', 'Tôi thường có một giấc mơ đẹp.'),
+    'fried eggs': ('He eats toast and fried eggs.', 'Anh ấy ăn bánh mì nướng và trứng ốp la.'),
     'rice': ('Do you prefer bread or rice?', 'Bạn thích ăn bánh mì hay ăn cơm hơn?'),
-    'ice cream': ('We had ice cream for dessert.', 'Chúng tôi đã ăn kem tráng miệng.'),
-    'cupcakes': ('She baked a batch of cupcakes.', 'Cô ấy nướng một mẻ bánh nướng nhỏ.'),
-    'calf': ('The cow gave birth to a calf.', 'Con bò mẹ đã sinh ra một chú bê con.'),
+    'ice cream': ('We love ice cream for dessert.', 'Chúng tôi thích ăn kem tráng miệng.'),
+    'cupcakes': ('She bakes a tray of cupcakes.', 'Cô ấy nướng một khay bánh nướng nhỏ.'),
+    'calf': ('A little calf walks beside the cow.', 'Chú bê con đi bên cạnh bò mẹ.'),
     'golf': ('He plays golf every weekend.', 'Anh ấy chơi đánh gôn vào mỗi cuối tuần.'),
-    'wolf': ('A pack of wolves hunted together.', 'Một đàn sói cùng nhau đi săn mồi.'),
-    'gulf': ('Ships sailed across the Persian Gulf.', 'Những con tàu đi qua vùng Vịnh Ba Tư.'),
+    'wolf': ('A pack of wolves hunts together.', 'Một đàn sói cùng nhau đi săn mồi.'),
+    'gulf': ('Big ships sail across the gulf.', 'Những con tàu lớn đi qua vùng vịnh.'),
     'shelf': ('Put the books back on the shelf.', 'Hãy xếp sách lại lên giá sách nhé.'),
     'selfish': ("Don't be so selfish with toys.", 'Đừng ích kỷ với đồ chơi như vậy nhé.'),
     'milk': ('Drink a glass of warm milk.', 'Uống một ly sữa ấm nhé.'),
-    'silk': ('Her dress was made of pure silk.', 'Váy của cô ấy được may bằng lụa nguyên chất.'),
-    'bulk': ('The great bulk of work is done.', 'Phần lớn công việc đã được hoàn thành.'),
-    'hulk': ('The green hulk smashed the wall.', 'Người khổng lồ xanh đập tan bức tường.'),
-    'first': ('She won first prize in the race.', 'Cô ấy đã giành giải nhất trong cuộc đua.'),
+    'silk': ('Her dress is made of pure silk.', 'Váy của cô ấy được may bằng lụa nguyên chất.'),
+    'bulk': ('We buy rice in bulk.', 'Chúng tôi mua gạo số lượng lớn.'),
+    'hulk': ('The big green hulk moves fast.', 'Người khổng lồ xanh di chuyển rất nhanh.'),
+    'first': ('She always finishes first in class.', 'Cô ấy luôn về nhất trong lớp.'),
     'next': ('Who is the next person in line?', 'Ai là người tiếp theo trong hàng?'),
-    'then': ('We had dinner, and then went home.', 'Chúng tôi ăn tối, rồi sau đó đi về nhà.'),
+    'then': ('We eat dinner, and then rest.', 'Chúng tôi ăn tối, rồi sau đó nghỉ ngơi.'),
     'at the end': ('There is a test at the end.', 'Có một bài kiểm tra ở phần cuối.'),
-    'soup': ('The hot soup tasted very good.', 'Món súp nóng ăn rất ngon miệng.'),
-    'pancakes': ('She made pancakes with maple syrup.', 'Cô ấy làm bánh kếp ăn cùng xi-rô phong.'),
-    'water': ('Could I have a glass of water?', 'Cho tôi xin một ly nước được không?'),
+    'soup': ('The hot soup tastes very good.', 'Món súp nóng ăn rất ngon miệng.'),
+    'pancakes': ('She makes pancakes with sweet syrup.', 'Cô ấy làm bánh kếp ăn cùng xi-rô ngọt.'),
+    'water': ('May I have a glass of water?', 'Cho tôi xin một ly nước được không?'),
     'damp': ('Wipe the table with a damp cloth.', 'Lau bàn bằng một chiếc khăn ẩm nhé.'),
     'stem': ('Cut the flowers with long stems.', 'Cắt hoa chừa lại phần cuống dài.'),
-    'land': ('The plane will land in ten minutes.', 'Máy bay sẽ hạ cánh trong mười phút nữa.'),
+    'land': ('The plane lands on the runway.', 'Máy bay hạ cánh xuống đường băng.'),
     'sink': ('Wood does not sink in water.', 'Gỗ không bị chìm trong nước.'),
     'drop': ('Be careful not to drop the plate.', 'Cẩn thận đừng làm rơi chiếc đĩa nhé.'),
-    'orange juice': ('She poured a glass of orange juice.', 'Cô ấy rót một ly nước cam.'),
+    'orange juice': ('She pours a glass of orange juice.', 'Cô ấy rót một ly nước cam.'),
     'a few': ('I need to ask a few questions.', 'Tôi cần hỏi một vài câu hỏi.'),
     'a lot of': ('She has a lot of friends here.', 'Cô ấy có rất nhiều bạn bè ở đây.'),
 
     # Farm & Animals
-    'cow': ('The cows were grazing in the field.', 'Đàn bò đang gặm cỏ trên cánh đồng.'),
-    'horse': ('He fell off his horse yesterday.', 'Anh ấy bị ngã ngựa vào ngày hôm qua.'),
-    'sheep': ('A flock of sheep crossed the road.', 'Một đàn cừu băng qua đường.'),
+    'cow': ('The cows graze in the green field.', 'Đàn bò gặm cỏ trên cánh đồng xanh.'),
+    'horse': ('He rides his brown horse every day.', 'Anh ấy cưỡi chú ngựa nâu mỗi ngày.'),
+    'sheep': ('A flock of sheep crosses the road.', 'Một đàn cừu băng qua đường.'),
     'farm': ('My uncle runs a dairy farm.', 'Chú tôi quản lý một trang trại bò sữa.'),
-    'foal': ('The mare stood beside her newborn foal.', 'Ngựa mẹ đứng bên cạnh chú ngựa con mới sinh.'),
-    'chick': ('The mother bird fed her tiny chicks.', 'Chim mẹ mớm mồi cho những chú chim non.'),
-    'duckling': ('Five ducklings followed the mother duck.', 'Năm chú vịt con bơi theo vịt mẹ.'),
-    'cheese': ('Would you like some bread and cheese?', 'Bạn có muốn ăn chút bánh mì và phô mai không?'),
-    'yogurt': ('She ate a pot of fruit yogurt.', 'Cô ấy ăn một hộp sữa chua hoa quả.'),
+    'foal': ('The mare stands beside her foal.', 'Ngựa mẹ đứng bên cạnh chú ngựa con.'),
+    'chick': ('The mother bird feeds her chicks.', 'Chim mẹ mớm mồi cho những chú chim non.'),
+    'duckling': ('Five ducklings follow the mother duck.', 'Năm chú vịt con bơi theo vịt mẹ.'),
+    'cheese': ('Do you like bread and cheese?', 'Bạn có thích ăn bánh mì và phô mai không?'),
+    'yogurt': ('She eats a cup of fruit yogurt.', 'Cô ấy ăn một hộp sữa chua hoa quả.'),
     'haircuts': ('He needs regular haircuts for school.', 'Cậu ấy cần cắt tóc gọn gàng để đi học.')
 }
 
@@ -606,8 +606,8 @@ def generate_fallback_sentences(vocab_items, sentence_structures=None):
         ("Point to the {w} in the picture.", "Hãy chỉ vào {m} ở trong bức tranh."),
         ("Can you see the {w} over there?", "Bạn có nhìn thấy {m} ở đằng kia không?"),
         ("Where can I find a {w}?", "Tôi có thể tìm thấy {m} ở đâu?"),
-        ("She drew a picture of a {w}.", "Cô bé đã vẽ một bức tranh về {m}."),
-        ("We learned the word {w} today.", "Hôm nay chúng em đã học từ {m}.")
+        ("I draw a picture of a {w}.", "Em vẽ một bức tranh về {m}."),
+        ("We practice the word {w} today.", "Hôm nay chúng em luyện tập từ {m}.")
     ]
 
     for idx, item in enumerate(vocab_items):
@@ -657,6 +657,17 @@ def save_sentence_bank(bank, repo_dir='.'):
     except Exception as e:
         log_message(f"Warning saving oald_sentence_bank.json: {e}")
 
+_PAST_TENSE_RE = re.compile(
+    r"\b(was|were|had|did|went|saw|fell|came|got|made|took|gave|said|told|found|bought|caught|kept|slept|felt|left|ran|sat|stood|ate|drank|played|looked|watched|liked|loved|wanted|needed|helped|jumped|kicked|painted|opened|closed|walked|talked|worked|lived|started|finished|stopped|tried|cried|smiled|laughed|visited|dressed|pulled|slid|tilted|ordered|cooked|sliced|peeled|shook|twitched|grew|wrote|met|heard|sent|lost|won|wore|chose|broke|spoke|built|held|brought|thought|knew|became|began|ended|arrived|passed|used|called|asked|answered|showed|moved|turned|picked|dropped|carried|pushed|sold|invited|grazed|baked|washed|cleaned|planted|watered|studied|learned|yesterday|last\s+night|last\s+week|last\s+year|ago)\b",
+    re.IGNORECASE,
+)
+
+def _is_present_simple_sentence(ex):
+    """Kiểm tra câu ví dụ có dùng thì Hiện tại đơn / Mệnh lệnh đơn giản (không chứa thì quá khứ) để phù hợp học sinh tiểu học."""
+    if not ex:
+        return False
+    return not bool(_PAST_TENSE_RE.search(ex))
+
 _OXFORD_5000_MAP = None
 def get_oxford_5000_map(repo_dir='.'):
     global _OXFORD_5000_MAP
@@ -672,10 +683,12 @@ def get_oxford_5000_map(repo_dir='.'):
                 if isinstance(v, dict):
                     w = v.get('word', '').lower().strip()
                     ex = v.get('example', '').strip()
-                    if w and ex and w not in _OXFORD_5000_MAP:
+                    if w and ex:
                         words = ex.split()
                         if 4 <= len(words) <= 9 and ex[0].isupper() and ex[-1] in '.?!' and not any(bad in ex for bad in ['...', 'etc.', 'e.g.', '/', '~', ';', '…']):
-                            _OXFORD_5000_MAP[w] = ex
+                            # Ưu tiên tuyệt đối câu thì hiện tại đơn
+                            if w not in _OXFORD_5000_MAP and _is_present_simple_sentence(ex):
+                                _OXFORD_5000_MAP[w] = ex
         except Exception as e:
             log_message(f"Warning loading oxford_5000.json: {e}")
     return _OXFORD_5000_MAP
@@ -739,13 +752,19 @@ def scrape_oxford_live_sentence(word):
                 else:
                     matches = re.findall(r'<span[^>]*class="[^"]*\bx\b[^"]*"[^>]*>(.*?)</span>', html_str, flags=re.I | re.S)
                     raw_texts = [re.sub(r'<[^>]+>', ' ', m) for m in matches]
+                fallback_ex = None
                 for txt in raw_texts:
                     txt = re.sub(r'\(.*?\)', '', txt).strip()
                     txt = re.sub(r'\s+', ' ', txt).strip()
                     words = txt.split()
                     if 4 <= len(words) <= 8 and txt and txt[0].isupper() and txt[-1] in '.?!':
                         if not any(bad in txt for bad in ['...', 'etc.', 'e.g.', '/', '~', ';', '…']):
-                            return txt
+                            if _is_present_simple_sentence(txt):
+                                return txt
+                            if fallback_ex is None:
+                                fallback_ex = txt
+                if fallback_ex:
+                    return fallback_ex
         except Exception:
             continue
     return None
