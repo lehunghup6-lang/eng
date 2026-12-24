@@ -1,0 +1,15 @@
+teacher	giáo viên
+woman	phụ nữ
+man	đàn ông
+friend	bạn
+classmate	bạn cùng lớp
+portrait	bức chân dung
+best friend	bạn thân
+insect	côn trùng
+jellyfish	sứa
+lamp	đèn
+kiwi	quả kiwi
+museum	bảo tàng
+dinosaur	khủng long
+trip	chuyến đi
+school trip	chuyến tham quan trường học
