@@ -3446,7 +3446,7 @@
         {
             "word": "doll",
             "meaning": "búp bê",
-            "sentence_en": "She dressed her favourite little doll.",
+            "sentence_en": "She dresses her favourite little doll.",
             "sentence_vi": "Cô bé mặc váy cho con búp bê yêu thích."
         },
         {
@@ -3458,7 +3458,7 @@
         {
             "word": "plane",
             "meaning": "máy bay",
-            "sentence_en": "The toy plane flew through the air.",
+            "sentence_en": "The toy plane flies through the air.",
             "sentence_vi": "Chiếc máy bay đồ chơi bay lượn trên không."
         },
         {
@@ -3476,14 +3476,14 @@
         {
             "word": "kite",
             "meaning": "con diều",
-            "sentence_en": "The children flew a colourful kite.",
-            "sentence_vi": "Bọn trẻ thả một chiếc diều đầy màu sắc."
+            "sentence_en": "The children fly a colourful kite.",
+            "sentence_vi": "Các bạn nhỏ thả một chiếc diều đầy màu sắc."
         },
         {
             "word": "museum",
             "meaning": "bảo tàng",
-            "sentence_en": "We went to a big museum.",
-            "sentence_vi": "Chúng tôi đã đến một bảo tàng lớn."
+            "sentence_en": "We visit a big toy museum.",
+            "sentence_vi": "Chúng tôi đi tham quan một bảo tàng đồ chơi lớn."
         },
         {
             "word": "toy museum",
@@ -3494,20 +3494,20 @@
         {
             "word": "school trip",
             "meaning": "chuyến đi thực tế",
-            "sentence_en": "Our class went on a school trip.",
-            "sentence_vi": "Lớp chúng tôi đã đi một chuyến thực tế."
+            "sentence_en": "Our class goes on a school trip.",
+            "sentence_vi": "Lớp chúng tôi đi một chuyến thực tế."
         },
         {
             "word": "presentation",
             "meaning": "bài thuyết trình",
-            "sentence_en": "He gave a short presentation in class.",
+            "sentence_en": "He gives a short presentation in class.",
             "sentence_vi": "Cậu ấy có một bài thuyết trình ngắn trên lớp."
         },
         {
             "word": "trip",
             "meaning": "chuyến đi",
-            "sentence_en": "We had a fun trip together.",
-            "sentence_vi": "Chúng tôi đã có một chuyến đi vui vẻ cùng nhau."
+            "sentence_en": "We have a fun trip together.",
+            "sentence_vi": "Chúng tôi có một chuyến đi vui vẻ cùng nhau."
         },
         {
             "word": "kick",
