@@ -3458,8 +3458,8 @@
         {
             "word": "puzzle",
             "meaning": "ghép hình",
-            "sentence_en": "We finished the jigsaw puzzle together.",
-            "sentence_vi": "Chúng tôi cùng nhau ghép xong bộ xếp hình."
+            "sentence_en": "We do the jigsaw puzzle together.",
+            "sentence_vi": "Chúng tôi cùng nhau chơi trò ghép hình."
         },
         {
             "word": "bat",
@@ -3482,14 +3482,14 @@
         {
             "word": "doll",
             "meaning": "búp bê",
-            "sentence_en": "She dressed her favourite little doll.",
+            "sentence_en": "She dresses her favourite little doll.",
             "sentence_vi": "Cô bé mặc váy cho con búp bê yêu thích."
         },
         {
             "word": "kite",
             "meaning": "con diều",
-            "sentence_en": "The children flew a colourful kite.",
-            "sentence_vi": "Bọn trẻ thả một chiếc diều đầy màu sắc."
+            "sentence_en": "The children fly a colourful kite.",
+            "sentence_vi": "Các bạn nhỏ thả một chiếc diều đầy màu sắc."
         },
         {
             "word": "train",
@@ -3500,8 +3500,8 @@
         {
             "word": "clown",
             "meaning": "chú hề",
-            "sentence_en": "Robert was always the class clown .",
-            "sentence_vi": "Robert luôn là chú hề của lớp."
+            "sentence_en": "The funny clown makes everyone laugh.",
+            "sentence_vi": "Chú hề vui tính làm mọi người bật cười."
         },
         {
             "word": "robot",
@@ -3530,7 +3530,7 @@
         {
             "word": "plane",
             "meaning": "máy bay",
-            "sentence_en": "The toy plane flew through the air.",
+            "sentence_en": "The toy plane flies through the air.",
             "sentence_vi": "Chiếc máy bay đồ chơi bay lượn trên không."
         }
     ]
