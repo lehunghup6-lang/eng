@@ -1,0 +1,15 @@
+aunt	cô/dì
+baby	em bé
+cousin	anh/chị/em họ
+dad	bố
+grandma	bà
+grandpa	ông
+mom	mẹ
+uncle	chú/bác/cậu
+brother	anh/em trai
+sister	chị/em gái
+have	có
+family	gia đình
+teacher	giáo viên
+woman	phụ nữ
+man	đàn ông

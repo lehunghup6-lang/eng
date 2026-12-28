@@ -4146,3 +4146,136 @@
 [2026-12-28 11:46:45] Report button for VQ2-E1L-2603 on 2026-12-27 is disabled. Waiting for teacher to publish report.
 [2026-12-28 11:46:45] Closing WebDriver
 [2026-12-28 11:46:45] Script completed
+[2026-12-28 12:01:52] Starting script
+[2026-12-28 12:01:52] Starting report check for calendar overview
+[2026-12-28 12:01:52] Loaded processed2.json: {'date': '2026-12-23', 'class_name': 'VQ2-E1L-2603', 'report_url': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1TwhjYxBCrI05q1XxAszxZPuphvz8sNKj/export?format=pdf', 'processed_dates': {'2026-09-29': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1VmAZw8QSoiWOzzf6mNfekNs7wP1EyFGn/export?format=pdf', '2026-10-04': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1vBShZrn3gR9KyU1vuG5PKNRsBcVQ3k68/export?format=pdf', '2026-10-06': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-GRcaXVOcgvhTQfvbpufbBQfj7ji3pI1/export?format=pdf', '2026-10-11': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1936052PJJbHPueIm6wKv6UJFyu9AKwNO/export?format=pdf', '2026-10-13': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/14rMuPz_KyleR1fmw4R9rRS35UYOZDvs1/export?format=pdf', '2026-10-18': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/17u40d9dl9Uun4p0hyTs-mpLNr-m7gaN5/export?format=pdf', '2026-10-20': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1khMb-wuMlFSk1CzLAaLx4UlX0McQZUMV/export?format=pdf', '2026-10-25': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1_FngEbL4ruXbNOnELLRE5Li3OBrXcijT/export?format=pdf', '2026-10-27': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1sZcvkpdp-85AvbIVwf-2ZsPANDwznonH/export?format=pdf', '2026-11-01': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-OanW_raogyuo-hYjgECYuEHHEEe4DXz/export?format=pdf', '2026-11-04': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1wpdb92nXsV6M7K0o77iOm7CluKkJqmqt/export?format=pdf', '2026-11-08': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1wuAOtP4Ce1g7VSTcIVIOKgBTm9jtQFlx/export?format=pdf', '2026-11-11': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/12lr0pQLysOlGO-jegMdszVaErxQQp1AQ/export?format=pdf', '2026-11-15': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1jX-4Vfzv0KXKkVwLByyBW63gaTOCB6UQ/export?format=pdf', '2026-11-18': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/11fH0rEMmC9ng8iAwrCXwHgKhft5x7s-9/export?format=pdf', '2026-11-22': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/18cyb9loMZHs_zrkTnnpEk3OyVFJjZnYC/export?format=pdf', '2026-11-25': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1FdVJmDo9h66udZdC6KxZvDqAilphVYIF/export?format=pdf', '2026-11-29': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1cPr4oEiMk279cuKhbTD9R9Xgu_4B_Akw/export?format=pdf', '2026-12-02': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1mzSWDvtILn3Rc9jLeDSvMa-KBKIJeKmN/export?format=pdf', '2026-12-06': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1-6bqmiJ4SgL9p_xQX50N-qGyqmZutRjO/export?format=pdf', '2026-12-09': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1DHs8YMM8C6JcjvRmztudWCyohD4y9BaV/export?format=pdf', '2026-12-13': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ePMz385nTcmjbLuNNiKfPgbauHsQ5_p0/export?format=pdf', '2026-12-16': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1XR5ungYempyNYZQKwmLbURbY6Fiop6mY/export?format=pdf', '2026-12-20': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1b20ffGXNi-Slj3U2uIAg9EDTI13j14aB/export?format=pdf', '2026-12-23': 'https://docs.google.com/viewer?url=https://docs.google.com/document/d/1TwhjYxBCrI05q1XxAszxZPuphvz8sNKj/export?format=pdf'}}
+[2026-12-28 12:01:52] Writing Google credentials to credentials.json
+[2026-12-28 12:01:52] Credentials written successfully
+[2026-12-28 12:01:52] Initializing Chrome WebDriver
+[2026-12-28 12:02:00] WebDriver session ID: 0aea8fabd4a24d1fee73de2b9ca7e118
+[2026-12-28 12:02:00] Attempting to restore session from cache...
+[2026-12-28 12:02:06] Navigating to student calendar overview with restored session...
+[2026-12-28 12:02:22] Session verified successfully! Calendar events loaded without fresh login.
+[2026-12-28 12:02:22] Active session restored, bypassed fresh login!
+[2026-12-28 12:02:22] Scrolled to bottom of page
+[2026-12-28 12:02:22] Found 24 class events
+[2026-12-28 12:02:22] Latest class date up to today: 2026-12-27
+[2026-12-28 12:02:25] Targeting report for VQ2-E1L-2603 on 2026-12-27
+[2026-12-28 12:02:25] Attempt 1/3 to click report button
+[2026-12-28 12:02:27] Report URL: https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf
+[2026-12-28 12:02:27] Found new report: Báo cáo bài học mới cho lớp VQ2-E1L-2603 ngày 2026-12-27
+Link: https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf
+[2026-12-28 12:02:27] Updating Google Sheet 'Report' with Date 2026-12-27, Class VQ2-E1L-2603, URL https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf
+[2026-12-28 12:02:29] Updated Google Sheet 'Report' successfully: 2026-12-27, VQ2-E1L-2603, https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf at 2026-12-28 12:02:27
+[2026-12-28 12:02:29] Starting PDF processing for report analysis
+[2026-12-28 12:02:29] Extracting direct PDF URL from https://docs.google.com/viewer?url=https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf
+[2026-12-28 12:02:29] Downloading PDF from https://docs.google.com/document/d/1ZMNMH8GqqsCs6wMfv_Mf4yje6BLt58FR/export?format=pdf
+[2026-12-28 12:02:30] Successfully downloaded PDF to temp_report.pdf
+[2026-12-28 12:02:30] Extracting text and links from PDF
+[2026-12-28 12:02:31] Extracted 7622 characters and 5 links from PDF
+[2026-12-28 12:02:31] Deleted temporary PDF file: temp_report.pdf
+[2026-12-28 12:02:31] Gemini API attempt 1/4
+[2026-12-28 12:02:31] Available Gemini text models count: 37 (total: 54)
+[2026-12-28 12:02:31] Using model: models/gemini-3.5-flash-lite
+[2026-12-28 12:02:33] Received API response (attempt 1): {
+  "new_vocabulary": {
+    "aunt": "cô/dì",
+    "baby": "em bé",
+    "cousin": "anh/chị/em họ",
+   ...
+[2026-12-28 12:02:33] API attempt 1 successful
+[2026-12-28 12:02:33] Updating Google Sheet 'ReportContent' with extracted data
+[2026-12-28 12:02:34] Inserted 17 rows to 'ReportContent' after header
+[2026-12-28 12:02:34] Processing total vocabulary
+[2026-12-28 12:02:34] Loaded existing vocabulary from vocab_total.json: 869 entries
+[2026-12-28 12:02:34] Added 0 new vocabulary entries. Total vocabulary: 869
+[2026-12-28 12:02:34] Saving updated vocabulary to vocab_total.json
+[2026-12-28 12:02:34] Successfully saved vocab_total.json
+[2026-12-28 12:02:34] Updating Google Sheet 'vocab' with total vocabulary
+[2026-12-28 12:02:35] Updated Google Sheet 'vocab' successfully with 869 vocabulary entries
+[2026-12-28 12:02:35] Creating Report directory if not exists
+[2026-12-28 12:02:35] Practice vocabulary count: 15 (Original lesson words: 12)
+[2026-12-28 12:02:35]   + Bài hiện tại: 12 words
+[2026-12-28 12:02:35]   + 2026-12-23_Unit_3_-_Lesson_7,_Unit_3_Review: 3 words
+[2026-12-28 12:02:37] Scraped live Oxford OALD example for 'have': I don't have that much money on me.
+[2026-12-28 12:02:37] Updated and saved oald_sentence_bank.json with new Oxford sentences
+[2026-12-28 12:02:38] Successfully generated PDF worksheet: Report/2026-12-27_Unit_4_-_Lesson_1&2_Phieu_Tap_Chep.pdf
+[2026-12-28 12:02:39] Successfully generated Answer Key PNG 1: Report/2026-12-27_Unit_4_-_Lesson_1&2_Dap_An_Game.png
+[2026-12-28 12:02:39] Successfully generated Answer Key PNG 2 (Game 2-3-4): Report/2026-12-27_Unit_4_-_Lesson_1&2_Dap_An_Game_23.png
+[2026-12-28 12:02:39] Successfully generated Quizlet file: Report/2026-12-27_Unit_4_-_Lesson_1&2_Quizlet_Import.txt
+[2026-12-28 12:02:39] Saving result to Report/2026-12-27_Unit_4_-_Lesson_1&2.json
+[2026-12-28 12:02:39] Successfully saved: Report/2026-12-27_Unit_4_-_Lesson_1&2.json
+[2026-12-28 12:02:39] Starting detailed Telegram notifications
+[2026-12-28 12:02:39] Initializing Telegram Bot for detailed messages
+[2026-12-28 12:02:39] Sending detailed Telegram messages to chat_id 1900957785
+[2026-12-28 12:02:39] Sending general info message to chat_id 1900957785: *BÁO CÁO BÀI HỌC - 2026-12-27*
+📅 *Ngày*: 2026-12-27
+📚 *Tiêu đề*: Unit 4 - Lesson 1&2
+🏫 *Lớp*: VQ2-E1...
+[2026-12-28 12:02:44] MarkdownV2 send warning (Timed out), falling back to plain text
+[2026-12-28 12:02:46] Sent general info message to chat_id 1900957785
+[2026-12-28 12:02:46] Sending vocabulary message to chat_id 1900957785: aunt: cô/dì
+baby: em bé
+cousin: anh/chị/em họ
+dad: bố
+grandma: bà
+grandpa: ông
+mom: mẹ
+uncle: chú/bá...
+[2026-12-28 12:02:47] Sent vocabulary message to chat_id 1900957785
+[2026-12-28 12:02:47] Sending sentence structures message to chat_id 1900957785: *CẤU TRÚC CÂU - 2026-12-27*
+• *I have + danh từ*: I have an uncle. / I have a cousin.
+• *I don't hav...
+[2026-12-28 12:02:47] Sent sentence structures message to chat_id 1900957785
+[2026-12-28 12:02:48] Sending homework message to chat_id 1900957785: *BÀI TẬP VỀ NHÀ - 2026-12-27*
+- Online Practice Unit 4 - Lesson 1&2
+- Quizlet
+- Workbook trang: 30,3...
+[2026-12-28 12:02:48] Sent homework message to chat_id 1900957785
+[2026-12-28 12:02:49] Sending comments message to chat_id 1900957785: *NHẬN XÉT VỀ MINH HUY - 2026-12-27*
+Con hăng hái, tích cực tham gia các hoạt động và đã lắng nghe yê...
+[2026-12-28 12:02:49] Sent comments message to chat_id 1900957785
+[2026-12-28 12:02:50] Sending A4 worksheet PDF to chat_id 1900957785
+[2026-12-28 12:02:51] Sent A4 worksheet PDF to chat_id 1900957785
+[2026-12-28 12:02:52] Sending Answer Key PNG to chat_id 1900957785
+[2026-12-28 12:02:54] Sent Answer Key PNG to chat_id 1900957785
+[2026-12-28 12:02:56] Sent Answer Key PNG 2 (Game 2-3-4) to chat_id 1900957785
+[2026-12-28 12:02:57] Completed sending detailed messages to chat_id 1900957785
+[2026-12-28 12:02:57] Sending detailed Telegram messages to chat_id 1924741087
+[2026-12-28 12:02:57] Sending general info message to chat_id 1924741087: *BÁO CÁO BÀI HỌC - 2026-12-27*
+📅 *Ngày*: 2026-12-27
+📚 *Tiêu đề*: Unit 4 - Lesson 1&2
+🏫 *Lớp*: VQ2-E1...
+[2026-12-28 12:02:57] Sent general info message to chat_id 1924741087
+[2026-12-28 12:02:58] Sending vocabulary message to chat_id 1924741087: aunt: cô/dì
+baby: em bé
+cousin: anh/chị/em họ
+dad: bố
+grandma: bà
+grandpa: ông
+mom: mẹ
+uncle: chú/bá...
+[2026-12-28 12:02:58] Sent vocabulary message to chat_id 1924741087
+[2026-12-28 12:02:59] Sending sentence structures message to chat_id 1924741087: *CẤU TRÚC CÂU - 2026-12-27*
+• *I have + danh từ*: I have an uncle. / I have a cousin.
+• *I don't hav...
+[2026-12-28 12:02:59] Sent sentence structures message to chat_id 1924741087
+[2026-12-28 12:03:00] Sending homework message to chat_id 1924741087: *BÀI TẬP VỀ NHÀ - 2026-12-27*
+- Online Practice Unit 4 - Lesson 1&2
+- Quizlet
+- Workbook trang: 30,3...
+[2026-12-28 12:03:00] Sent homework message to chat_id 1924741087
+[2026-12-28 12:03:00] Sending comments message to chat_id 1924741087: *NHẬN XÉT VỀ MINH HUY - 2026-12-27*
+Con hăng hái, tích cực tham gia các hoạt động và đã lắng nghe yê...
+[2026-12-28 12:03:01] Sent comments message to chat_id 1924741087
+[2026-12-28 12:03:01] Sending A4 worksheet PDF to chat_id 1924741087
+[2026-12-28 12:03:03] Sent A4 worksheet PDF to chat_id 1924741087
+[2026-12-28 12:03:03] Sending Answer Key PNG to chat_id 1924741087
+[2026-12-28 12:03:04] Sent Answer Key PNG to chat_id 1924741087
+[2026-12-28 12:03:09] Sent Answer Key PNG 2 (Game 2-3-4) to chat_id 1924741087
+[2026-12-28 12:03:09] Completed sending detailed messages to chat_id 1924741087
+[2026-12-28 12:03:09] Completed detailed Telegram notifications
+[2026-12-28 12:03:09] Saving processed data to processed2.json
+[2026-12-28 12:03:09] Saved processed2.json successfully
+[2026-12-28 12:03:09] Git repository detected
+[2026-12-28 12:03:09] Committing and pushing Report and vocab files to GitHub
