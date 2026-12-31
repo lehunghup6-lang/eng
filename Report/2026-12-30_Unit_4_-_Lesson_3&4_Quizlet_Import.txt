@@ -1,0 +1,15 @@
+birthday cake	bánh sinh nhật
+birthday party	bữa tiệc sinh nhật
+middle	ở giữa / vị trí chính giữa
+his	của anh ấy / của cậu ấy
+her	của cô ấy / của bạn nữ ấy
+birthday	sinh nhật
+party	bữa tiệc
+cake	bánh ngọt
+aunt	cô/dì
+baby	em bé
+cousin	anh/chị/em họ
+dad	bố
+grandma	bà
+grandpa	ông
+mom	mẹ
